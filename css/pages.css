@@ -9266,8 +9266,11 @@ main.page-locations .lc-network > * { position: relative; z-index: 1; }
   .cxs-cards .c1 { transform: translate(-26%, 8%) rotate(-12deg); } .cxs-cards .c3 { transform: translate(26%, 8%) rotate(12deg); }
 }
 
-/* Apply and About heroes: the same flat deep purple as the Bulk Fuels hero (#220843), no glows or dot grid. */
-.aph--dark, .abh2 { background: #220843; }
+/* Apply and About heroes: the same purple gradient as the AdBlue and Bulk Fuels hero panels, no glows or dot grid. */
+.aph--dark, .abh2 { background:
+    radial-gradient(70% 60% at 20% 20%, rgba(158, 63, 253, 0.35) 0%, rgba(158, 63, 253, 0) 70%),
+    radial-gradient(60% 60% at 70% 100%, rgba(189, 8, 203, 0.35) 0%, rgba(189, 8, 203, 0) 70%),
+    linear-gradient(135deg, #220843 0%, #33105a 55%, #4a1080 100%); }
 .aph--dark::after { display: none; }
 .abh2-glow { display: none; }
 
