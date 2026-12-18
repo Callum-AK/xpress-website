@@ -9908,9 +9908,7 @@ main.page-diesel .dzh--photo .dzh-bgphoto img { object-position: 97% 55%; transf
 .dzf-cap { margin-top: 6px; color: rgba(34, 8, 67, 0.55); font-family: var(--font); font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
 /* the illustrations */
 .dzf-svg { display: block; height: auto; overflow: visible; }
-.dzf-svg .dzf-body { fill: #ffffff; stroke: none; }
 .dzf-svg .dzf-edge { fill: none; stroke: #3b1673; stroke-width: 3; }
-.dzf-svg path.dzf-body { fill: #ffffff; stroke: #3b1673; stroke-width: 3; stroke-linejoin: round; }
 .dzf-svg .dzf-hole { fill: #f4ecfd; stroke: #3b1673; stroke-width: 2.5; }
 .dzf-svg .dzf-metal { fill: #d9cbeb; stroke: #3b1673; stroke-width: 2.5; stroke-linejoin: round; }
 .dzf-svg .dzf-rib { fill: none; stroke: #3b1673; stroke-width: 2.5; stroke-linecap: round; opacity: 0.22; }
@@ -9921,10 +9919,7 @@ main.page-diesel .dzh--photo .dzh-bgphoto img { object-position: 97% 55%; transf
 .dzf-svg .dzf-wheel { fill: #2b1a40; }
 .dzf-svg .dzf-hub { fill: #d9cbeb; }
 .dzf-svg .dzf-shadow { fill: rgba(59, 22, 115, 0.12); }
-.dzf-svg .dzf-liquid, .dzf-svg .dzf-shine { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(var(--lvl, 0)); transition: transform 1.3s cubic-bezier(0.3, 0.6, 0.2, 1) 0.15s; }
-.dzf-art.is-on { --lvl: 0.86; }
 @media (prefers-reduced-motion: reduce) {
-  .dzf-art, .dzf-svg .dzf-liquid, .dzf-svg .dzf-shine, .dzf-txt > span { transition: none; }
 }
 /* tablets and phones: a plain list; each size has its own picture that fills as it scrolls in */
 @media (max-width: 900px) {
@@ -9942,9 +9937,6 @@ main.page-diesel .dzh--photo .dzh-bgphoto img { object-position: 97% 55%; transf
   .dzf-txt { align-self: start; }
   .dzf-txt strong { color: var(--ink); }
   .dzf-txt > span { max-height: none; margin-top: 2px; opacity: 1; }
-  .dzf-steps.rv-in .dzf-mini { --lvl: 0.86; }
-  .dzf-steps:not(.rv-anim) .dzf-mini { --lvl: 0.86; }
-  .dzf-steps .dzf-mini .dzf-liquid, .dzf-steps .dzf-mini .dzf-shine { transition-delay: calc(0.3s + var(--i) * 0.15s); }
 }
 @media (max-width: 480px) {
   .dzf-btn { grid-template-columns: 88px minmax(0, 1fr); column-gap: 12px; padding: 12px; }
@@ -10035,4 +10027,39 @@ main.page-diesel .dzh--photo .dzh-bgphoto img { object-position: 97% 55%; transf
   .dzf-help p { display: none; }
   .dzf-stage { height: min(70vh, 460px); min-height: 300px; }
   .dzf-art .dzf-svg { max-height: 34vh; }
+}
+
+/* White Diesel containers, redrawn: a see-through fuel that rises part way with a slowly moving
+   wavy surface and a few bubbles; the container's outline and details are drawn over it. On the
+   big stage a pump nozzle drops in, pours, and lifts away as the fuel rises. */
+.dzf-svg .dzf-body { fill: #fbf8ff; stroke: none; }
+.dzf-svg .dzf-line { fill: #fbf8ff; stroke: #3b1673; stroke-width: 3; stroke-linejoin: round; }
+.dzf-svg .dzf-fuel { stroke: none; }
+.dzf-svg .dzf-surf { fill: none; stroke: #e7c4ff; stroke-width: 2.5; stroke-linecap: round; opacity: 0.9; }
+.dzf-svg .dzf-lvl { transform: translateY(calc((1 - var(--lvl, 0)) * var(--ch) * 1px)); transition: transform 1.6s cubic-bezier(0.35, 0.6, 0.25, 1) 0.55s; }
+.dzf-art { --lvl: 0; }
+.dzf.is-live .dzf-art.is-on, .dzf.is-live .dzf-art.is-past { --lvl: 0.58; }
+.dzf-art:not(.is-on) .dzf-lvl { transition-delay: 0s; transition-duration: 0.4s; }
+.dzf-svg .dzf-wave { animation: dzf-wave 5s linear infinite; animation-play-state: paused; }
+.dzf-art.is-on .dzf-wave { animation-play-state: running; }
+@keyframes dzf-wave { to { transform: translateX(calc(var(--cw) * 1px)); } }
+.dzf-svg .dzf-bub { fill: rgba(255, 255, 255, 0.55); opacity: 0; }
+.dzf-art.is-on .dzf-bub { animation: dzf-bub 3.2s ease-in calc(1.2s + var(--b) * 0.55s) infinite; }
+@keyframes dzf-bub { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 80% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-60px); } }
+/* the pump nozzle */
+.dzf-svg .dzf-pour { opacity: 0; }
+.dzf-svg .dzf-noz { fill: #ffffff; stroke: #3b1673; stroke-width: 2.5; stroke-linejoin: round; }
+.dzf-svg .dzf-noz-h { fill: none; stroke: #3b1673; stroke-width: 2.5; stroke-linecap: round; }
+.dzf-svg .dzf-hose { fill: none; stroke: #3b1673; stroke-width: 4; stroke-linecap: round; }
+.dzf-svg .dzf-stream { fill: #a74cff; transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); }
+.dzf.is-live .dzf-art.is-on .dzf-pour { animation: dzf-nozzle 2.6s cubic-bezier(0.3, 0.6, 0.3, 1) both; }
+.dzf.is-live .dzf-art.is-on .dzf-stream { animation: dzf-stream 2.6s ease both; }
+@keyframes dzf-nozzle { 0% { opacity: 0; transform: translateY(-26px); } 14% { opacity: 1; transform: translateY(0); } 78% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-26px); } }
+@keyframes dzf-stream { 0%, 18% { transform: scaleY(0); } 28% { transform: scaleY(1); } 66% { transform: scaleY(1); opacity: 1; } 76%, 100% { transform: scaleY(1); opacity: 0; } }
+/* small pictures in the phone list: fill as the list scrolls in, no nozzle or motion */
+.dzf-svg--mini .dzf-lvl { transition-delay: calc(0.3s + var(--i, 0) * 0.15s); }
+.dzf-steps.rv-in .dzf-mini, .dzf-steps:not(.rv-anim) .dzf-mini { --lvl: 0.58; }
+@media (prefers-reduced-motion: reduce) {
+  .dzf-art, .dzf-svg .dzf-lvl, .dzf-txt > span { transition: none; }
+  .dzf-art.is-on .dzf-wave, .dzf-art.is-on .dzf-bub, .dzf-art.is-on .dzf-pour, .dzf-art.is-on .dzf-stream { animation: none; }
 }

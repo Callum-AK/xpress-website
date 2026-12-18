@@ -502,6 +502,14 @@
         window.scrollTo({ top: y, behavior: dzfStill ? "auto" : "smooth" });
       });
     });
+    // the fill and the pump nozzle only start once the picture is on screen
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        dzf.classList.toggle("is-live", entries[0].isIntersecting);
+      }, { threshold: 0.4 }).observe(dzf.querySelector(".dzf-stage"));
+    } else {
+      dzf.classList.add("is-live");
+    }
     window.addEventListener("scroll", dzfQueue, { passive: true });
     window.addEventListener("resize", dzfQueue);
     dzfUpdate();
