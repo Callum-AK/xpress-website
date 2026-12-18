@@ -9743,3 +9743,9 @@ main.page-hvo .hv-ring-num small { color: #2a7420; }
 @media (max-width: 640px) { .aph .ec-hero-media { padding-top: 112px; } .aph-scene.is-on:not([data-scene="0"]) { translate: -46px -44px; } }
 @media (max-width: 640px) { .aph .ec-hero-media { padding-top: 122px; } .aph-scene.is-on:not([data-scene="0"]) { translate: -46px -56px; } }
 @media (max-width: 640px) { .aph-sc-rdco { padding-top: 7px; gap: 3px; } .aph-sc-rdco p { font-size: 9.5px; margin-bottom: 0; } }
+
+/* White Diesel hero photo (site lorry at sunset): keep the lorry's cab and headlights in view at every width. */
+main.page-diesel .dzh--photo .dzh-bgphoto img { object-position: 97% 55%; transform-origin: 90% 55%; }
+/* On tablets and phones the photo is a band on top with the lorry's cab on the right, so the gauge sits top-left, over the sky. */
+@media (max-width: 1000px) { main.page-diesel .dzh--photo .dzh-gauge { right: auto; left: 16px; } }
+@media (max-width: 520px) { main.page-diesel .dzh--photo .dzh-gauge { left: 12px; } }
