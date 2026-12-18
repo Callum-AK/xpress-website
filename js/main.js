@@ -443,6 +443,18 @@
     update();
   });
 
+  // ---------- White Diesel: opening fuel fill ----------
+  // The fill (html.ff-on, set in the page head) rises, holds and drains in about 2.6 seconds; then
+  // it is removed and the hero's entrance animations, held until now, play.
+  var fuelFill = document.querySelector(".fuelfill");
+  if (fuelFill) {
+    var ffDone = function () {
+      document.documentElement.classList.remove("ff-on");
+      if (fuelFill.parentNode) fuelFill.parentNode.removeChild(fuelFill);
+    };
+    if (document.documentElement.classList.contains("ff-on")) window.setTimeout(ffDone, 2650);
+    else ffDone();
+  }
   // ---------- Conveyor belt (AdBlue pumps) ----------
   // The pump cards glide slowly to the right in an endless loop. Copies of the set are
   // added (hidden from screen readers) until the belt is wider than the screen, and the
