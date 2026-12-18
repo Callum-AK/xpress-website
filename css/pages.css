@@ -9863,7 +9863,7 @@ main.page-diesel .dzh--photo .dzh-bgphoto img { object-position: 97% 55%; transf
    mark shows for a moment, then the fuel drains back down and the page is there. While it runs
    (html.ff-on) the hero's own entrance animations wait, so they play as the page appears. */
 .fuelfill { display: none; }
-html.ff-on .fuelfill { position: fixed; z-index: 10000; inset: 0; display: block; overflow: hidden; pointer-events: none; }
+html.ff-on .fuelfill { position: fixed; z-index: 10000; inset: 0; display: block !important; overflow: hidden; pointer-events: none; }
 html.ff-on main *, html.ff-on main *::before, html.ff-on main *::after { animation-play-state: paused !important; }
 .ff-tank { position: absolute; right: 0; bottom: 0; left: 0; height: 100%;
   background: radial-gradient(80% 60% at 50% 40%, rgba(189, 8, 203, 0.28), rgba(189, 8, 203, 0) 70%), linear-gradient(180deg, #8f2df0 0%, #6a17c0 45%, #3d0f74 100%);
