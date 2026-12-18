@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /server/
+
+Sitemap: https://www.xpressfuel.co.uk/sitemap.xml
