@@ -9749,3 +9749,108 @@ main.page-diesel .dzh--photo .dzh-bgphoto img { object-position: 97% 55%; transf
 /* On tablets and phones the photo is a band on top with the lorry's cab on the right, so the gauge sits top-left, over the sky. */
 @media (max-width: 1000px) { main.page-diesel .dzh--photo .dzh-gauge { right: auto; left: 16px; } }
 @media (max-width: 520px) { main.page-diesel .dzh--photo .dzh-gauge { left: 12px; } }
+
+/* ==========================================================================
+   Fuel card pages: "The card at a glance" (.gl)
+   The network figures sit in large tiles (the first one in Xpress purple) beside a tile of the
+   brands the card is accepted at; under them every feature is its own tile with an icon.
+   ========================================================================== */
+.gl { display: grid; gap: 16px; max-width: 1280px; margin: 0 auto; }
+.gl-stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.45fr); gap: 16px; }
+.gl-stat { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 196px;
+  padding: clamp(24px, 2.4vw, 34px); border-radius: 26px; background: #ffffff; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(22, 22, 63, 0.04), 0 0 0 1px rgba(121, 31, 200, 0.08), 0 18px 40px -26px rgba(70, 20, 140, 0.45); }
+.gl-num { display: block; color: var(--purple); font-family: var(--font); font-size: clamp(2.8rem, 4.4vw, 4.4rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.055em;
+  background: linear-gradient(100deg, #791fc8 0%, #bd08cb 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.gl-num span { -webkit-text-fill-color: transparent; }
+.gl-lbl { display: block; max-width: 30ch; color: rgba(34, 8, 67, 0.72); font-family: var(--font); font-size: 15.5px; line-height: 1.45; }
+/* the lead figure: a purple tile with a soft glow in the corner */
+.gl-stat:first-child { background: linear-gradient(145deg, #5b14a8 0%, #791fc8 48%, #a10fc4 100%);
+  box-shadow: 0 24px 50px -24px rgba(121, 31, 200, 0.7); }
+.gl-stat:first-child::after { content: ""; position: absolute; right: -30%; bottom: -45%; width: 80%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(233, 166, 255, 0.45), rgba(233, 166, 255, 0) 70%); pointer-events: none; }
+.gl-stat:first-child .gl-num { background: none; color: #ffffff; -webkit-text-fill-color: #ffffff; }
+.gl-stat:first-child .gl-num span { -webkit-text-fill-color: #ffffff; }
+.gl-stat:first-child .gl-lbl { color: rgba(255, 255, 255, 0.85); }
+/* accepted brands */
+.gl-stat--brands { justify-content: flex-start; gap: 16px; background: #faf7fe; }
+.gl-stat--brands .gl-lbl { color: var(--ink); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.gl-stat--brands .esd-brands { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.gl-stat--brands .esd-brands li { flex: 0 1 96px; width: 96px; height: 72px; border-radius: 16px; background: #ffffff; box-shadow: 0 0 0 1px rgba(121, 31, 200, 0.08), 0 8px 18px -12px rgba(70, 20, 140, 0.35); }
+.gl-stat--brands .esd-brands--many li { flex-basis: 82px; width: 82px; height: 62px; }
+/* features */
+.gl-feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.gl-feats li { display: flex; align-items: center; gap: 16px; min-height: 92px; padding: 18px 22px; border-radius: 20px; background: #ffffff;
+  color: var(--ink); font-family: var(--font); font-size: 15.5px; font-weight: 500; line-height: 1.45;
+  box-shadow: 0 1px 2px rgba(22, 22, 63, 0.04), 0 0 0 1px rgba(121, 31, 200, 0.08), 0 14px 30px -24px rgba(70, 20, 140, 0.45);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease; }
+.gl-feats li:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(22, 22, 63, 0.04), 0 0 0 1px rgba(158, 63, 253, 0.22), 0 22px 40px -24px rgba(70, 20, 140, 0.55); }
+.gl-ic { display: grid; flex: none; place-items: center; width: 50px; height: 50px; border-radius: 15px;
+  background: linear-gradient(145deg, #f6efff 0%, #ecdcff 100%); color: var(--purple); box-shadow: inset 0 0 0 1px rgba(121, 31, 200, 0.08); }
+.gl-ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .desc-anim .gl-stat { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease calc(var(--i) * 0.12s), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 0.12s); }
+  .desc-anim.desc-play .gl-stat { opacity: 1; transform: none; }
+  .gl-feats.rv-anim:not(.rv-in) > li { opacity: 0; transform: translateY(18px); }
+  .gl-feats.rv-in > li { transition: opacity 0.6s ease calc(0.1s + var(--i) * 0.07s), transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.1s + var(--i) * 0.07s), box-shadow 0.35s ease; }
+}
+@media (max-width: 1000px) {
+  .gl-stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .gl-stat--brands { grid-column: 1 / -1; min-height: 0; }
+  .gl-feats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .gl, .gl-stats, .gl-feats { gap: 12px; }
+  .gl-stats { grid-template-columns: minmax(0, 1fr); }
+  .gl-stat { min-height: 0; gap: 10px; }
+  .gl-feats { grid-template-columns: minmax(0, 1fr); }
+  .gl-feats li { min-height: 0; padding: 14px 16px; font-size: 15px; }
+  .gl-ic { width: 44px; height: 44px; border-radius: 13px; }
+  .gl-ic svg { width: 23px; height: 23px; }
+  .gl-stat--brands .esd-brands li { flex-basis: 78px; width: 78px; height: 58px; }
+}
+
+/* ==========================================================================
+   Fuel card pages: "Up and running in three steps" (.fcx-steps), as a timeline.
+   Each step is a card whose icon sits on a rail across the cards' top edge. The rail fills
+   (--p, set by main.js) as the section scrolls up the screen, and each icon lights up purple
+   (.is-on) once the fill reaches it. On phones the rail runs down the left.
+   ========================================================================== */
+.fcx-how { background: linear-gradient(180deg, #ffffff 0%, #faf7fe 100%); }
+.fcx-how .fcx-steps { --p: 1; gap: clamp(18px, 2.4vw, 32px); padding-top: 34px; }
+.fcx-how .fcx-steps::before, .fcx-how .fcx-steps::after { content: ""; position: absolute; z-index: 1; top: 34px; left: calc(100% / 6); right: calc(100% / 6); width: auto; height: 3px;
+  margin-top: -1.5px; border-radius: 3px; opacity: 1; transform: none; transition: none; }
+.fcx-how .fcx-steps::before { background: #eadcfb; }
+.fcx-how .fcx-steps::after { background: linear-gradient(90deg, #9e3ffd, #bd08cb); transform-origin: 0 50%; transform: scaleX(var(--p)); }
+.fcx-how .fcx-steps li { padding: 50px clamp(20px, 2.2vw, 30px) 30px; border-radius: 24px; background: #ffffff;
+  box-shadow: 0 1px 2px rgba(22, 22, 63, 0.04), 0 0 0 1px rgba(121, 31, 200, 0.08), 0 20px 44px -30px rgba(70, 20, 140, 0.5); }
+.fcx-how .fcx-n { position: absolute; z-index: 2; top: -34px; left: 50%; width: 68px; height: 68px; margin: 0 0 0 -34px; border-radius: 22px;
+  background: #ffffff; color: var(--purple); box-shadow: 0 0 0 1px rgba(121, 31, 200, 0.14), 0 14px 26px -14px rgba(70, 20, 140, 0.45);
+  transition: background 0.45s ease, color 0.45s ease, box-shadow 0.45s ease, transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1); animation: none; }
+.fcx-how .fcx-n svg { width: 32px; height: 32px; fill: none; stroke: currentColor; }
+.fcx-how .is-on .fcx-n { background: linear-gradient(140deg, #9e3ffd 0%, #bd08cb 100%); color: #ffffff; transform: scale(1.06);
+  box-shadow: 0 0 0 6px rgba(189, 8, 203, 0.1), 0 18px 30px -12px rgba(158, 63, 253, 0.75); }
+.fcx-how .fcx-n svg .ic-f { transition: fill-opacity 0.45s ease; }
+.fcx-how .is-on .fcx-n svg .ic-f { fill-opacity: 0.4; }
+.fcx-k { display: block; margin: 0 0 8px; color: var(--magenta); font-family: var(--font); font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.fcx-how .fcx-steps h3 { margin: 0 0 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .fcx-how .fcx-steps.rv-anim:not(.rv-in)::before, .fcx-how .fcx-steps.rv-anim:not(.rv-in)::after { transform: scaleX(0); }
+  .fcx-how .fcx-steps.rv-in::before { transform: none; transition: transform 0.9s cubic-bezier(0.3, 0.6, 0.2, 1); }
+  .fcx-how .fcx-steps.rv-in .fcx-n { animation: none; }
+}
+@media (max-width: 900px) {
+  .fcx-how .fcx-steps { gap: 16px; padding-top: 0; }
+  .fcx-how .fcx-steps::before, .fcx-how .fcx-steps::after { top: 40px; bottom: 40px; left: 49px; right: auto; width: 3px; height: auto; margin: 0 0 0 -1.5px; }
+  .fcx-how .fcx-steps::after { transform-origin: 50% 0; transform: scaleY(var(--p)); }
+  .fcx-how .fcx-steps.rv-anim:not(.rv-in)::before, .fcx-how .fcx-steps.rv-anim:not(.rv-in)::after { transform: scaleY(0); }
+  .fcx-how .fcx-steps li { display: block; padding: 22px 22px 22px 96px; text-align: left; }
+  .fcx-how .fcx-n { top: 18px; left: 18px; width: 62px; height: 62px; margin: 0; border-radius: 20px; }
+  .fcx-how .fcx-n svg { width: 29px; height: 29px; }
+  .fcx-how .fcx-steps p { margin: 0; }
+}
+/* Cards accepted at many brands (Texaco, Prime): the figures share the top row and the logos get a full-width row of their own. */
+.gl-stats:has(.esd-brands--many) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.gl-stats:has(.esd-brands--many) .gl-stat:not(.gl-stat--brands) { min-height: 172px; }
+.gl-stats:has(.esd-brands--many) .gl-stat--brands { grid-column: 1 / -1; min-height: 0; }
+@media (max-width: 640px) { .gl-stats:has(.esd-brands--many) { grid-template-columns: minmax(0, 1fr); } }

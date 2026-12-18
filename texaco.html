@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
@@ -200,51 +200,40 @@
           <p class="eyebrow">The card at a glance</p>
           <h2>Everything your fleet needs, <span class="c-purple">on one card.</span></h2>
         </div>
-        <div class="esd-grid">
-          <!-- Card description: rises in, the figures count up and the brand logos appear one by one -->
-          <div class="esd-panel esd-desc" data-desc>
-            <h3>Card description</h3>
-            <dl class="esd-stats">
-              <div><dt><span data-count="3200">3,200</span>+</dt><dd>stations across the UK</dd></div>
-              <div><dt>Up to <span data-count="10">10</span>p</dt><dd>per litre off diesel</dd></div>
-            </dl>
-            <h3 class="esd-sub">Site brands accepted at</h3>
-            <ul class="esd-brands esd-brands--many">
-              <li style="--i:0"><img src="assets/images/texaco/logo-texaco.png" width="157" height="200" loading="lazy" alt="Texaco"></li>
-              <li style="--i:1"><img src="assets/images/texaco/logo-shell.png" width="216" height="200" loading="lazy" alt="Shell"></li>
-              <li style="--i:2"><img src="assets/images/texaco/logo-esso.png" width="240" height="167" loading="lazy" alt="Esso"></li>
-              <li style="--i:3"><img src="assets/images/texaco/logo-bp.png" width="150" height="200" loading="lazy" alt="BP"></li>
-              <li style="--i:4"><img src="assets/images/texaco/logo-jet.png" width="240" height="146" loading="lazy" alt="Jet"></li>
-              <li style="--i:5"><img src="assets/images/texaco/logo-total.png" width="159" height="200" loading="lazy" alt="Total"></li>
-              <li style="--i:6"><img src="assets/images/texaco/logo-gulf.png" width="220" height="200" loading="lazy" alt="Gulf"></li>
-              <li style="--i:7"><img src="assets/images/texaco/logo-pace.png" width="180" height="200" loading="lazy" alt="Pace"></li>
-              <li style="--i:8"><img src="assets/images/texaco/logo-murco.png" width="240" height="189" loading="lazy" alt="Murco"></li>
-              <li style="--i:9"><img src="assets/images/texaco/logo-applegreen.png" width="240" height="60" loading="lazy" alt="Applegreen"></li>
-              <li style="--i:10"><img src="assets/images/texaco/logo-tesco.png" width="234" height="68" loading="lazy" alt="Tesco"></li>
-              <li style="--i:11"><img src="assets/images/texaco/logo-morrisons.png" width="240" height="123" loading="lazy" alt="Morrisons"></li>
-            </ul>
-          </div>
-          <!-- Features: an Xpress logo shows first, then the panel flips over to the features as it scrolls into view -->
-          <div class="esd-flip" data-flip>
-            <div class="esd-flip-inner">
-              <div class="esd-panel esd-flip-back">
-                <h3>Features</h3>
-                <ul class="esd-features">
-                  <li><span class="esd-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span><span>Fixed weekly petrol and diesel prices</span></li>
-                  <li><span class="esd-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span><span>Save up to 10p per litre on diesel</span></li>
-                  <li><span class="esd-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span><span>Network restrictions, so you choose where drivers fill up</span></li>
-                  <li><span class="esd-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span><span>Collect loyalty points at Tesco</span></li>
-                  <li><span class="esd-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span><span>Suits cars and vans, with every transaction in Xpress Connect</span></li>
+        <!-- The card at a glance: the network figures count up in large tiles beside the accepted brands, then the features rise in as icon tiles -->
+        <div class="gl" data-desc>
+          <div class="gl-stats gl-stats--3">
+            <div class="gl-stat" style="--i:0"><span class="gl-num"><span data-count="3200">3,200</span>+</span><span class="gl-lbl">stations across the UK</span></div>
+            <div class="gl-stat" style="--i:1"><span class="gl-num">Up to <span data-count="10">10</span>p</span><span class="gl-lbl">per litre off diesel</span></div>
+            <div class="gl-stat gl-stat--brands" style="--i:2"><span class="gl-lbl">Accepted at</span>
+              <ul class="esd-brands esd-brands--many">
+                <li style="--i:0"><img src="assets/images/texaco/logo-texaco.png" width="157" height="200" loading="lazy" alt="Texaco"></li>
+                <li style="--i:1"><img src="assets/images/texaco/logo-shell.png" width="216" height="200" loading="lazy" alt="Shell"></li>
+                <li style="--i:2"><img src="assets/images/texaco/logo-esso.png" width="240" height="167" loading="lazy" alt="Esso"></li>
+                <li style="--i:3"><img src="assets/images/texaco/logo-bp.png" width="150" height="200" loading="lazy" alt="BP"></li>
+                <li style="--i:4"><img src="assets/images/texaco/logo-jet.png" width="240" height="146" loading="lazy" alt="Jet"></li>
+                <li style="--i:5"><img src="assets/images/texaco/logo-total.png" width="159" height="200" loading="lazy" alt="Total"></li>
+                <li style="--i:6"><img src="assets/images/texaco/logo-gulf.png" width="220" height="200" loading="lazy" alt="Gulf"></li>
+                <li style="--i:7"><img src="assets/images/texaco/logo-pace.png" width="180" height="200" loading="lazy" alt="Pace"></li>
+                <li style="--i:8"><img src="assets/images/texaco/logo-murco.png" width="240" height="189" loading="lazy" alt="Murco"></li>
+                <li style="--i:9"><img src="assets/images/texaco/logo-applegreen.png" width="240" height="60" loading="lazy" alt="Applegreen"></li>
+                <li style="--i:10"><img src="assets/images/texaco/logo-tesco.png" width="234" height="68" loading="lazy" alt="Tesco"></li>
+                <li style="--i:11"><img src="assets/images/texaco/logo-morrisons.png" width="240" height="123" loading="lazy" alt="Morrisons"></li>
                 </ul>
-              </div>
-              <div class="esd-flip-front" aria-hidden="true"><img src="assets/images/xpress-logo-mark.svg" width="500" height="500" alt=""></div>
             </div>
           </div>
+          <ul class="gl-feats" data-reveal>
+            <li style="--i:0"><span class="gl-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path class="ic-f" d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.2 6.2a1.4 1.4 0 0 1-2 0z"/><circle class="ic-d" cx="8" cy="8" r="1.4"/></svg></span><span>Fixed weekly petrol and diesel prices</span></li>
+            <li style="--i:1"><span class="gl-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path class="ic-f" d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.2 6.2a1.4 1.4 0 0 1-2 0z"/><circle class="ic-d" cx="8" cy="8" r="1.4"/></svg></span><span>Save up to 10p per litre on diesel</span></li>
+            <li style="--i:2"><span class="gl-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path class="ic-f" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span>Network restrictions, so you choose where drivers fill up</span></li>
+            <li style="--i:3"><span class="gl-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path class="ic-f" d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></span><span>Collect loyalty points at Tesco</span></li>
+            <li style="--i:4"><span class="gl-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path class="ic-f" d="M2.5 7h11v9.5h-11z"/><path d="M13.5 10h4l3.5 3.5v3h-7.5"/><circle class="ic-d" cx="6.5" cy="17.5" r="1.8"/><circle class="ic-d" cx="17" cy="17.5" r="1.8"/></svg></span><span>Suits cars and vans, with every transaction in Xpress Connect</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- ========== HOW IT WORKS: three steps joined by a line that draws in as they appear ========== -->
+    <!-- ========== HOW IT WORKS: three step cards on a rail that fills as the section scrolls up; each step lights up as the fill reaches it ========== -->
     <section class="fcx-how">
       <div class="container">
         <div class="esd-head">
@@ -252,9 +241,9 @@
           <h2>Up and running <span class="c-purple">in three steps.</span></h2>
         </div>
         <ol class="fcx-steps" data-reveal>
-          <li style="--i:0"><span class="fcx-n">1</span><h3>Apply online</h3><p>Fill in our online application, or call our fuel card team on 01473 825 169.</p></li>
-          <li style="--i:1"><span class="fcx-n">2</span><h3>We set up your account</h3><p>Our fuel card team sets up your account and orders your cards.</p></li>
-          <li style="--i:2"><span class="fcx-n">3</span><h3>Fuel and manage online</h3><p>Fill up across the network and keep track of every transaction and invoice in Xpress Connect.</p></li>
+          <li style="--i:0"><span class="fcx-n" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect class="ic-f" x="4.5" y="3" width="12" height="17" rx="2.2"/><path d="M7.5 8h6M7.5 11.5h4"/><path d="M14 19.5l6.2-6.2 1.6 1.6-6.2 6.2H14z"/></svg></span><span class="fcx-k">Step 1</span><h3>Apply online</h3><p>Fill in our online application, or call our fuel card team on 01473 825 169.</p></li>
+          <li style="--i:1"><span class="fcx-n" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect class="ic-f" x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg></span><span class="fcx-k">Step 2</span><h3>We set up your account</h3><p>Our fuel card team sets up your account and orders your cards.</p></li>
+          <li style="--i:2"><span class="fcx-n" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect class="ic-f" x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><span class="fcx-k">Step 3</span><h3>Fuel and manage online</h3><p>Fill up across the network and keep track of every transaction and invoice in Xpress Connect.</p></li>
         </ol>
         <div class="fcx-how-cta">
           <a href="fuelcardapplication.html" class="btn btn-primary">Apply now</a>

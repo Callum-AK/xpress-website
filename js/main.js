@@ -416,6 +416,33 @@
     });
   }
 
+  // ---------- Fuel card pages: "Up and running in three steps" ----------
+  // The rail joining the steps fills (--p from 0 to 1) as the list scrolls up the screen, and
+  // each step lights up (is-on) once the fill reaches it. Reduced motion shows it full and lit.
+  Array.prototype.forEach.call(document.querySelectorAll(".fcx-steps"), function (list) {
+    var steps = list.children;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var queued = false;
+    var update = function () {
+      queued = false;
+      var p = 1;
+      if (!still) {
+        var r = list.getBoundingClientRect(), vh = window.innerHeight;
+        p = (vh * 0.82 - r.top) / (r.height * 0.6 + vh * 0.3);
+        p = Math.max(0, Math.min(1, p));
+      }
+      list.style.setProperty("--p", p.toFixed(3));
+      for (var i = 0; i < steps.length; i++) {
+        var at = steps.length > 1 ? i / (steps.length - 1) : 0;
+        steps[i].classList.toggle("is-on", p > 0 && p >= at - 0.02);
+      }
+    };
+    var queue = function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    update();
+  });
+
   // ---------- Conveyor belt (AdBlue pumps) ----------
   // The pump cards glide slowly to the right in an endless loop. Copies of the set are
   // added (hidden from screen readers) until the belt is wider than the screen, and the
