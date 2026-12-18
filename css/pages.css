@@ -9854,3 +9854,182 @@ main.page-diesel .dzh--photo .dzh-bgphoto img { object-position: 97% 55%; transf
 .gl-stats:has(.esd-brands--many) .gl-stat:not(.gl-stat--brands) { min-height: 172px; }
 .gl-stats:has(.esd-brands--many) .gl-stat--brands { grid-column: 1 / -1; min-height: 0; }
 @media (max-width: 640px) { .gl-stats:has(.esd-brands--many) { grid-template-columns: minmax(0, 1fr); } }
+
+/* ==========================================================================
+   White Diesel: "Any quantity" scroll story (.dzf)
+   The section is tall; its contents stick under the header while you scroll through it. The scroll
+   position (main.js) picks a stage: the picture on the right steps from a fuel box to a barrel, an
+   IBC and a tanker, each filling with fuel (--lvl), the readout counts to its litres and the size
+   lights up in the list. On tablets and phones (<= 900px) it is a plain list with small pictures.
+   ========================================================================== */
+.dzf { position: relative; height: 330vh; background: linear-gradient(180deg, #faf7fe 0%, #f4ecfd 100%); }
+.dzf-stick { position: sticky; top: var(--dzf-top, 108px); display: flex; align-items: center; height: calc(100vh - var(--dzf-top, 108px)); overflow: hidden; }
+.dzf-inner { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 80px); align-items: center; width: 100%; }
+.dzf-copy h2 { margin: 0; color: var(--ink); font-family: var(--font); font-size: clamp(2rem, 3.2vw, 3.3rem); font-weight: 700; line-height: 1.06; letter-spacing: -0.045em; }
+.dzf-lead { margin: 14px 0 0; color: rgba(34, 8, 67, 0.72); font-family: var(--font); font-size: clamp(1rem, 1.1vw, 1.12rem); }
+.dzf-steps { position: relative; display: grid; gap: 4px; margin: clamp(22px, 3vh, 34px) 0 0; padding: 0 0 0 22px; list-style: none; }
+.dzf-steps::before { content: ""; position: absolute; top: 10px; bottom: 10px; left: 0; width: 3px; border-radius: 3px; background: #e6d6fb; }
+.dzf-steps::after { content: ""; position: absolute; top: 10px; left: 0; width: 3px; height: calc((100% - 20px) * var(--p, 0)); border-radius: 3px; background: linear-gradient(180deg, #9e3ffd, #bd08cb); }
+.dzf-btn { display: grid; grid-template-columns: 9.8rem minmax(0, 1fr); align-items: baseline; gap: 14px; width: 100%; padding: 12px 16px; border: 0; border-radius: 16px;
+  background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background 0.35s ease, box-shadow 0.35s ease; }
+.dzf-amt { color: rgba(34, 8, 67, 0.4); font-family: var(--font); font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; transition: color 0.35s ease; }
+.dzf-txt strong { display: block; color: rgba(34, 8, 67, 0.55); font-family: var(--font); font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; transition: color 0.35s ease; }
+.dzf-txt > span { display: block; max-height: 0; overflow: hidden; color: rgba(34, 8, 67, 0.72); font-family: var(--font); font-size: 14.5px; line-height: 1.5; opacity: 0;
+  transition: max-height 0.45s ease, opacity 0.35s ease, margin 0.35s ease; }
+.dzf-step.is-on .dzf-btn { background: #ffffff; box-shadow: 0 1px 2px rgba(22, 22, 63, 0.04), 0 0 0 1px rgba(121, 31, 200, 0.1), 0 16px 34px -22px rgba(70, 20, 140, 0.5); }
+.dzf-step.is-on .dzf-amt { color: var(--purple); }
+.dzf-step.is-on .dzf-txt strong { color: var(--ink); }
+.dzf-step.is-on .dzf-txt > span { max-height: 4.5em; margin-top: 4px; opacity: 1; }
+.dzf-mini { display: none; }
+.dzf-help { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: clamp(18px, 2.6vh, 28px); }
+.dzf-help p { flex: 1 1 100%; margin: 0; color: rgba(34, 8, 67, 0.72); font-family: var(--font); font-size: 15px; line-height: 1.5; }
+.dzf-help p strong { color: var(--ink); }
+.dzf-help-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.dzf-tel { color: var(--ink); font-family: var(--font); font-size: 1.05rem; font-weight: 700; text-decoration: none; }
+.dzf-tel:hover { color: var(--purple); }
+/* the stage */
+.dzf-stage { position: relative; height: min(64vh, 560px); min-height: 380px; border-radius: 32px; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 100%, #ffffff 0%, #f6efff 55%, #eadcfb 100%);
+  box-shadow: 0 0 0 1px rgba(121, 31, 200, 0.08), 0 40px 80px -50px rgba(70, 20, 140, 0.55); }
+.dzf-stage::after { content: ""; position: absolute; right: 0; bottom: 16%; left: 0; height: 1px; background: linear-gradient(90deg, rgba(121, 31, 200, 0), rgba(121, 31, 200, 0.18), rgba(121, 31, 200, 0)); }
+.dzf-readout { position: absolute; z-index: 2; top: clamp(20px, 3.4vh, 34px); left: clamp(22px, 3vw, 36px); display: flex; align-items: baseline; gap: 10px; margin: 0; }
+.dzf-num { color: var(--ink); font-family: var(--font); font-size: clamp(3rem, 5.4vw, 5.6rem); font-weight: 700; line-height: 1; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+.dzf-unit { color: var(--purple); font-family: var(--font); font-size: clamp(1rem, 1.3vw, 1.35rem); font-weight: 700; letter-spacing: -0.02em; }
+.dzf-progress { position: absolute; z-index: 2; top: clamp(30px, 4.6vh, 46px); right: clamp(22px, 3vw, 36px); display: block; width: 92px; height: 6px; border-radius: 6px; background: rgba(121, 31, 200, 0.12); overflow: hidden; }
+.dzf-progress span { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #9e3ffd, #bd08cb); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.dzf-art { position: absolute; right: 6%; bottom: 7%; left: 6%; display: flex; flex-direction: column; align-items: center; opacity: 0; pointer-events: none;
+  transform: translateX(14%) scale(0.86); transition: opacity 0.55s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.dzf-art.is-past { transform: translateX(-14%) scale(0.86); }
+.dzf-art.is-on { opacity: 1; transform: none; }
+.dzf-art .dzf-svg { width: 100%; max-height: 40vh; }
+.dzf-cap { margin-top: 6px; color: rgba(34, 8, 67, 0.55); font-family: var(--font); font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+/* the illustrations */
+.dzf-svg { display: block; height: auto; overflow: visible; }
+.dzf-svg .dzf-body { fill: #ffffff; stroke: none; }
+.dzf-svg .dzf-edge { fill: none; stroke: #3b1673; stroke-width: 3; }
+.dzf-svg path.dzf-body { fill: #ffffff; stroke: #3b1673; stroke-width: 3; stroke-linejoin: round; }
+.dzf-svg .dzf-hole { fill: #f4ecfd; stroke: #3b1673; stroke-width: 2.5; }
+.dzf-svg .dzf-metal { fill: #d9cbeb; stroke: #3b1673; stroke-width: 2.5; stroke-linejoin: round; }
+.dzf-svg .dzf-rib { fill: none; stroke: #3b1673; stroke-width: 2.5; stroke-linecap: round; opacity: 0.22; }
+.dzf-svg .dzf-cage { fill: none; stroke: #8f86a3; stroke-width: 3; }
+.dzf-svg .dzf-cage-frame { fill: none; stroke: #6f6585; stroke-width: 4; }
+.dzf-svg .dzf-cab { fill: #ffffff; stroke: #3b1673; stroke-width: 3; stroke-linejoin: round; }
+.dzf-svg .dzf-glass { fill: #cdb8ef; }
+.dzf-svg .dzf-wheel { fill: #2b1a40; }
+.dzf-svg .dzf-hub { fill: #d9cbeb; }
+.dzf-svg .dzf-shadow { fill: rgba(59, 22, 115, 0.12); }
+.dzf-svg .dzf-liquid, .dzf-svg .dzf-shine { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(var(--lvl, 0)); transition: transform 1.3s cubic-bezier(0.3, 0.6, 0.2, 1) 0.15s; }
+.dzf-art.is-on { --lvl: 0.86; }
+@media (prefers-reduced-motion: reduce) {
+  .dzf-art, .dzf-svg .dzf-liquid, .dzf-svg .dzf-shine, .dzf-txt > span { transition: none; }
+}
+/* tablets and phones: a plain list; each size has its own picture that fills as it scrolls in */
+@media (max-width: 900px) {
+  .dzf { height: auto; padding: clamp(48px, 9vw, 72px) 0; }
+  .dzf-stick { position: static; height: auto; overflow: visible; }
+  .dzf-inner { grid-template-columns: minmax(0, 1fr); }
+  .dzf-stage { display: none; }
+  .dzf-steps { gap: 12px; padding-left: 0; }
+  .dzf-steps::before, .dzf-steps::after { content: none; }
+  .dzf-btn { grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; column-gap: 16px; row-gap: 2px; padding: 14px 16px; cursor: default;
+    background: #ffffff; box-shadow: 0 1px 2px rgba(22, 22, 63, 0.04), 0 0 0 1px rgba(121, 31, 200, 0.08), 0 14px 30px -24px rgba(70, 20, 140, 0.45); }
+  .dzf-mini { display: block; grid-row: 1 / span 2; padding: 6px; border-radius: 14px; background: linear-gradient(180deg, #f6efff, #eadcfb); }
+  .dzf-mini .dzf-svg { width: 100%; }
+  .dzf-amt { align-self: end; color: var(--purple); }
+  .dzf-txt { align-self: start; }
+  .dzf-txt strong { color: var(--ink); }
+  .dzf-txt > span { max-height: none; margin-top: 2px; opacity: 1; }
+  .dzf-steps.rv-in .dzf-mini { --lvl: 0.86; }
+  .dzf-steps:not(.rv-anim) .dzf-mini { --lvl: 0.86; }
+  .dzf-steps .dzf-mini .dzf-liquid, .dzf-steps .dzf-mini .dzf-shine { transition-delay: calc(0.3s + var(--i) * 0.15s); }
+}
+@media (max-width: 480px) {
+  .dzf-btn { grid-template-columns: 88px minmax(0, 1fr); column-gap: 12px; padding: 12px; }
+  .dzf-amt { font-size: 1.1rem; }
+}
+
+/* ==========================================================================
+   White Diesel: "A supply you can count on" figures as odometers. main.js turns each [data-odo]
+   number into columns of digits that roll up to the value when the band comes into view.
+   ========================================================================== */
+.odo { display: inline-flex; font-variant-numeric: tabular-nums; }
+.odo-d { position: relative; display: inline-block; height: 1em; overflow: hidden; line-height: 1; }
+.odo-col { display: block; transform: translateY(0); transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.15, 1); transition-delay: var(--dl, 0s); }
+.odo-col > span { display: block; height: 1em; line-height: 1; text-align: center; }
+.odo-sep { display: inline-block; line-height: 1; }
+.dzv-stats dt { line-height: 1; }
+@media (prefers-reduced-motion: reduce) { .odo-col { transition: none; } }
+
+/* ==========================================================================
+   White Diesel: industries as a bento grid (.dzi)
+   ========================================================================== */
+.dzi { padding: clamp(56px, 6vw, 96px) 0; background: #ffffff; }
+.dzi-head { max-width: 760px; margin: 0 auto clamp(28px, 3vw, 44px); text-align: center; }
+.dzi-head h2 { margin: 0; color: var(--ink); font-family: var(--font); font-size: clamp(2rem, 3vw, 3.2rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.045em; }
+.dzi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 13vw, 200px); gap: 14px; margin: 0; padding: 0; list-style: none;
+  grid-template-areas: "haul haul gen event" "haul haul film event" "build build plant civil" "waste public cta cta"; }
+.dzi-haul { grid-area: haul; } .dzi-gen { grid-area: gen; } .dzi-event { grid-area: event; } .dzi-film { grid-area: film; }
+.dzi-build { grid-area: build; } .dzi-plant { grid-area: plant; } .dzi-civil { grid-area: civil; } .dzi-waste { grid-area: waste; }
+.dzi-public { grid-area: public; } .dzi-cta { grid-area: cta; }
+.dzi-tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(18px, 1.8vw, 24px); border-radius: 24px; overflow: hidden;
+  background: #faf7fe; box-shadow: 0 0 0 1px rgba(121, 31, 200, 0.08); transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease; }
+.dzi-tile:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(158, 63, 253, 0.2), 0 24px 44px -26px rgba(70, 20, 140, 0.55); }
+.dzi-ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #ffffff; color: var(--purple); box-shadow: 0 0 0 1px rgba(121, 31, 200, 0.1), 0 8px 18px -12px rgba(70, 20, 140, 0.4); }
+.dzi-ic svg { width: 30px; height: 30px; fill: none; stroke: currentColor; }
+.dzi-name { color: var(--ink); font-family: var(--font); font-size: clamp(1.02rem, 1.2vw, 1.2rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+/* a couple of icon tiles in purple for rhythm */
+.dzi-gen, .dzi-civil { background: linear-gradient(150deg, #5b14a8 0%, #791fc8 55%, #a10fc4 100%); box-shadow: none; }
+.dzi-gen .dzi-name, .dzi-civil .dzi-name { color: #ffffff; }
+.dzi-gen .dzi-ic, .dzi-civil .dzi-ic { background: rgba(255, 255, 255, 0.14); color: #ffffff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
+/* photo tiles */
+.dzi-photo { padding: 0; background: #220843; }
+.dzi-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.dzi-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 4, 40, 0) 45%, rgba(20, 4, 40, 0.78) 100%); }
+.dzi-photo:hover img { transform: scale(1.05); }
+.dzi-label { position: absolute; z-index: 1; right: 20px; bottom: 18px; left: 20px; display: flex; align-items: center; gap: 12px; color: #ffffff; font-family: var(--font);
+  font-size: clamp(1.05rem, 1.3vw, 1.35rem); font-weight: 700; letter-spacing: -0.02em; }
+.dzi-label .dzi-ic { width: 44px; height: 44px; border-radius: 14px; background: rgba(255, 255, 255, 0.16); color: #ffffff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.dzi-label .dzi-ic svg { width: 26px; height: 26px; }
+.dzi-haul img { object-position: 60% 50%; }
+.dzi-event img { object-position: 62% 60%; }
+/* the "not on the list" tile */
+.dzi-cta { padding: 0; background: #220843; box-shadow: none; }
+.dzi-cta a { display: flex; flex-direction: column; justify-content: center; gap: 6px; height: 100%; padding: clamp(20px, 2.2vw, 30px); color: #ffffff; text-decoration: none;
+  background: radial-gradient(90% 140% at 100% 0%, rgba(189, 8, 203, 0.55) 0%, rgba(189, 8, 203, 0) 60%), linear-gradient(150deg, #2a0a52 0%, #3d0f74 100%); }
+.dzi-cta-k { color: #e9a6ff; font-family: var(--font); font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.dzi-cta strong { font-family: var(--font); font-size: clamp(1.25rem, 1.8vw, 1.7rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
+.dzi-cta-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; color: rgba(255, 255, 255, 0.86); font-family: var(--font); font-size: 15px; font-weight: 700; }
+.dzi-cta-go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s ease; }
+.dzi-cta a:hover .dzi-cta-go svg { transform: translateX(4px); }
+@media (prefers-reduced-motion: no-preference) {
+  .dzi-grid.rv-anim:not(.rv-in) > li { opacity: 0; transform: translateY(20px) scale(0.98); }
+  .dzi-grid.rv-in > li { transition: opacity 0.6s ease calc(var(--d, 0) * 1s), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--d, 0) * 1s), box-shadow 0.4s ease; }
+  .dzi-grid > li:nth-child(1) { --d: 0; } .dzi-grid > li:nth-child(2) { --d: 0.06; } .dzi-grid > li:nth-child(3) { --d: 0.12; } .dzi-grid > li:nth-child(4) { --d: 0.18; }
+  .dzi-grid > li:nth-child(5) { --d: 0.24; } .dzi-grid > li:nth-child(6) { --d: 0.3; } .dzi-grid > li:nth-child(7) { --d: 0.36; } .dzi-grid > li:nth-child(8) { --d: 0.42; }
+  .dzi-grid > li:nth-child(9) { --d: 0.48; } .dzi-grid > li:nth-child(10) { --d: 0.54; }
+}
+@media (max-width: 1000px) {
+  .dzi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(140px, 24vw, 190px);
+    grid-template-areas: "haul haul" "haul haul" "event gen" "event film" "build build" "plant civil" "waste public" "cta cta"; }
+}
+@media (max-width: 520px) {
+  .dzi-grid { gap: 10px; grid-auto-rows: 132px; }
+  .dzi-tile { border-radius: 20px; padding: 16px; }
+  .dzi-ic { width: 44px; height: 44px; border-radius: 14px; }
+  .dzi-ic svg { width: 25px; height: 25px; }
+  .dzi-name { font-size: 0.98rem; }
+  .dzi-label { right: 14px; bottom: 14px; left: 14px; font-size: 1rem; }
+}
+/* White Diesel story on short laptop windows: tighter so it fits under the header */
+@media (min-width: 901px) and (max-height: 760px) {
+  .dzf-copy h2 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); }
+  .dzf-lead { display: none; }
+  .dzf-steps { margin-top: 14px; }
+  .dzf-btn { padding: 8px 14px; }
+  .dzf-step.is-on .dzf-txt > span { max-height: 3.2em; }
+  .dzf-help { margin-top: 12px; }
+  .dzf-help p { display: none; }
+  .dzf-stage { height: min(70vh, 460px); min-height: 300px; }
+  .dzf-art .dzf-svg { max-height: 34vh; }
+}

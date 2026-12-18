@@ -443,6 +443,102 @@
     update();
   });
 
+  // ---------- White Diesel: "Any quantity" scroll story ----------
+  // While the tall .dzf section scrolls past, its contents stick under the header and the scroll
+  // position (--p, 0 to 1) picks one of four stages: that picture fills with fuel, the readout
+  // counts to its litres and its size lights up in the list. Clicking a size scrolls to its stage.
+  // At 900px and below the CSS shows a plain list instead, so this only runs on wider screens.
+  var dzf = document.querySelector(".dzf");
+  if (dzf) {
+    var dzfArts = dzf.querySelectorAll(".dzf-art");
+    var dzfSteps = dzf.querySelectorAll(".dzf-step");
+    var dzfNum = dzf.querySelector(".dzf-num");
+    var dzfWide = window.matchMedia("(min-width: 901px)");
+    var dzfStill = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var dzfStage = -1, dzfShown = 20, dzfAnim = 0, dzfQueued = false;
+    var dzfFmt = function (n) { return Math.round(n).toLocaleString("en-GB"); };
+    var dzfCount = function (to) {
+      window.cancelAnimationFrame(dzfAnim);
+      var from = dzfShown, t0 = null, dur = dzfStill ? 0 : 900;
+      var tick = function (ts) {
+        if (t0 === null) t0 = ts;
+        var k = dur ? Math.min(1, (ts - t0) / dur) : 1;
+        dzfShown = from + (to - from) * (1 - Math.pow(1 - k, 3));
+        dzfNum.textContent = dzfFmt(dzfShown);
+        if (k < 1) dzfAnim = window.requestAnimationFrame(tick);
+      };
+      dzfAnim = window.requestAnimationFrame(tick);
+    };
+    var dzfSet = function (i) {
+      if (i === dzfStage) return;
+      dzfStage = i;
+      for (var k = 0; k < dzfArts.length; k++) {
+        dzfArts[k].classList.toggle("is-on", k === i);
+        dzfArts[k].classList.toggle("is-past", k < i);
+        dzfSteps[k].classList.toggle("is-on", k === i);
+      }
+      dzfCount(parseInt(dzfSteps[i].getAttribute("data-litres"), 10) || 0);
+    };
+    var dzfUpdate = function () {
+      dzfQueued = false;
+      if (!dzfWide.matches) return;
+      var header = document.querySelector(".site-header");
+      var top = header ? Math.round(header.getBoundingClientRect().bottom) : 108;
+      dzf.style.setProperty("--dzf-top", Math.max(0, top) + "px");
+      var r = dzf.getBoundingClientRect();
+      var run = dzf.offsetHeight - (window.innerHeight - top);
+      var p = run > 0 ? Math.max(0, Math.min(1, (top - r.top) / run)) : 0;
+      dzf.style.setProperty("--p", p.toFixed(3));
+      dzfSet(Math.min(dzfArts.length - 1, Math.floor(p * dzfArts.length * 0.999)));
+    };
+    var dzfQueue = function () { if (!dzfQueued) { dzfQueued = true; window.requestAnimationFrame(dzfUpdate); } };
+    Array.prototype.forEach.call(dzfSteps, function (step, i) {
+      step.querySelector(".dzf-btn").addEventListener("click", function () {
+        if (!dzfWide.matches) return;
+        var header = document.querySelector(".site-header");
+        var top = header ? header.getBoundingClientRect().bottom : 108;
+        var run = dzf.offsetHeight - (window.innerHeight - top);
+        var y = dzf.getBoundingClientRect().top + window.pageYOffset - top + run * (i + 0.5) / dzfArts.length;
+        window.scrollTo({ top: y, behavior: dzfStill ? "auto" : "smooth" });
+      });
+    });
+    window.addEventListener("scroll", dzfQueue, { passive: true });
+    window.addEventListener("resize", dzfQueue);
+    dzfUpdate();
+  }
+
+  // ---------- Odometer figures ----------
+  // Each [data-odo] number becomes columns of digits (0 to 9) that roll up to its value, the
+  // last digits turning furthest, once it is well into view. Screen readers read the dt's label.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-odo]"), function (el) {
+    var text = parseInt(el.getAttribute("data-odo"), 10).toLocaleString("en-GB");
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still || !("IntersectionObserver" in window)) return;
+    el.textContent = "";
+    el.classList.add("odo");
+    el.setAttribute("aria-hidden", "true");
+    var cols = [], n = 0;
+    text.split("").forEach(function (ch) {
+      if (!/\d/.test(ch)) { var s = document.createElement("span"); s.className = "odo-sep"; s.textContent = ch; el.appendChild(s); return; }
+      var d = document.createElement("span"); d.className = "odo-d";
+      var col = document.createElement("span"); col.className = "odo-col";
+      // two full turns then the digit, so even a 0 rolls
+      for (var k = 0; k < 30; k++) { var c = document.createElement("span"); c.textContent = String(k % 10); col.appendChild(c); }
+      col.style.setProperty("--dl", (n * 0.08) + "s");
+      col.setAttribute("data-to", String(20 + parseInt(ch, 10)));
+      n++;
+      d.appendChild(col); el.appendChild(d); cols.push(col);
+    });
+    var obs = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      obs.disconnect();
+      window.setTimeout(function () {
+        cols.forEach(function (col) { col.style.transform = "translateY(" + (-parseInt(col.getAttribute("data-to"), 10)) + "em)"; });
+      }, 150);
+    }, { threshold: 0.6 });
+    obs.observe(el);
+  });
+
   // ---------- Conveyor belt (AdBlue pumps) ----------
   // The pump cards glide slowly to the right in an endless loop. Copies of the set are
   // added (hidden from screen readers) until the belt is wider than the screen, and the
