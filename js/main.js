@@ -443,16 +443,20 @@
     update();
   });
 
-  // ---------- White Diesel: opening fuel fill ----------
-  // The fill (html.ff-on, set in the page head) rises, holds and drains in about 2.6 seconds; then
+  // ---------- White Diesel: opening dashboard fuel gauge ----------
+  // The dashboard gauge (html.ff-on, set in the page head) fills and zooms away in about 3 seconds; then
   // it is removed and the hero's entrance animations, held until now, play.
   var fuelFill = document.querySelector(".fuelfill");
   if (fuelFill) {
     var ffDone = function () {
-      document.documentElement.classList.remove("ff-on");
+      document.documentElement.classList.remove("ff-on", "ff-go");
       if (fuelFill.parentNode) fuelFill.parentNode.removeChild(fuelFill);
     };
-    if (document.documentElement.classList.contains("ff-on")) window.setTimeout(ffDone, 2650);
+    if (document.documentElement.classList.contains("ff-on")) {
+      // the page starts playing in as the gauge zooms away
+      window.setTimeout(function () { document.documentElement.classList.add("ff-go"); }, 2400);
+      window.setTimeout(ffDone, 3100);
+    }
     else ffDone();
   }
   // ---------- Conveyor belt (AdBlue pumps) ----------

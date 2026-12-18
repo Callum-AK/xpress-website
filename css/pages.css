@@ -9858,27 +9858,30 @@ main.page-diesel .dzh--photo .dzh-bgphoto img { object-position: 97% 55%; transf
 .gl-stats:has(.esd-brands--many) .gl-stat--brands { grid-column: 1 / -1; min-height: 0; }
 @media (max-width: 640px) { .gl-stats:has(.esd-brands--many) { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- White Diesel: opening fuel fill ----------
-   Purple fuel rises from the bottom and fills the screen (a wavy surface on top), the white Xpress
-   mark shows for a moment, then the fuel drains back down and the page is there. While it runs
-   (html.ff-on) the hero's own entrance animations wait, so they play as the page appears. */
+/* ---------- White Diesel: opening dashboard fuel gauge ----------
+   A dark dashboard fills the screen with the car-style fuel gauge (.dzg3) large in the middle: the
+   low-fuel light glows amber, the needle sweeps from E to F, FULL lights up, then the gauge zooms
+   past you and the dashboard fades into the page. While it runs (html.ff-on) the hero's own
+   entrance animations wait, so they play as the page appears. */
 .fuelfill { display: none; }
-html.ff-on .fuelfill { position: fixed; z-index: 10000; inset: 0; display: block !important; overflow: hidden; pointer-events: none; }
-html.ff-on main *, html.ff-on main *::before, html.ff-on main *::after { animation-play-state: paused !important; }
-.ff-tank { position: absolute; right: 0; bottom: 0; left: 0; height: 100%;
-  background: radial-gradient(80% 60% at 50% 40%, rgba(189, 8, 203, 0.28), rgba(189, 8, 203, 0) 70%), linear-gradient(180deg, #8f2df0 0%, #6a17c0 45%, #3d0f74 100%);
-  transform: translateY(calc(100% + 60px));
-  animation: ff-rise 1.15s cubic-bezier(0.5, 0.05, 0.25, 1) 0.1s forwards, ff-drain 0.85s cubic-bezier(0.6, 0, 0.4, 1) 1.75s forwards; }
-@keyframes ff-rise { to { transform: translateY(0); } }
-@keyframes ff-drain { from { transform: translateY(0); } to { transform: translateY(calc(100% + 60px)); } }
-.ff-wave { position: absolute; left: 0; bottom: 100%; width: 200%; height: 46px; margin-bottom: -1px; background-repeat: repeat-x; background-size: 50% 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46' preserveAspectRatio='none'%3E%3Cpath fill='%238f2df0' d='M0 23 Q150 0 300 23 T600 23 T900 23 T1200 23 V46 H0Z'/%3E%3C/svg%3E");
-  animation: ff-wave 1.4s linear infinite; }
-.ff-wave--back { bottom: calc(100% - 6px); opacity: 0.55; animation-duration: 2.1s; animation-direction: reverse;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 46' preserveAspectRatio='none'%3E%3Cpath fill='%23c56cff' d='M0 23 Q150 46 300 23 T600 23 T900 23 T1200 23 V46 H0Z'/%3E%3C/svg%3E"); }
-@keyframes ff-wave { to { transform: translateX(-50%); } }
-.ff-brand { position: absolute; top: 50vh; left: 50%; display: flex; flex-direction: column; align-items: center; gap: 14px; transform: translate(-50%, -50%);
-  opacity: 0; animation: ff-brand 1.1s ease 0.85s forwards; }
-.ff-brand img { width: clamp(88px, 11vw, 140px); height: auto; filter: brightness(0) invert(1); }
-.ff-brand span { color: rgba(255, 255, 255, 0.9); font-family: var(--font); font-size: 13px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
-@keyframes ff-brand { 0% { opacity: 0; transform: translate(-50%, calc(-50% + 14px)); } 35%, 70% { opacity: 1; transform: translate(-50%, -50%); } 100% { opacity: 0; transform: translate(-50%, calc(-50% - 10px)); } }
+html.ff-on .fuelfill { position: fixed; z-index: 10000; inset: 0; display: block !important; overflow: hidden; pointer-events: none;
+  background: radial-gradient(55% 55% at 50% 50%, rgba(121, 31, 200, 0.28) 0%, rgba(121, 31, 200, 0) 70%), radial-gradient(120% 90% at 50% 50%, #170c29 0%, #0a0612 60%, #040208 100%);
+  animation: ffd-out 0.55s ease 2.5s forwards; }
+html.ff-on:not(.ff-go) main *, html.ff-on:not(.ff-go) main *::before, html.ff-on:not(.ff-go) main *::after { animation-play-state: paused !important; }
+@keyframes ffd-out { to { opacity: 0; visibility: hidden; } }
+.ffd { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(18px, 3vh, 30px); }
+.ffd-gauge { width: min(62vmin, 440px); aspect-ratio: 1; border-radius: 50%;
+  box-shadow: 0 50px 90px -30px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.06), 0 0 140px -30px rgba(158, 63, 253, 0.55);
+  animation: ffd-in 0.45s ease-out both, ffd-zoom 0.6s cubic-bezier(0.55, 0, 0.8, 0.2) 2.4s forwards; }
+.ffd-gauge svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes ffd-in { from { opacity: 0; transform: scale(0.9); } }
+@keyframes ffd-zoom { to { opacity: 0; transform: scale(1.9); } }
+.fuelfill .dzg3 .g3-ndl { animation: dzg-sweep 1.5s cubic-bezier(0.3, 1.2, 0.45, 1) 0.55s backwards; }
+.fuelfill .dzg3 .g3-pump-body, .fuelfill .dzg3 .g3-pump-side { animation: g3-lamp 1.6s ease 0.4s backwards; }
+.fuelfill .dzg3 .g3-pump-hose { animation: g3-lamp-s 1.6s ease 0.4s backwards; }
+.fuelfill .dzg3 .g3-halo { animation: g3-halo 1.5s ease 0.55s backwards; }
+.fuelfill .dzg3 .g3-read { animation: g3-read 0.6s ease 1.85s backwards; }
+.ffd-cap { margin: 0; color: rgba(244, 241, 250, 0.7); font-family: var(--font); font-size: 13px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase;
+  animation: ffd-cap 0.6s ease 0.5s backwards, ffd-capout 0.35s ease 2.35s forwards; }
+@keyframes ffd-cap { from { opacity: 0; transform: translateY(8px); } }
+@keyframes ffd-capout { to { opacity: 0; } }

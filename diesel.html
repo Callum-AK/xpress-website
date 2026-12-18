@@ -23,19 +23,44 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Nunito+Sans:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=202612181655">
-  <link rel="stylesheet" href="css/pages.css?v=202612181655">
-  <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("ff-on");setTimeout(function(){document.documentElement.classList.remove("ff-on")},4000)}</script>
+  <link rel="stylesheet" href="css/styles.css?v=202612181658">
+  <link rel="stylesheet" href="css/pages.css?v=202612181658">
+  <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("ff-on");setTimeout(function(){document.documentElement.classList.remove("ff-on")},5000)}</script>
 </head>
 <body>
-  <!-- Opening fuel fill: as the page opens, purple fuel rises from the bottom and fills the whole
-       screen, the Xpress mark shows for a moment, then the fuel drains away into the page. Only with
-       JavaScript and without reduced motion (the ff-on class in the head); main.js removes it. -->
+  <!-- Opening dashboard: as the page opens, a car fuel gauge fills the screen on a dark dashboard.
+       The low-fuel light glows, the needle sweeps from E up to F and FULL lights up, then the gauge
+       zooms past you into the page. Only with JavaScript and without reduced motion (the ff-on
+       class in the head); main.js removes it. -->
   <div class="fuelfill" aria-hidden="true" style="display:none">
-    <div class="ff-tank">
-      <span class="ff-wave ff-wave--back"></span><span class="ff-wave"></span>
-      <div class="ff-brand"><img src="assets/images/xpress-logo-mark.svg" width="500" height="500" alt=""><span>White Diesel</span></div>
+    <div class="ffd">
+      <div class="ffd-gauge dzg3">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="g3-bezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e7ee"/><stop offset=".18" stop-color="#8d8996"/><stop offset=".5" stop-color="#2b2832"/><stop offset=".82" stop-color="#6d6976"/><stop offset="1" stop-color="#c9c6d0"/></linearGradient>
+            <radialGradient id="g3-face" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#1d1a26"/><stop offset=".72" stop-color="#0b0a10"/><stop offset="1" stop-color="#020203"/></radialGradient>
+            <radialGradient id="g3-cap" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#6a6574"/><stop offset=".5" stop-color="#1f1c25"/><stop offset="1" stop-color="#08070b"/></radialGradient>
+            <linearGradient id="g3-ndl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a3d"/><stop offset="1" stop-color="#e0260f"/></linearGradient>
+            <linearGradient id="g3-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <circle class="g3-bezel" cx="100" cy="100" r="99"/>
+          <circle class="g3-seat" cx="100" cy="100" r="94.5"/>
+          <circle class="g3-face" cx="100" cy="100" r="93"/>
+          <path class="g3-halo" d="M27.25 64 A84 84 0 0 1 172.75 64"/>
+          <path class="g3-red" d="M27.25 64 A84 84 0 0 1 40.6 46.6"/>
+          <g class="g3-ticks"><line class="M r" x1="32.45" y1="67" x2="45.44" y2="74.5"/><line class="m r" x1="38.12" y1="58.52" x2="43.67" y2="62.78"/><line class="m r" x1="44.85" y1="50.85" x2="49.8" y2="55.8"/><line class="m" x1="52.52" y1="44.12" x2="56.78" y2="49.67"/><line class="M" x1="61" y1="38.45" x2="68.5" y2="51.44"/><line class="m" x1="70.15" y1="33.94" x2="72.83" y2="40.4"/><line class="m" x1="79.81" y1="30.66" x2="81.62" y2="37.42"/><line class="m" x1="89.82" y1="28.67" x2="90.73" y2="35.61"/><line class="M" x1="100" y1="28" x2="100" y2="43"/><line class="m" x1="110.18" y1="28.67" x2="109.27" y2="35.61"/><line class="m" x1="120.19" y1="30.66" x2="118.38" y2="37.42"/><line class="m" x1="129.85" y1="33.94" x2="127.17" y2="40.4"/><line class="M" x1="139" y1="38.45" x2="131.5" y2="51.44"/><line class="m" x1="147.48" y1="44.12" x2="143.22" y2="49.67"/><line class="m" x1="155.15" y1="50.85" x2="150.2" y2="55.8"/><line class="m" x1="161.88" y1="58.52" x2="156.33" y2="62.78"/><line class="M" x1="167.55" y1="67" x2="154.56" y2="74.5"/></g>
+          <g class="g3-lbl"><text x="45" y="101">E</text><text class="g3-half" x="100" y="62">½</text><text x="155" y="101">F</text></g>
+          <g class="g3-pump" transform="translate(89.5 136)"><path class="g3-pump-body" d="M1 18V2.2A2.2 2.2 0 0 1 3.2 0h6.6A2.2 2.2 0 0 1 12 2.2V18zM3 3v4.5h7V3z" fill-rule="evenodd"/><path class="g3-pump-hose" d="M12 6h1.6a1.6 1.6 0 0 1 1.6 1.6v6.6a1.3 1.3 0 0 0 2.6 0V5.4L15.4 3"/><path class="g3-pump-side" d="M23.5 9l4-3v6z"/></g>
+          <text class="g3-read" x="100" y="171">FULL</text>
+          <g class="g3-ndl"><path d="M98.6 122 L99.55 24 L100.45 24 L101.4 122 Z"/></g>
+          <circle class="g3-cap" cx="100" cy="106" r="8.5"/>
+          <circle class="g3-cap-ring" cx="100" cy="106" r="8.5"/>
+          <path class="g3-glass" d="M14 96 A86 86 0 0 1 186 96 Q100 74 14 96Z"/>
+        </svg>
+      </div>
+      <p class="ffd-cap">White Diesel</p>
     </div>
+  </div>
   </div>  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ========== HEADER ========== -->
@@ -360,6 +385,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=202612181655"></script>
+  <script src="js/main.js?v=202612181658"></script>
 </body>
 </html>
