@@ -266,32 +266,41 @@
           <h2>A supply you can <span>count on.</span></h2>
         </div>
         <dl class="dzv-stats" data-reveal>
-          <div style="--i:0"><dt aria-label="10+"><span data-odo="10">10</span>+</dt><dd>years in the fuel industry</dd></div>
-          <div style="--i:1"><dt aria-label="365"><span data-odo="365">365</span></dt><dd>days a year</dd></div>
-          <div style="--i:2"><dt aria-label="36,000 litres"><span data-odo="36000">36,000</span>L</dt><dd>in a single delivery</dd></div>
+          <div style="--i:0"><dt><span data-count="10">10</span>+</dt><dd>years in the fuel industry</dd></div>
+          <div style="--i:1"><dt><span data-count="365">365</span></dt><dd>days a year</dd></div>
+          <div style="--i:2"><dt><span data-count="36000">36,000</span>L</dt><dd>in a single delivery</dd></div>
         </dl>
       </div>
     </section>
 
-    <!-- ========== INDUSTRIES: a bento grid. Haulage, events and construction get photo tiles; the other industries
-         are icon tiles; the last tile asks businesses that aren't listed to get in touch. ========== -->
-    <section class="dzi" id="industries">
-      <div class="container">
-        <div class="dzi-head">
-          <p class="eyebrow">Industries we fuel</p>
-          <h2>Industries that are <span class="c-purple">powered by diesel.</span></h2>
-        </div>
-        <ul class="dzi-grid" data-reveal>
-          <li class="dzi-tile dzi-photo dzi-haul"><img src="assets/images/diesel/ind-haulage.jpg" alt="A fuel tanker driving along a country A-road" loading="lazy"><span class="dzi-label"><span class="dzi-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M2 34V14a2 2 0 0 1 2-2h24v22"/><path d="M28 18h9l7 8v8H28"/><circle class="ic-f" cx="11" cy="36" r="4"/><circle class="ic-f" cx="35" cy="36" r="4"/></svg></span>Haulage</span></li>
-          <li class="dzi-tile dzi-gen"><span class="dzi-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><rect class="ic-f" x="6" y="14" width="36" height="22" rx="3"/><path d="M12 36v5M36 36v5M14 20h8v10h-8zM28 21h8M28 26h8M28 31h5"/><path d="M26 6l-4 8h6l-4 8"/></svg></span><span class="dzi-name">Generators</span></li>
-          <li class="dzi-tile dzi-photo dzi-event"><img src="assets/images/diesel/ind-events.jpg" alt="An Xpress fuel tanker parked beside a festival stage" loading="lazy"><span class="dzi-label"><span class="dzi-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M6 40 16 14l10 26"/><path d="M22 40l10-20 10 20"/><path d="M4 40h40"/><path d="M16 14V6l6 3-6 3"/></svg></span>Events &amp; festivals</span></li>
-          <li class="dzi-tile dzi-film"><span class="dzi-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><rect class="ic-f" x="6" y="18" width="30" height="22" rx="3"/><path d="M36 25l8-5v18l-8-5"/><path d="m8 18 4-10 6 2-4 10M18 18l4-10 6 2-4 10"/></svg></span><span class="dzi-name">Film &amp; TV</span></li>
-          <li class="dzi-tile dzi-photo dzi-build"><img src="assets/images/diesel/ind-construction.jpg" alt="An excavator demolishing a building on a construction site" loading="lazy"><span class="dzi-label"><span class="dzi-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M10 42V8l28 6"/><path d="M10 14h28"/><path d="M34 14v10"/><rect class="ic-f" x="30" y="24" width="8" height="6"/><path d="M6 42h14M10 22l6-8M10 30l6-8"/></svg></span>Building &amp; construction</span></li>
-          <li class="dzi-tile dzi-plant"><span class="dzi-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M8 36V22h14l6 8v6"/><path d="M8 22l8-12h6v12"/><path d="M28 30h10v6"/><circle class="ic-f" cx="14" cy="38" r="4"/><circle class="ic-f" cx="32" cy="38" r="4"/></svg></span><span class="dzi-name">Plant hire</span></li>
-          <li class="dzi-tile dzi-civil"><span class="dzi-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path class="ic-f" d="M4 38h20v-8l-6-6H8l-4 6z"/><path d="M18 24 30 10l12 8-4 6"/><path d="M38 24c-2 4-6 6-10 4"/><circle class="ic-d" cx="9" cy="40" r="3"/><circle class="ic-d" cx="20" cy="40" r="3"/></svg></span><span class="dzi-name">Civil engineering &amp; groundworks</span></li>
-          <li class="dzi-tile dzi-waste"><span class="dzi-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M8 14h32M18 14V8h12v6"/><path d="M11 14l2 28h22l2-28"/><path d="M20 20v16M28 20v16"/></svg></span><span class="dzi-name">Waste management</span></li>
-          <li class="dzi-tile dzi-public"><span class="dzi-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M6 18 24 6l18 12"/><path d="M10 18v20M18 18v20M30 18v20M38 18v20M6 42h36"/></svg></span><span class="dzi-name">Public services</span></li>
-          <li class="dzi-tile dzi-cta"><a href="contact.html"><span class="dzi-cta-k">Not on the list?</span><strong>We fuel every kind of business.</strong><span class="dzi-cta-go">Talk to our team <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    <!-- ========== INDUSTRIES: the heading, then one thin row of the industries gliding past
+         like a conveyor belt (the list runs twice so it loops; it pauses on hover). With
+         reduced motion the row stays still and wraps. ========== -->
+    <section class="dz-industries dzb" id="industries">
+      <div class="container dzb-head">
+        <p class="eyebrow">Industries we fuel</p>
+        <h2>Industries that are <span class="c-purple">powered by diesel.</span></h2>
+      </div>
+      <div class="dzb-belt">
+        <ul class="dzb-track" aria-label="Industries we fuel">
+            <li><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><rect class="ic-f" x="6" y="14" width="36" height="22" rx="3"/><path d="M12 36v5M36 36v5M14 20h8v10h-8zM28 21h8M28 26h8M28 31h5"/><path d="M26 6l-4 8h6l-4 8"/></svg></span>Generators</li>
+            <li><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M6 40 16 14l10 26"/><path d="M22 40l10-20 10 20"/><path d="M4 40h40"/><path d="M16 14V6l6 3-6 3"/></svg></span>Events &amp; festivals</li>
+            <li><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><rect class="ic-f" x="6" y="18" width="30" height="22" rx="3"/><path d="M36 25l8-5v18l-8-5"/><path d="m8 18 4-10 6 2-4 10M18 18l4-10 6 2-4 10"/></svg></span>Film &amp; TV</li>
+            <li><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M10 42V8l28 6"/><path d="M10 14h28"/><path d="M34 14v10"/><rect class="ic-f" x="30" y="24" width="8" height="6"/><path d="M6 42h14M10 22l6-8M10 30l6-8"/></svg></span>Building &amp; construction</li>
+            <li><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M8 14h32M18 14V8h12v6"/><path d="M11 14l2 28h22l2-28"/><path d="M20 20v16M28 20v16"/></svg></span>Waste management</li>
+            <li><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path class="ic-f" d="M4 38h20v-8l-6-6H8l-4 6z"/><path d="M18 24 30 10l12 8-4 6"/><path d="M38 24c-2 4-6 6-10 4"/><circle class="ic-d" cx="9" cy="40" r="3"/><circle class="ic-d" cx="20" cy="40" r="3"/></svg></span>Civil engineering &amp; groundworks</li>
+            <li><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M8 36V22h14l6 8v6"/><path d="M8 22l8-12h6v12"/><path d="M28 30h10v6"/><circle class="ic-f" cx="14" cy="38" r="4"/><circle class="ic-f" cx="32" cy="38" r="4"/></svg></span>Plant hire</li>
+            <li><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M6 18 24 6l18 12"/><path d="M10 18v20M18 18v20M30 18v20M38 18v20M6 42h36"/></svg></span>Public services</li>
+            <li><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M2 34V14a2 2 0 0 1 2-2h24v22"/><path d="M28 18h9l7 8v8H28"/><circle class="ic-f" cx="11" cy="36" r="4"/><circle class="ic-f" cx="35" cy="36" r="4"/></svg></span>Haulage</li>
+            <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><rect class="ic-f" x="6" y="14" width="36" height="22" rx="3"/><path d="M12 36v5M36 36v5M14 20h8v10h-8zM28 21h8M28 26h8M28 31h5"/><path d="M26 6l-4 8h6l-4 8"/></svg></span>Generators</li>
+            <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M6 40 16 14l10 26"/><path d="M22 40l10-20 10 20"/><path d="M4 40h40"/><path d="M16 14V6l6 3-6 3"/></svg></span>Events &amp; festivals</li>
+            <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><rect class="ic-f" x="6" y="18" width="30" height="22" rx="3"/><path d="M36 25l8-5v18l-8-5"/><path d="m8 18 4-10 6 2-4 10M18 18l4-10 6 2-4 10"/></svg></span>Film &amp; TV</li>
+            <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M10 42V8l28 6"/><path d="M10 14h28"/><path d="M34 14v10"/><rect class="ic-f" x="30" y="24" width="8" height="6"/><path d="M6 42h14M10 22l6-8M10 30l6-8"/></svg></span>Building &amp; construction</li>
+            <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M8 14h32M18 14V8h12v6"/><path d="M11 14l2 28h22l2-28"/><path d="M20 20v16M28 20v16"/></svg></span>Waste management</li>
+            <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path class="ic-f" d="M4 38h20v-8l-6-6H8l-4 6z"/><path d="M18 24 30 10l12 8-4 6"/><path d="M38 24c-2 4-6 6-10 4"/><circle class="ic-d" cx="9" cy="40" r="3"/><circle class="ic-d" cx="20" cy="40" r="3"/></svg></span>Civil engineering &amp; groundworks</li>
+            <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M8 36V22h14l6 8v6"/><path d="M8 22l8-12h6v12"/><path d="M28 30h10v6"/><circle class="ic-f" cx="14" cy="38" r="4"/><circle class="ic-f" cx="32" cy="38" r="4"/></svg></span>Plant hire</li>
+            <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M6 18 24 6l18 12"/><path d="M10 18v20M18 18v20M30 18v20M38 18v20M6 42h36"/></svg></span>Public services</li>
+            <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 48 48"><path d="M2 34V14a2 2 0 0 1 2-2h24v22"/><path d="M28 18h9l7 8v8H28"/><circle class="ic-f" cx="11" cy="36" r="4"/><circle class="ic-f" cx="35" cy="36" r="4"/></svg></span>Haulage</li>
         </ul>
       </div>
     </section>

@@ -443,38 +443,6 @@
     update();
   });
 
-  // ---------- Odometer figures ----------
-  // Each [data-odo] number becomes columns of digits (0 to 9) that roll up to its value, the
-  // last digits turning furthest, once it is well into view. Screen readers read the dt's label.
-  Array.prototype.forEach.call(document.querySelectorAll("[data-odo]"), function (el) {
-    var text = parseInt(el.getAttribute("data-odo"), 10).toLocaleString("en-GB");
-    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still || !("IntersectionObserver" in window)) return;
-    el.textContent = "";
-    el.classList.add("odo");
-    el.setAttribute("aria-hidden", "true");
-    var cols = [], n = 0;
-    text.split("").forEach(function (ch) {
-      if (!/\d/.test(ch)) { var s = document.createElement("span"); s.className = "odo-sep"; s.textContent = ch; el.appendChild(s); return; }
-      var d = document.createElement("span"); d.className = "odo-d";
-      var col = document.createElement("span"); col.className = "odo-col";
-      // two full turns then the digit, so even a 0 rolls
-      for (var k = 0; k < 30; k++) { var c = document.createElement("span"); c.textContent = String(k % 10); col.appendChild(c); }
-      col.style.setProperty("--dl", (n * 0.08) + "s");
-      col.setAttribute("data-to", String(20 + parseInt(ch, 10)));
-      n++;
-      d.appendChild(col); el.appendChild(d); cols.push(col);
-    });
-    var obs = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      obs.disconnect();
-      window.setTimeout(function () {
-        cols.forEach(function (col) { col.style.transform = "translateY(" + (-parseInt(col.getAttribute("data-to"), 10)) + "em)"; });
-      }, 150);
-    }, { threshold: 0.6 });
-    obs.observe(el);
-  });
-
   // ---------- Conveyor belt (AdBlue pumps) ----------
   // The pump cards glide slowly to the right in an endless loop. Copies of the set are
   // added (hidden from screen readers) until the belt is wider than the screen, and the
