@@ -8155,6 +8155,11 @@ main.page-hvo .hv-belt .dzb-ic { color: #fff; }
 .gtlh .krh-bg img { object-position: 74% 62%; }
 @media (min-width: 1400px) { .gtlh .u35-title .fch-line { white-space: nowrap; }
 }
+/* On wide screens the one-line hero titles (Red Diesel, Kerosene, Shell GTL) can be wider than
+   the 600px text column; let the title take its own width so no letters are clipped. */
+@media (min-width: 1400px) {
+  .rdh .u35-title, .gtlh .u35-title, .kerh .u35-title { width: max-content; max-width: calc(100vw - 96px); }
+}
 @media (max-width: 1000px) { .gtlh .krh-bg img { object-position: 62% 60%; }
 }
 .gtl-shell { background: #ffffff; box-shadow: 0 6px 16px -8px rgba(20, 6, 40, 0.45); }
