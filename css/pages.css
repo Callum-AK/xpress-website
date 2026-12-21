@@ -9885,3 +9885,22 @@ html.ff-on:not(.ff-go) main *, html.ff-on:not(.ff-go) main *::before, html.ff-on
   animation: ffd-cap 0.6s ease 0.5s backwards, ffd-capout 0.35s ease 2.35s forwards; }
 @keyframes ffd-cap { from { opacity: 0; transform: translateY(8px); } }
 @keyframes ffd-capout { to { opacity: 0; } }
+/* Kerosene: short "about kerosene" intro under the hero (heading left, two short paragraphs right) */
+.kr-intro { padding: clamp(56px, 6vw, 88px) 0 clamp(8px, 2vw, 24px); background: #ffffff; scroll-margin-top: 120px; }
+.kr-intro-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+.kr-intro-head h2 { margin: 0; color: var(--ink); font-family: var(--font); font-size: clamp(1.9rem, 3vw, 3rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.04em; }
+.kr-intro-copy p { margin: 0 0 14px; color: rgba(34, 8, 67, 0.75); font-family: var(--font); font-size: clamp(1rem, 1.1vw, 1.1rem); line-height: 1.6; }
+.kr-intro-copy p:last-child { margin-bottom: 0; }
+@media (max-width: 860px) { .kr-intro-inner { grid-template-columns: minmax(0, 1fr); } }
+/* the intro now sits straight under the hero, so it makes room for the hanging feature bar (as the
+   Red Diesel intro does) and the sizes below it go back to their usual spacing */
+@media (min-width: 1001px) { main.page-kero .kr-intro { padding-top: calc(100px + 42px); } main.page-kero .kr-intro ~ .dz-sizes { padding-top: 80px; } }
+@media (min-width: 1001px) and (max-width: 1200px) { main.page-kero .kr-intro { padding-top: calc(100px + 98px); } }
+@media (max-width: 1000px) { main.page-kero .kr-intro ~ .dz-sizes { padding-top: 64px; } }
+/* Kerosene's title runs to three lines, so on desktop it is a little smaller and the hero keeps the
+   same height as the other bulk fuel heroes */
+@media (min-width: 1001px) {
+  .kerh h1.u35-title { font-size: clamp(2.4rem, 3.2vw, 3rem); }
+  .kerh .krh-inner { padding-bottom: 64px; }
+}
+@media (min-width: 1300px) { .kerh .krh-inner { padding-top: 60px; } }
