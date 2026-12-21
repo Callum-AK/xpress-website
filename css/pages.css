@@ -9904,3 +9904,7 @@ html.ff-on:not(.ff-go) main *, html.ff-on:not(.ff-go) main *::before, html.ff-on
   .kerh .krh-inner { padding-bottom: 64px; }
 }
 @media (min-width: 1300px) { .kerh .krh-inner { padding-top: 60px; } }
+/* Kerosene's frosty cottage photo: frame it on the cottage and the oil tank (right-hand side of the
+   photo), so the tank isn't cut off and the sunset sits under the purple fade */
+.kerh .krh-bg img { object-position: 100% 62%; }
+@media (max-width: 1000px) { .kerh .krh-bg img { object-position: 82% 60%; } }
