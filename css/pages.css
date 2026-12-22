@@ -9906,15 +9906,11 @@ html.ff-on:not(.ff-go) main *, html.ff-on:not(.ff-go) main *::before, html.ff-on
 @media (min-width: 1300px) { .kerh .krh-inner { padding-top: 60px; } }
 /* Kerosene's driver photo: framed on the driver and the tank he is filling, with the purple fade
    ending sooner than on the other heroes so his jacket and the logo stay clear */
-.kerh .krh-bg img { object-position: 100% 50%; }
+.kerh .krh-bg img { object-position: 100% 22%; }
 @media (min-width: 1001px) {
   .kerh .krh-bg img { -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24%); mask-image: linear-gradient(90deg, transparent 0%, #000 24%); }
   .kerh .krh-bg::after { background:
     linear-gradient(90deg, rgba(23, 8, 48, 0.85) 0%, rgba(23, 8, 48, 0.6) 34%, rgba(23, 8, 48, 0) 52%),
     linear-gradient(0deg, rgba(23, 8, 48, 0.4) 0%, rgba(23, 8, 48, 0) 28%); }
 }
-@media (max-width: 1000px) { .kerh .krh-bg img { object-position: 76% 50%; } }
-/* small laptops: show more of the photo's left so the driver sits clear of the text */
-@media (min-width: 1001px) and (max-width: 1200px) { .kerh .krh-bg img { object-position: 80% 50%; } .kerh .krh-lead { max-width: 430px; } }
-@media (min-width: 1001px) and (max-width: 1120px) { .kerh .krh-bg img { object-position: 62% 50%; } }
-@media (min-width: 1001px) { .kerh .krh-ghost:not(:hover) { background: rgba(23, 8, 48, 0.72); } } /* readable over the hi-vis sleeve */
+@media (max-width: 1000px) { .kerh .krh-bg img { object-position: 100% 22%; } }
