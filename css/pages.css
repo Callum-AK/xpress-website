@@ -6384,21 +6384,6 @@ main.page-kero.page-rd .dz-sizes { padding-top: 80px; }
   .krh--lube h1 { white-space: nowrap; }
 }
 
-/* Oils & Lubricants hero, lighter: lilac background and dark text on desktop too (the
-   same look the shared hero has on phones), with the photo fading in from the right */
-@media (min-width: 1001px) {
-  .krh--lube { background: #f6f0fd; color: var(--ink); }
-  .krh--lube .krh-bg { background: linear-gradient(100deg, #f8f4ff 0%, #f1e8ff 50%, #faf0fc 100%); }
-  .krh--lube .krh-bg img { -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%); }
-  .krh--lube .krh-bg::after { background: linear-gradient(90deg, rgba(246, 240, 253, 0.95) 0%, rgba(246, 240, 253, 0.6) 34%, rgba(246, 240, 253, 0) 56%); }
-  .krh--lube .krh-eyebrow a { color: var(--magenta); }
-  .krh--lube h1, .krh--lube h1 .fch-line { color: var(--ink); }
-  .krh--lube .krh-sub { color: var(--plum); }
-  .krh--lube .krh-lead { color: var(--ink-deep); }
-  .krh--lube .krh-ghost { border-color: var(--violet); background: var(--white); color: var(--indigo); }
-  .krh--lube .krh-ghost:hover { background: var(--purple); border-color: var(--purple); color: var(--white); }
-}
-
 /* Fuel card pages and Xpress Connect: the hero title matches the Fuel Cards page (two lines
    that rise in, the second in the brand gradient, at the same size) */
 .ec-hero h1.fch-title { font-size: clamp(2.7rem, 4.8vw, 5.6rem); line-height: 1.02; }
@@ -9938,7 +9923,7 @@ main.crisp .rd-date strong, main.crisp .hv-ring-num, main.crisp .hvc-big { lette
 /* hero */
 main.crisp .krh-bg img, main.crisp .dzh--photo .dzh-bgphoto img, main.crisp .dzh--photo .hvs canvas.hvs-grass { animation: none; }
 main.crisp .krh-lead, main.crisp .dzh-lead, main.crisp .bh-sub { text-wrap: pretty; }
-@media (min-width: 1001px) { main.crisp .krh:not(.krh--lube) .krh-lead, main.crisp .dzh--photo .dzh-lead, main.crisp .u35b .bh-sub { color: #ffffff; } }
+@media (min-width: 1001px) { main.crisp .krh-lead, main.crisp .dzh--photo .dzh-lead, main.crisp .u35b .bh-sub { color: #ffffff; } }
 @media (max-width: 1000px) { main.crisp .krh-lead { color: var(--ink); } }
 /* feature bar */
 main.crisp .krh-bar { box-shadow: 0 0 0 1px rgba(34, 8, 67, 0.1), 0 10px 24px -14px rgba(34, 8, 67, 0.35); }
@@ -9981,3 +9966,91 @@ main.crisp .krh--lube .krh-lead { margin-top: 14px; }
 main.crisp .section-head p:not(.eyebrow) { text-wrap: balance; }
 main.crisp .hv-ring-num span { letter-spacing: -0.03em; }
 @media (max-width: 420px) { main.crisp .krh--lube .krh-eyebrow { gap: 8px; font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; } }
+
+/* ==========================================================================
+   Fuel card pages: livelier cards (.page-esso2, all seven card pages)
+   1. Hero: the card is a solid 3D card (.c3): a front, a back and thin edge layers between
+      them. It spins in from the right, then sways, and makes one full turn every 11 seconds.
+      The back shows the same picture as the front, so it never looks mirrored.
+   2. "The card at a glance": plain white background; the tiles flip up one after another.
+   3. "Compare our cards": each card is dealt onto its tile, then keeps swaying gently.
+   Nothing follows the mouse; with reduced motion everything is still.
+   ========================================================================== */
+.esh-stage--photo .c3-wrap { box-shadow: none; perspective: 1300px; }
+.c3 { position: relative; display: block; transform-style: preserve-3d; }
+.c3-layers { position: absolute; inset: 0; display: none; transform-style: preserve-3d; }
+.c3-edge { position: absolute; inset: 0; display: block; width: 100%; height: 100%; filter: brightness(0.62) saturate(0.8); transform: translateZ(calc(var(--z) * -1px)); }
+.c3-face { position: relative; display: block; }
+.c3-face--back { display: none; }
+.c3-shadow { position: absolute; left: 8%; right: 8%; bottom: -13%; height: 16%; border-radius: 50%; background: radial-gradient(closest-side, rgba(12, 3, 28, 0.6), rgba(12, 3, 28, 0)); }
+@media (prefers-reduced-motion: no-preference) {
+  .esh-stage--photo .c3-wrap { animation: c3-fade 0.5s 0.25s ease-out both; will-change: auto; } /* the fade sits out here: on .c3 it would flatten the 3D */
+  .c3-layers { display: block; }
+  .c3-face { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  .c3-face--back { position: absolute; inset: 0; display: block; transform: translateZ(-6px) rotateY(180deg); }
+  .c3 { animation: c3-in 1.7s 0.25s cubic-bezier(0.16, 0.8, 0.24, 1) both, c3-loop 11s 1.95s infinite; will-change: transform; }
+  .c3-shadow { animation: c3-shadow-in 1.7s 0.25s ease-out both, c3-shadow 11s 1.95s infinite; }
+  .c3 .esh-sheen { animation: esh-sheen 5.5s 2.1s ease-in-out infinite; }
+}
+@keyframes c3-in {
+  0%   { transform: translate3d(85%, 12%, -260px) rotateX(14deg) rotateY(-400deg); }
+  100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
+}
+@keyframes c3-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes c3-loop {
+  0%   { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); animation-timing-function: ease-in-out; }
+  18%  { transform: translate3d(0, -14px, 0) rotateX(7deg) rotateY(-24deg); animation-timing-function: ease-in-out; }
+  38%  { transform: translate3d(0, -4px, 0) rotateX(-5deg) rotateY(26deg); animation-timing-function: cubic-bezier(0.55, 0, 0.2, 1); }
+  60%  { transform: translate3d(0, -22px, 0) rotateX(4deg) rotateY(-376deg); animation-timing-function: ease-in-out; }
+  78%  { transform: translate3d(0, -8px, 0) rotateX(-3deg) rotateY(-346deg); animation-timing-function: ease-in-out; }
+  100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(-360deg); }
+}
+@keyframes c3-shadow-in { from { opacity: 0; transform: translateX(60%) scale(0.5); } to { opacity: 1; transform: none; } }
+@keyframes c3-shadow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  38%      { transform: scale(0.92, 1); opacity: 0.95; }
+  49%      { transform: scale(0.45, 0.9); opacity: 0.7; }
+  60%      { transform: scale(0.86, 0.85); opacity: 0.7; }
+}
+
+/* the card at a glance */
+.page-esso2 .esd { overflow-x: clip; background: #ffffff; } /* clip: tiles are wider than the screen for a moment as they flip */
+.page-esso2 .gl-feats li { background: #faf7fe; box-shadow: inset 0 0 0 1px rgba(121, 31, 200, 0.09); }
+.page-esso2 .gl-feats li:hover { box-shadow: inset 0 0 0 1px rgba(158, 63, 253, 0.35), 0 18px 34px -24px rgba(70, 20, 140, 0.5); }
+.page-esso2 .gl-stat:not(:first-child) { box-shadow: inset 0 0 0 1px rgba(121, 31, 200, 0.12); }
+.page-esso2 .gl-stat--brands .esd-brands li { box-shadow: 0 0 0 1px rgba(121, 31, 200, 0.12); }
+.page-esso2 .gl-ic { background: #ffffff; }
+.page-esso2 .gl-lbl { color: rgba(34, 8, 67, 0.86); }
+.page-esso2 .gl-stat:first-child .gl-lbl { color: rgba(255, 255, 255, 0.92); }
+@media (prefers-reduced-motion: no-preference) {
+  .page-esso2 .desc-anim .gl-stat { opacity: 0; transform: perspective(1100px) translateY(40px) rotateX(-62deg); transform-origin: 50% 100%;
+    transition: opacity 0.5s ease calc(var(--i) * 0.16s), transform 1s cubic-bezier(0.2, 0.9, 0.25, 1.12) calc(var(--i) * 0.16s); }
+  .page-esso2 .desc-anim.desc-play .gl-stat { opacity: 1; transform: none; }
+  .page-esso2 .gl-feats.rv-anim > li { animation: none; }
+  .page-esso2 .gl-feats.rv-anim:not(.rv-in) > li { opacity: 0; }
+  .page-esso2 .gl-feats.rv-in > li { animation: gl-flip 0.85s cubic-bezier(0.2, 0.8, 0.25, 1.08) calc(0.1s + var(--i) * 0.1s) backwards; }
+  .page-esso2 .gl-feats.rv-in .gl-ic { animation: gl-pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.45s + var(--i) * 0.1s) backwards, gl-nod 9s ease-in-out calc(2.5s + var(--i) * 0.3s) infinite; }
+  /* a band of light crosses the purple tile now and then */
+  .page-esso2 .gl-stat:first-child::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0) 60%) no-repeat; background-size: 260% 100%; background-position: 160% 0; animation: esh-sheen 7s 1.4s ease-in-out infinite; }
+}
+@keyframes gl-flip { from { opacity: 0; transform: perspective(900px) translateY(26px) rotateY(-70deg); } to { opacity: 1; transform: perspective(900px) translateY(0) rotateY(0deg); } }
+@keyframes gl-pop { from { transform: scale(0.3) rotate(-25deg); } }
+@keyframes gl-nod { 0%, 8%, 100% { transform: none; } 3% { transform: translateY(-5px) rotate(-6deg); } 6% { transform: translateY(0) rotate(3deg); } }
+
+/* compare our cards */
+.page-esso2 .fcx-card-img img { transform: none; rotate: -6deg; transition: rotate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.page-esso2 .fcx-cards a:hover .fcx-card-img img, .page-esso2 .fcx-cards a:focus-visible .fcx-card-img img { transform: none; rotate: 0deg; scale: 1.14; }
+@media (prefers-reduced-motion: no-preference) {
+  .page-esso2 .fcx-cards.rv-anim:not(.rv-in) .fcx-card-img img { opacity: 0; }
+  .page-esso2 .fcx-cards.rv-in .fcx-card-img img {
+    animation: fcx-deal 1s cubic-bezier(0.18, 0.85, 0.3, 1.06) calc(0.25s + var(--i) * 0.14s) backwards,
+               fcx-sway 6.5s ease-in-out calc(1.25s + var(--i) * 0.14s) infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .page-esso2 .fcx-card-img img { transition: none; } }
+@keyframes fcx-deal { 0% { opacity: 0; transform: perspective(800px) translate(-90%, -130%) rotateZ(-70deg) rotateY(60deg); } 30% { opacity: 1; } 100% { opacity: 1; transform: perspective(800px) translate(0, 0) rotateZ(0deg) rotateY(0deg); } }
+@keyframes fcx-sway {
+  0%, 100% { transform: perspective(800px) translateY(0) rotateY(0deg) rotateX(0deg); }
+  28%      { transform: perspective(800px) translateY(-6px) rotateY(-24deg) rotateX(6deg); }
+  70%      { transform: perspective(800px) translateY(-3px) rotateY(24deg) rotateX(-5deg); }
+}
