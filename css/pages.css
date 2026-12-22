@@ -9927,37 +9927,57 @@ html.ff-on:not(.ff-go) main *, html.ff-on:not(.ff-go) main *::before, html.ff-on
     linear-gradient(0deg, rgba(23, 8, 48, 0.4) 0%, rgba(23, 8, 48, 0) 28%); }
 }
 @media (max-width: 1000px) { .kerh .krh-bg img { object-position: 100% 22%; } }
-/* ---------- Kerosene: crisper and clearer (only on main.kero-crisp) ----------
-   Opens up the tight letter spacing, darkens the small text, keeps the hero photo still and free
-   of haze, and swaps the big soft shadows for thin lines. */
-.kero-crisp { --body-tracking: -0.012em; }
-.kero-crisp h1, .kero-crisp h2, .kero-crisp .krh h1 { letter-spacing: -0.035em; }
-.kero-crisp h3, .kero-crisp strong, .kero-crisp .dz-size-amount, .kero-crisp .dzv-stats dt { letter-spacing: -0.02em; }
+/* ---------- Bulk fuel pages: crisp and clear (main.crisp) ----------
+   Shared by Kerosene, HVO, White Diesel, Ultra 35, GTL, Red Diesel and Lubricants. Opens up the
+   tight letter spacing, darkens the small text, keeps the hero photo still, and swaps the big
+   soft shadows for thin lines. Colours come from --purple, so the green pages stay green. */
+main.crisp { --body-tracking: -0.012em; --crisp-ink: rgba(34, 8, 67, 0.87); --crisp-line: color-mix(in srgb, var(--purple) 24%, transparent); }
+main.crisp h1, main.crisp h2, main.crisp .krh h1, main.crisp .dzh h1, main.crisp .u35b .bh-title { letter-spacing: -0.035em; }
+main.crisp h3, main.crisp strong, main.crisp .dz-size .dz-size-amount, main.crisp .dzv-stats dt { letter-spacing: -0.02em; }
+main.crisp .rd-date strong, main.crisp .hv-ring-num, main.crisp .hvc-big { letter-spacing: -0.03em; }
 /* hero */
-.kero-crisp .krh-bg img { animation: none; }
-.kero-crisp .krh-lead { max-width: min(30em, 42vw); margin: 14px 0 24px; color: #ffffff; font-size: clamp(1.05rem, 1.2vw, 1.25rem); }
-@media (min-width: 1001px) {
-  .kero-crisp .krh-bg img { -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 20%); mask-image: linear-gradient(90deg, transparent 0%, #000 20%); }
-  .kero-crisp .krh-bg::after { background: linear-gradient(90deg, rgba(23, 8, 48, 0.92) 0%, rgba(23, 8, 48, 0.72) 34%, rgba(23, 8, 48, 0) 50%); }
-  .kero-crisp .krh .krh-inner { padding-top: 46px; padding-bottom: 60px; }
-}
-@media (max-width: 1000px) { .kero-crisp .krh-lead { max-width: 36em; color: var(--ink); } }
+main.crisp .krh-bg img, main.crisp .dzh--photo .dzh-bgphoto img, main.crisp .dzh--photo .hvs canvas.hvs-grass { animation: none; }
+main.crisp .krh-lead, main.crisp .dzh-lead, main.crisp .bh-sub { text-wrap: pretty; }
+@media (min-width: 1001px) { main.crisp .krh:not(.krh--lube) .krh-lead, main.crisp .dzh--photo .dzh-lead, main.crisp .u35b .bh-sub { color: #ffffff; } }
+@media (max-width: 1000px) { main.crisp .krh-lead { color: var(--ink); } }
 /* feature bar */
-.kero-crisp .krh-bar { box-shadow: 0 0 0 1px rgba(34, 8, 67, 0.1), 0 10px 24px -14px rgba(34, 8, 67, 0.35); }
-.kero-crisp .krh-bar li > span:last-child { color: rgba(34, 8, 67, 0.86); font-size: 15px; text-wrap: balance; }
-/* text sections */
-.kero-crisp .kr-intro { padding-bottom: clamp(48px, 5vw, 72px); }
-.kero-crisp .kr-intro-copy p { color: rgba(34, 8, 67, 0.88); font-size: clamp(1.05rem, 1.15vw, 1.15rem); }
-.kero-crisp .section-head p:not(.eyebrow), .kero-crisp .dz-size-help p { color: rgba(34, 8, 67, 0.86) !important; }
-main.page-kero.kero-crisp:not(.page-rd):not(.page-u35) .dz-sizes--compact { padding-top: clamp(48px, 4.5vw, 72px); }
-main.kero-crisp.page-diesel .dz-sizes--compact .dz-size-grid { border-color: rgba(121, 31, 200, 0.26); box-shadow: none; }
-main.kero-crisp.page-diesel .dz-sizes--compact .dz-size h3 { font-size: 15px; }
-.kero-crisp .dzv-stats dd { color: rgba(255, 255, 255, 0.9); font-size: 15.5px; }
-.kero-crisp .dzb-track li { box-shadow: none; border-color: rgba(121, 31, 200, 0.24); }
-/* fleet: flat icons and a thin outline */
-.kero-crisp .kr-fleet .ad-how-panel { border-color: rgba(121, 31, 200, 0.2); box-shadow: none; }
-.kero-crisp .kr-fleet .ad-how-copy p:not(.eyebrow) { color: rgba(34, 8, 67, 0.86); }
-.kero-crisp .kr-fleet .ad-how-ic { background: var(--purple); box-shadow: 0 0 0 6px #f3eafe; }
-.kero-crisp .kr-fleet .ad-how-steps::before { background: #dcc6f7; }
-.kero-crisp .ap-help-copy p:not(.eyebrow) { color: rgba(255, 255, 255, 0.92); }
-.kero-crisp .kr-intro-copy p, .kero-crisp .krh-lead { text-wrap: pretty; }
+main.crisp .krh-bar { box-shadow: 0 0 0 1px rgba(34, 8, 67, 0.1), 0 10px 24px -14px rgba(34, 8, 67, 0.35); }
+main.crisp .krh-bar li > span:last-child, main.crisp .krh-bar li > span > span { color: var(--crisp-ink); font-size: 15px; text-wrap: balance; }
+/* small text on white and lilac */
+main.crisp .section-head p:not(.eyebrow), main.crisp .dz-size-help p { color: var(--crisp-ink) !important; }
+main.crisp .kr-intro-copy p, main.crisp .rd-intro-copy > p:not(.eyebrow):not(.rd-aka-k), main.crisp .rd-date-text,
+main.crisp .rd-order-grid a > span:not(.rd-order-ic), main.crisp .u35-calc-copy p:not(.eyebrow), main.crisp .u35-steps p,
+main.crisp .u35-faq-list details p, main.crisp .hv-rings p:not(.hv-ring-num), main.crisp .lb-belt-sub, main.crisp .op-points li > span,
+main.crisp .kr-fleet .ad-how-copy p:not(.eyebrow) { color: var(--crisp-ink); text-wrap: pretty; }
+main.crisp .rd-aka-k { color: rgba(34, 8, 67, 0.72); }
+/* small text on the dark panels */
+main.crisp .dzv-stats dd { color: rgba(255, 255, 255, 0.9); font-size: 15.5px; }
+main.crisp .ap-help-copy p:not(.eyebrow), main.crisp .rd-elig-head p:not(.eyebrow), main.crisp .ab-cta-copy p { color: rgba(255, 255, 255, 0.92); }
+main.crisp .ap-contact-label, main.crisp .rd-res--idle, main.crisp .hvc-big small { color: rgba(255, 255, 255, 0.86); }
+main.crisp .hvc-note, main.crisp .rd-elig-note { color: rgba(255, 255, 255, 0.78); font-size: 13.5px; }
+/* boxes: thin outlines, no blur */
+main.crisp.page-diesel .dz-sizes--compact .dz-size-grid { border-color: var(--crisp-line); box-shadow: none; }
+main.crisp.page-diesel .dz-sizes--compact .dz-size h3 { font-size: 15px; }
+main.crisp .dzb-track li { border-color: var(--crisp-line); box-shadow: none; }
+main.crisp .ap-help-panel, main.crisp .hv-eng-panel, main.crisp .rd-elig-panel, main.crisp .hvc-panel { box-shadow: none; }
+
+/* Kerosene only */
+main.crisp .kerh .krh-lead { max-width: min(30em, 42vw); margin: 14px 0 24px; font-size: clamp(1.05rem, 1.2vw, 1.25rem); }
+@media (min-width: 1001px) {
+  main.crisp .kerh .krh-bg img { -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 20%); mask-image: linear-gradient(90deg, transparent 0%, #000 20%); }
+  main.crisp .kerh .krh-bg::after { background: linear-gradient(90deg, rgba(23, 8, 48, 0.92) 0%, rgba(23, 8, 48, 0.72) 34%, rgba(23, 8, 48, 0) 50%); }
+  main.crisp .kerh .krh-inner { padding-top: 46px; padding-bottom: 60px; }
+}
+@media (max-width: 1000px) { main.crisp .kerh .krh-lead { max-width: 36em; } }
+main.crisp .kr-intro { padding-bottom: clamp(48px, 5vw, 72px); }
+main.crisp .kr-intro-copy p { font-size: clamp(1.05rem, 1.15vw, 1.15rem); }
+main.crisp .kr-intro + .dz-sizes--compact { padding-top: clamp(48px, 4.5vw, 72px) !important; }
+main.crisp .kr-fleet .ad-how-panel { border-color: var(--crisp-line); box-shadow: none; }
+main.crisp .kr-fleet .ad-how-ic { background: var(--purple); box-shadow: 0 0 0 6px #f3eafe; }
+main.crisp .kr-fleet .ad-how-steps::before { background: #dcc6f7; }
+/* Red Diesel: keeps its intro on two lines; Lubricants: a little air under the headline */
+main.crisp .rdh .krh-lead { max-width: 37em; }
+main.crisp .krh--lube .krh-lead { margin-top: 14px; }
+main.crisp .section-head p:not(.eyebrow) { text-wrap: balance; }
+main.crisp .hv-ring-num span { letter-spacing: -0.03em; }
+@media (max-width: 420px) { main.crisp .krh--lube .krh-eyebrow { gap: 8px; font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; } }

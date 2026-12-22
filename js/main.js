@@ -60,6 +60,8 @@
   }
 
   reserveHeaderSpace();
+  // measure again once the web fonts are in: the fallback font can wrap the menu and leave a gap
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveHeaderSpace);
   onScroll();
   window.addEventListener("resize", reserveHeaderSpace);
   window.addEventListener("scroll", onScroll, { passive: true });
