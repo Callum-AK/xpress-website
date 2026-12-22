@@ -9927,3 +9927,37 @@ html.ff-on:not(.ff-go) main *, html.ff-on:not(.ff-go) main *::before, html.ff-on
     linear-gradient(0deg, rgba(23, 8, 48, 0.4) 0%, rgba(23, 8, 48, 0) 28%); }
 }
 @media (max-width: 1000px) { .kerh .krh-bg img { object-position: 100% 22%; } }
+/* ---------- Kerosene: crisper and clearer (only on main.kero-crisp) ----------
+   Opens up the tight letter spacing, darkens the small text, keeps the hero photo still and free
+   of haze, and swaps the big soft shadows for thin lines. */
+.kero-crisp { --body-tracking: -0.012em; }
+.kero-crisp h1, .kero-crisp h2, .kero-crisp .krh h1 { letter-spacing: -0.035em; }
+.kero-crisp h3, .kero-crisp strong, .kero-crisp .dz-size-amount, .kero-crisp .dzv-stats dt { letter-spacing: -0.02em; }
+/* hero */
+.kero-crisp .krh-bg img { animation: none; }
+.kero-crisp .krh-lead { max-width: min(30em, 42vw); margin: 14px 0 24px; color: #ffffff; font-size: clamp(1.05rem, 1.2vw, 1.25rem); }
+@media (min-width: 1001px) {
+  .kero-crisp .krh-bg img { -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 20%); mask-image: linear-gradient(90deg, transparent 0%, #000 20%); }
+  .kero-crisp .krh-bg::after { background: linear-gradient(90deg, rgba(23, 8, 48, 0.92) 0%, rgba(23, 8, 48, 0.72) 34%, rgba(23, 8, 48, 0) 50%); }
+  .kero-crisp .krh .krh-inner { padding-top: 46px; padding-bottom: 60px; }
+}
+@media (max-width: 1000px) { .kero-crisp .krh-lead { max-width: 36em; color: var(--ink); } }
+/* feature bar */
+.kero-crisp .krh-bar { box-shadow: 0 0 0 1px rgba(34, 8, 67, 0.1), 0 10px 24px -14px rgba(34, 8, 67, 0.35); }
+.kero-crisp .krh-bar li > span:last-child { color: rgba(34, 8, 67, 0.86); font-size: 15px; text-wrap: balance; }
+/* text sections */
+.kero-crisp .kr-intro { padding-bottom: clamp(48px, 5vw, 72px); }
+.kero-crisp .kr-intro-copy p { color: rgba(34, 8, 67, 0.88); font-size: clamp(1.05rem, 1.15vw, 1.15rem); }
+.kero-crisp .section-head p:not(.eyebrow), .kero-crisp .dz-size-help p { color: rgba(34, 8, 67, 0.86) !important; }
+main.page-kero.kero-crisp:not(.page-rd):not(.page-u35) .dz-sizes--compact { padding-top: clamp(48px, 4.5vw, 72px); }
+main.kero-crisp.page-diesel .dz-sizes--compact .dz-size-grid { border-color: rgba(121, 31, 200, 0.26); box-shadow: none; }
+main.kero-crisp.page-diesel .dz-sizes--compact .dz-size h3 { font-size: 15px; }
+.kero-crisp .dzv-stats dd { color: rgba(255, 255, 255, 0.9); font-size: 15.5px; }
+.kero-crisp .dzb-track li { box-shadow: none; border-color: rgba(121, 31, 200, 0.24); }
+/* fleet: flat icons and a thin outline */
+.kero-crisp .kr-fleet .ad-how-panel { border-color: rgba(121, 31, 200, 0.2); box-shadow: none; }
+.kero-crisp .kr-fleet .ad-how-copy p:not(.eyebrow) { color: rgba(34, 8, 67, 0.86); }
+.kero-crisp .kr-fleet .ad-how-ic { background: var(--purple); box-shadow: 0 0 0 6px #f3eafe; }
+.kero-crisp .kr-fleet .ad-how-steps::before { background: #dcc6f7; }
+.kero-crisp .ap-help-copy p:not(.eyebrow) { color: rgba(255, 255, 255, 0.92); }
+.kero-crisp .kr-intro-copy p, .kero-crisp .krh-lead { text-wrap: pretty; }
