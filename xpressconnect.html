@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Nunito+Sans:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=202612221200">
-  <link rel="stylesheet" href="css/pages.css?v=202612221200">
+  <link rel="stylesheet" href="css/styles.css?v=202612221207">
+  <link rel="stylesheet" href="css/pages.css?v=202612221207">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -297,24 +297,22 @@
       </div>
     </section>
 
-    <!-- ========== REQUEST A TRIAL: purple side panel and the form (same fields as the live
-         page). TODO: connect this form. It is NOT sent anywhere yet (same as the other
-         enquiry forms). ========== -->
+    <!-- ========== REQUEST A TRIAL: on lilac; the heading, how the trial works in three steps
+         and the phone number on the left, the form (same fields as the live page) on a white
+         card on the right. The form is emailed by the form server (/api/tank-telemetry). ========== -->
     <section class="xc-trial" id="trial">
-      <div class="container">
-        <div class="xc-trial-card">
-          <aside class="xc-trial-side">
-            <span class="xc-trial-mark" aria-hidden="true"><img src="assets/images/xpress-logo-mark.svg" width="500" height="500" alt=""></span>
-            <p class="eyebrow">Tank telemetry</p>
-            <h2>Request a trial.</h2>
-            <p class="xc-trial-intro">Please take a moment to fill out the form and our team will be in touch.</p>
-            <ul class="xc-trial-points">
-              <li>Integrated 2 inch adapter</li>
-              <li>Alerts straight to your inbox</li>
-              <li>Mobile app and online dashboard</li>
-            </ul>
-            <a class="xc-trial-call" href="tel:02038295889"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span>Prefer to talk? <strong>02038 295 889</strong></span></a>
-          </aside>
+      <div class="container xt">
+        <div class="xt-side">
+          <p class="eyebrow">Tank telemetry</p>
+          <h2>Request <span class="c-purple">a trial.</span></h2>
+          <ol class="xt-steps" data-reveal>
+            <li style="--i:0"><h3>Tell us about your tanks</h3><p>Fill out the form and our team will be in touch.</p></li>
+            <li style="--i:1"><h3>Screw on the sensor</h3><p>The integrated 2 inch adapter makes installation easy, with no wiring.</p></li>
+            <li style="--i:2"><h3>See your fuel levels</h3><p>In the mobile app and online dashboard, with alerts straight to your inbox.</p></li>
+          </ol>
+          <a class="xt-call" href="tel:02038295889"><span class="xt-call-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span>Prefer to talk? <strong>02038 295 889</strong></span></a>
+        </div>
+        <div class="xt-card">
           <form class="ctp-form js-enquiry" novalidate data-endpoint="/api/tank-telemetry" data-success="Thanks! Our team will be in touch about your tank telemetry trial."><div class="apf-hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="qf-grid">
               <div class="qf-field">
@@ -338,7 +336,10 @@
                 <textarea id="xc-message" name="message" maxlength="2000" rows="4" placeholder="Tell us about your tanks and sites"></textarea>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary qf-submit">Request a trial <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <div class="xt-foot">
+              <button type="submit" class="btn btn-primary qf-submit">Request a trial <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              <p class="form-privacy">We&rsquo;ll only use these details to deal with your request. See our <a href="privacy.html">privacy policy</a>.</p>
+            </div>
             <p class="qf-status" role="status" aria-live="polite"></p>
             <div class="ctp-sent">
               <svg class="ctp-sent-tick" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" pathLength="1"/><path d="M26 41l10 10 19-21" pathLength="1"/></svg>
@@ -346,7 +347,6 @@
               <p>Thanks for your interest in tank telemetry. Our team will be in touch shortly.</p>
               <button type="button" class="btn btn-ghost ctp-again" data-form-again>Send another request</button>
             </div>
-            <p class="form-privacy">We&rsquo;ll only use these details to deal with your request. See our <a href="privacy.html">privacy policy</a>.</p>
           </form>
         </div>
       </div>
@@ -446,6 +446,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=202612221200"></script>
+  <script src="js/main.js?v=202612221207"></script>
 </body>
 </html>
