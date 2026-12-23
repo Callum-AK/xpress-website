@@ -10198,3 +10198,7 @@ main .xch .dzh-aka li { border-color: rgba(255, 255, 255, 0.24); background: rgb
   .products-band .product-tile .pt-badge, .products-band .product-tile:hover .pt-badge, .products-band .product-tile:focus-visible .pt-badge { width: 44px; height: 44px; }
   .products-band .product-tile .pt-badge .pt-icon { width: 42px; height: 42px; }
 }
+
+/* Kerosene: "Our fleet" sits on a full-width pale lilac band (as "Any quantity" does higher up the
+   page), so there is a clear break between it and "Who uses kerosene" above. */
+main.page-kerosene .kr-fleet, main.crisp .kr-fleet { padding: clamp(40px, 4.5vw, 72px) 0; background: #f6f0fd; }
