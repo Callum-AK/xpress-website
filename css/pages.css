@@ -10126,3 +10126,20 @@ main .krh-bar strong { font-size: 17px; line-height: 1.3; letter-spacing: -0.015
   main .krh-bar-ic { width: 48px; height: 48px; border-radius: 14px; }
   main .krh-bar .krh-bar-ic svg { width: 27px; height: 27px; }
 }
+
+/* Careers hero: the wide open-plan office photo, shown the right way round, with the two
+   colleagues in conversation in view at every size. */
+main.page-careers .crh .crh-photo img { scale: none; object-position: 92% 50%; }
+@media (min-width: 901px) {
+  main.page-careers .crh .crh-photo {
+    width: 66%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 10%, rgba(0, 0, 0, 0.55) 22%, #000 38%);
+            mask-image: linear-gradient(90deg, transparent 10%, rgba(0, 0, 0, 0.55) 22%, #000 38%);
+  }
+}
+@media (max-width: 900px) { main.page-careers .crh .crh-photo img { object-position: 80% 50%; } }
+@media (min-width: 901px) and (max-width: 1200px) { main.page-careers .crh .crh-photo { width: 60%; } }
+@media (min-width: 1201px) { /* the headline stays on two lines on wide screens */
+  main.page-careers .crh .adh-inner > h1 { max-width: none; width: max-content; }
+  main.page-careers .crh h1 .fch-line { white-space: nowrap; }
+}
