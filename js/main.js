@@ -1812,6 +1812,28 @@
       if (firstInput) firstInput.focus({ preventScroll: true });
     });
   });
+  // ---------- Kerosene "Our fleet": the logo opens the section, then fades to reveal it ----------
+  // Plays once, when most of the section (or most of the screen, on phones) is in view.
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-logo-open]"), function (section) {
+      var cover = section.querySelector(".klo");
+      var panel = section.querySelector(".ad-how-panel");
+      cover.hidden = false;
+      panel.classList.add("rv-anim");
+      var steps = [];
+      for (var i = 0; i <= 20; i++) steps.push(i / 20);
+      var opener = new IntersectionObserver(function (entries) {
+        var e = entries[entries.length - 1];
+        var need = Math.min(e.boundingClientRect.height, window.innerHeight) * 0.6;
+        if (!e.isIntersecting || e.intersectionRect.height < need) return;
+        opener.disconnect();
+        cover.classList.add("is-open");
+        window.setTimeout(function () { panel.classList.add("rv-in"); }, 1450);
+        window.setTimeout(function () { cover.hidden = true; }, 2050);
+      }, { threshold: steps });
+      opener.observe(section);
+    });
+  }
   // ---------- Kerosene "Any quantity": pick a size or drag the slider ----------
   // The slider steps through set amounts, so small and large orders are equally easy to choose. The
   // matching size lights up, its description shows, and the quote link takes the amount with it.

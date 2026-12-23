@@ -10253,3 +10253,21 @@ main.page-diesel .kp.is-live .dz-size.is-on .dz-gauge span { background: #ffffff
   main.page-diesel .dz-sizes--compact .dz-size-grid:not(.u35-sizes) { grid-template-columns: 1fr 1fr 1fr 1.55fr; }
   main.page-diesel .dz-sizes--compact .dz-size { padding-left: 18px; padding-right: 18px; }
 }
+
+/* ---------- Kerosene "Our fleet": the logo opens the section ----------
+   The full-colour logo, large, on the section's own pale lilac. Once the section is well in view main.js adds .is-open:
+   the logo fades first, then the cover clears and the fleet shows, so the two never overlap. */
+.kr-fleet[data-logo-open] { position: relative; overflow: clip; }
+.klo { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; background: #f6f0fd; pointer-events: none; }
+.klo[hidden] { display: none; }
+.klo-logo { display: block; width: clamp(280px, 32vw, 460px); height: auto; }
+.klo.is-open { animation: klo-clear 0.8s ease-in-out 1.15s forwards; }
+.klo.is-open .klo-logo { animation: klo-logo 0.65s ease-in 0.6s forwards; }
+@keyframes klo-clear { to { opacity: 0; } }
+@keyframes klo-logo { to { opacity: 0; transform: scale(1.12); } }
+/* Phones: the section is taller than the screen, so the logo stays in the middle of the screen */
+@media (max-width: 760px) {
+  .klo { align-items: flex-start; }
+  .klo-logo { position: sticky; top: calc(50vh - 28vw + 40px); width: min(68vw, 340px); margin: 64px 0; }
+}
+@media print { .klo { display: none; } }
