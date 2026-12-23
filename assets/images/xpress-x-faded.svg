@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="43.5 77.5 405.5 344.5">
+  <!-- The X on its own, no lettering, for faded backgrounds: the Xpress Fuel logo with the X redrawn as true vector shapes, traced from xpress-logo-mark.svg
+       (where the X is a small picture that goes soft when large). -->
+  <defs>
+    <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="0" y1="118" x2="0" y2="210"><stop offset="0" stop-color="#731ecd"/><stop offset=".35" stop-color="#8319cc"/><stop offset=".67" stop-color="#a60dcb"/><stop offset="1" stop-color="#d100ca"/></linearGradient>
+    <linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="115" x2="0" y2="224"><stop offset="0" stop-color="#731dd1"/><stop offset=".32" stop-color="#9014cf"/><stop offset=".73" stop-color="#b508cc"/><stop offset="1" stop-color="#ca02cb"/></linearGradient>
+    <linearGradient id="c" gradientUnits="userSpaceOnUse" x1="132.5" y1="357.5" x2="252.5" y2="237.5"><stop offset="0" stop-color="#6f1ed1"/><stop offset="1" stop-color="#d100ca"/></linearGradient>
+    <linearGradient id="d" gradientUnits="userSpaceOnUse" x1="269" y1="269" x2="385" y2="385"><stop offset="0" stop-color="#d100ca"/><stop offset="1" stop-color="#6f1ed1"/></linearGradient>
+  </defs>
+  <path fill="url(#a)" d="M62 81H176C186.5 81 195.3 85.6 201.4 93.5L244 149.1L198.3 207.5C189.5 218.8 181 224.9 171.5 224.9C162 224.9 153.5 219.2 145.2 208.5L56.4 93.5C52.4 88.3 53.5 81 62 81Z"/>
+  <path fill="url(#b)" d="M437 81C446.2 81 447.4 88.2 443.1 93.7L359.3 201.5C347.8 216.3 333.5 224.6 312 224.6H181C192.5 223.5 201 219.3 210.4 207.5L298.9 93.5C305 85.7 313 81 323.5 81Z"/>
+  <path fill="url(#c)" d="M312 274.6C303 275.3 296.3 277.5 289.4 283.7L193 407C187 414.7 177.5 419.5 164.5 419.5H54C46 419.5 44.8 411.8 48.5 407L133.5 297.5C145 282.7 158 274.6 180 274.6Z"/>
+  <path fill="url(#d)" d="M324 274.5C333 274.5 341 281 348.5 290.6L438.4 407C442.2 412 441.4 419.5 433 419.5H322.5C310 419.5 299.3 414.9 293.2 407L249.9 350.9L296.5 291.5C305.5 280 314.5 274.5 324 274.5Z"/>
+</svg>
