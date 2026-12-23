@@ -10305,3 +10305,10 @@ main.page-adblue .dz-why.ab-why { padding-top: clamp(36px, 3vw, 48px); padding-b
   .ab-why .dz-why-badge strong { font-size: 1.1rem; }
   .ab-why .dz-why-badge span { margin-top: 2px; font-size: 12px; }
 }
+
+/* ---------- Careers "One team, nationwide.": the four cards on the AdBlue conveyor belt (.ad-belt) ---------- */
+.crw { padding-bottom: clamp(30px, 3vw, 50px); }
+.crw .section-head { margin-bottom: clamp(14px, 1.8vw, 28px); }
+.crw-belt .crw-grid { display: flex; gap: 18px; }
+.crw-belt .crw-card { display: block; flex: none; width: clamp(270px, 23vw, 330px); padding: 24px 22px 26px; }
+.crw-belt .crw-ic { width: 52px; height: 52px; margin: 0 0 18px; }
