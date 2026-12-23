@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Nunito+Sans:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=202612231130">
-  <link rel="stylesheet" href="css/pages.css?v=202612231130">
+  <link rel="stylesheet" href="css/styles.css?v=202612231133">
+  <link rel="stylesheet" href="css/pages.css?v=202612231133">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -283,18 +283,17 @@
       </div>
     </section>
 
-    <!-- ========== OUR FLEET: the logo follows the scroll like the phone on the Xpress Connect page: it slides
-         in from the left, straightens and comes up close, then fades as the fleet appears below it
-         (main.js, data-logo-scroll). Without the script or with reduced motion it simply shows. ========== -->
+    <!-- ========== OUR FLEET: the logo slides in over the text and vehicles, then fades to show them in the
+         same place (main.js, data-logo-scroll). Without the script or with reduced motion there is no logo. ========== -->
     <section class="kfs" aria-labelledby="kfs-title">
       <div class="kfs-logo" data-logo-scroll aria-hidden="true"><img src="assets/images/xpress-logo-crisp.svg" width="406" height="345" alt=""></div>
       <div class="container">
-        <div class="kfs-copy" data-reveal>
+        <div class="kfs-copy">
           <p class="eyebrow" style="--i:0">Our fleet</p>
           <h2 id="kfs-title" style="--i:1">A vehicle for even the <span>hardest to reach locations.</span></h2>
           <p class="kfs-lead" style="--i:2">We operate a versatile fleet, from 4x4s and baby tankers through to commercial 6 and 8 wheelers and articulated tankers, so we can reach you wherever your tank is.</p>
         </div>
-        <ol class="kfs-list" data-reveal>
+        <ol class="kfs-list">
           <li style="--i:0"><svg class="ic i-fourx4" viewBox="0 0 48 48" aria-hidden="true"></svg><strong>4x4s</strong></li>
           <li style="--i:1"><svg class="ic i-tankbaby" viewBox="0 0 48 48" aria-hidden="true"></svg><strong>Baby tankers</strong></li>
           <li style="--i:2"><svg class="ic i-tanker" viewBox="0 0 48 48" aria-hidden="true"></svg><strong>4 wheelers</strong></li>
@@ -418,6 +417,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=202612231130"></script>
+  <script src="js/main.js?v=202612231133"></script>
 </body>
 </html>

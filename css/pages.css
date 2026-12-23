@@ -10255,13 +10255,17 @@ main.page-diesel .kp.is-live .dz-size.is-on :is(.dz-size-amount, h3) { color: #f
   main.page-diesel .dz-sizes--compact .dz-size { padding-left: 18px; padding-right: 18px; }
 }
 
-/* ---------- Kerosene "Our fleet": the logo follows the scroll ----------
-   The same light band, movement and headline as "Your fuel, at your fingertips." on the Xpress Connect
-   page (.cxg, .cxp-shot). main.js sets --pp (0 to 1: in from the left, then up close) and --po (its
-   opacity as it leaves the top of the screen, while the fleet appears underneath). */
-.kfs { overflow: clip; padding: clamp(48px, 5vw, 84px) 0 clamp(48px, 5vw, 84px); background: linear-gradient(180deg, #ffffff 0%, #f8f3ff 100%); text-align: center; }
-.kfs-logo { --pp: 1; --po: 1; width: clamp(280px, 32vw, 460px); margin: 0 auto clamp(44px, 5vw, 80px); opacity: var(--po); will-change: transform, opacity;
-  transform: translateX(calc(min(0, var(--pp) * 2 - 1) * 62vw)) rotate(calc(min(0, var(--pp) * 2 - 1) * 10deg)) scale(calc(0.72 + max(0, var(--pp) * 2 - 1) * 0.28)); }
+/* ---------- Kerosene "Our fleet": the logo covers the text and vehicles, then fades to show them ----------
+   The logo lies on top of the content, so it takes no space of its own. main.js adds .is-live and sets
+   --pp (0 to 1: in from the left, like the phone on Xpress Connect), --po (the logo's opacity) and
+   --co (the content's opacity). */
+.kfs { position: relative; overflow: clip; padding: clamp(48px, 5vw, 84px) 0; background: linear-gradient(180deg, #ffffff 0%, #f8f3ff 100%); text-align: center; }
+.kfs-logo { display: none; }
+.kfs.is-live .kfs-logo { --pp: 0; --po: 1; position: absolute; z-index: 2; top: min(50%, 310px); left: 50%; display: block; width: min(80vw, 580px); opacity: var(--po); pointer-events: none;
+  transform: translate(-50%, -50%) translateX(calc((var(--pp) - 1) * 80vw)) rotate(calc((var(--pp) - 1) * 10deg)) scale(calc(0.8 + var(--pp) * 0.2 + (1 - var(--po)) * 0.12));
+  transition: transform 0.25s ease-out, opacity 0.25s ease-out; }
+.kfs.is-live > .container { opacity: var(--co, 0); transform: translateY(calc((1 - var(--co, 0)) * 18px)); transition: transform 0.25s ease-out, opacity 0.25s ease-out; }
+@media print { .kfs.is-live .kfs-logo { display: none; } .kfs.is-live > .container { opacity: 1; transform: none; } }
 .kfs-logo img { display: block; width: 100%; height: auto; }
 .kfs-copy { max-width: 900px; margin: 0 auto; }
 main .kfs .eyebrow { justify-content: center; margin-bottom: 14px; color: var(--purple); }
@@ -10273,5 +10277,4 @@ main .kfs .kfs-lead { max-width: 640px; margin: 16px auto 0; color: var(--crisp-
 .kfs-list .ic { width: 58px; height: 58px; color: var(--purple); }
 .kfs-list strong { color: #220843; font-size: 16px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
 @media (max-width: 1000px) { .kfs-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 760px) { .kfs-logo { width: min(72vw, 340px); } }
 @media (max-width: 560px) { .kfs-list { grid-template-columns: 1fr 1fr; } .kfs-list li { min-height: 134px; } }

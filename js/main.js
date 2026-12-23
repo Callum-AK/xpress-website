@@ -1812,21 +1812,23 @@
       if (firstInput) firstInput.focus({ preventScroll: true });
     });
   });
-  // ---------- Kerosene "Our fleet": the logo follows the scroll, like the phone on Xpress Connect ----------
-  // --pp runs 0 -> 1 as the logo comes up the screen: first half slides it in from the left, second
-  // half brings it up close. --po then fades it out as it nears the header and the fleet appears.
+  // ---------- Kerosene "Our fleet": the logo covers the text and vehicles, then fades to show them ----------
+  // As the section comes up the screen the logo slides in from the left over the content (--pp), then
+  // fades (--po) while the content underneath appears in the same place (--co).
   (function () {
     var logo = document.querySelector("[data-logo-scroll]");
     if (!logo || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var box = logo.parentNode;
     var clamp = function (n) { return Math.max(0, Math.min(1, n)); };
     var update = function () {
-      var vh = window.innerHeight || 800;
-      // measured from the section, which does not move, rather than from the moving logo
-      var middle = box.getBoundingClientRect().top + logo.offsetTop - box.offsetTop + logo.offsetHeight / 2;
-      logo.style.setProperty("--pp", clamp((vh * 1.05 - middle) / (vh * 0.5)).toFixed(3));
-      logo.style.setProperty("--po", clamp((middle - vh * 0.12) / (vh * 0.24)).toFixed(3));
+      // where the middle of the logo's place is on the screen: 1 = bottom edge, 0 = top edge
+      var at = (box.getBoundingClientRect().top + logo.offsetTop) / (window.innerHeight || 800);
+      var gone = clamp((0.7 - at) / 0.18);
+      logo.style.setProperty("--pp", clamp((1.12 - at) / 0.38).toFixed(3));
+      logo.style.setProperty("--po", clamp(1 - gone * 1.5).toFixed(3));
+      box.style.setProperty("--co", clamp(gone * 1.8 - 0.8).toFixed(3));
     };
+    box.classList.add("is-live");
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     update();
