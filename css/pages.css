@@ -383,7 +383,7 @@
   box-shadow: 0 1px 2px rgba(22, 22, 63, 0.04), 0 30px 60px -36px rgba(70, 20, 130, 0.45);
 }
 .itn-photo { position: relative; min-height: 420px; }
-.itn-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; }
+.itn-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 54% 50%; }
 .itn-copy { align-self: center; padding: clamp(32px, 3.6vw, 56px); }
 .itn-copy .eyebrow { margin-bottom: 8px; }
 .itn-copy h2 { margin-bottom: 18px; text-wrap: balance; }
@@ -10294,7 +10294,7 @@ main.page-careers .krh-bar-wrap + .cr-vacancies { padding-top: clamp(40px, 3.6vw
 @media (min-width: 521px) and (max-width: 900px) { .fcb-inner { gap: 22px; } .fcb-logos { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; } .fcb-logos li { border-radius: 14px; } }
 @media (max-width: 520px) { .fcb-inner { gap: 20px; } .fcb-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .fcb-logos li { aspect-ratio: 1.15; } }
 
-/* ---------- Xpress Connect: "Order fuel" tab and "Expect more from your fuel provider" ---------- */
+/* ---------- Xpress Connect: "Order fuel" tab ---------- */
 .cxs-ord { display: flex; flex-direction: column; align-items: center; }
 .cxs-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }
 .cxs-opts > span { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 34px 12px 28px; border-radius: 18px; background: rgba(255, 255, 255, 0.95); color: var(--purple); }
@@ -10306,17 +10306,32 @@ main.page-careers .krh-bar-wrap + .cr-vacancies { padding-top: clamp(40px, 3.6vw
 @keyframes cxs-pick { to { box-shadow: 0 0 0 4px var(--magenta), 0 20px 36px -14px rgba(0, 0, 0, 0.6); } }
 @media (max-width: 900px) { .cxt-tab:last-child:nth-child(odd) { grid-column: 1 / -1; } .cxs-opts > span { padding: 24px 10px 20px; } }
 
-.cxw { padding: clamp(48px, 5vw, 76px) 0 0; background: #ffffff; }
-.cxw .section-head { margin-bottom: clamp(24px, 2.6vw, 38px); }
-.cxw .section-head .eyebrow { margin-bottom: 6px; }
-.cxw-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.cxw-list li { padding: 24px 22px 26px; background: #ffffff; border: 1px solid rgba(121, 31, 200, 0.12); border-radius: 20px; box-shadow: 0 1px 2px rgba(22, 22, 63, 0.04), 0 16px 34px -26px rgba(70, 20, 130, 0.45); }
-.cxw-ic { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 16px; border-radius: 14px; background: #f3eafe; color: var(--purple); }
-.cxw-ic svg { width: 24px; height: 24px; }
-.cxw-list h3 { margin: 0 0 6px; color: var(--ink-deep, #220843); font-family: var(--font); font-size: clamp(1.08rem, 1.25vw, 1.22rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
-.cxw-list p { margin: 0; color: rgba(34, 8, 67, 0.72); font-family: var(--font); font-size: 15.5px; line-height: 1.55; }
-.cxw-list.rv-anim > li { opacity: 0; transform: translateY(20px); }
-.cxw-list.rv-in > li { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 0.09s); }
-.cxw + .cxs3 { padding-top: clamp(56px, 6vw, 88px); }
-@media (max-width: 1000px) { .cxw-list { grid-template-columns: 1fr 1fr; gap: 12px; } }
-@media (max-width: 560px) { .cxw-list { grid-template-columns: 1fr; } .cxw-list li { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; padding: 18px; } .cxw-ic { grid-row: 1 / 3; margin: 0; } }
+/* ---------- Xpress Connect: four benefits either side of the phone. They slide in as it arrives (--pp from js/main.js). ---------- */
+.cxf-eyebrow { justify-content: center; margin-bottom: 10px; }
+.cxf { --cxf-w: clamp(220px, 19vw, 280px); position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; }
+.cxf .cxp-shot { z-index: 2; flex: none; width: var(--cxf-w); filter: drop-shadow(0 20px 26px rgba(34, 8, 67, 0.26)); }
+.cxf-list { display: grid; margin: 0; padding: 0; list-style: none; text-align: left; }
+.cxf-list li { display: flex; gap: 18px; align-items: flex-start; }
+.cxf-ic { display: grid; place-items: center; flex: none; width: 54px; height: 54px; border-radius: 16px; background: #ffffff; border: 1px solid rgba(121, 31, 200, 0.14); color: var(--purple); box-shadow: 0 16px 30px -22px rgba(70, 20, 130, 0.6); }
+.cxf-ic svg { width: 27px; height: 27px; }
+.cxf-list h3 { margin: 0 0 6px; color: var(--ink-deep, #220843); font-family: var(--font); font-size: clamp(1.2rem, 1.6vw, 1.55rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+.cxf-list p { margin: 0; color: rgba(34, 8, 67, 0.74); font-family: var(--font); font-size: clamp(1rem, 1.1vw, 1.1rem); line-height: 1.55; }
+@media (min-width: 1001px) {
+  .cxf-list { position: absolute; z-index: 1; inset: clamp(36px, 3.6vw, 56px) 0 auto; height: calc(var(--cxf-w) * 2.63); grid-template-columns: 1fr 1fr; column-gap: calc(var(--cxf-w) * 1.3 + clamp(72px, 8vw, 130px)); align-content: space-evenly; }
+  .cxf-list li { --in: clamp(0, (var(--pp, 1) - 0.5 - var(--i) * 0.07) * 5, 1); position: relative; padding-top: 20px; border-top: 1px solid rgba(121, 31, 200, 0.2); opacity: var(--in); transform: translateX(calc((1 - var(--in)) * var(--from))); }
+  .cxf-list li:nth-child(odd) { --from: 60px; flex-direction: row-reverse; text-align: right; }
+  .cxf-list li:nth-child(even) { --from: -60px; }
+  .cxf-list li > div { max-width: 320px; }
+}
+@media (max-width: 1000px) { .cxf-list { grid-template-columns: 1fr 1fr; gap: 28px 32px; width: 100%; margin-top: 190px; } .cxg-wide { padding-bottom: 20px; } }
+@media (max-width: 760px) { .cxf-list { grid-template-columns: 1fr; gap: 22px; margin-top: 44px; } .cxf-list li { gap: 16px; } .cxf-ic { width: 48px; height: 48px; border-radius: 14px; } .cxf-ic svg { width: 24px; height: 24px; } }
+.cxg + .cxt { background: radial-gradient(50% 60% at 85% 40%, rgba(189, 8, 203, 0.08), transparent 70%), linear-gradient(180deg, #f8f3ff 0%, #ffffff 100%); }
+
+/* Statement band: the site's deep purple, a faded X, and one line whose words light up as you scroll (--p) */
+.cxm { position: relative; overflow: hidden; padding: clamp(72px, 9vw, 140px) 0; color: #ffffff; text-align: center;
+  background: radial-gradient(70% 60% at 20% 20%, rgba(158, 63, 253, 0.35) 0%, rgba(158, 63, 253, 0) 70%), radial-gradient(60% 60% at 70% 100%, rgba(189, 8, 203, 0.35) 0%, rgba(189, 8, 203, 0) 70%), linear-gradient(135deg, #220843 0%, #33105a 55%, #4a1080 100%); }
+.cxm::before { content: ""; position: absolute; inset: -12% 0; background: url("../assets/images/xpress-x-faded.svg") center / contain no-repeat; opacity: 0.16; pointer-events: none; }
+.cxm .container { position: relative; }
+.cxm-top { margin: 0 0 20px; color: #e9c9ff; font-family: var(--font); font-size: clamp(1rem, 1.2vw, 1.2rem); font-weight: 600; letter-spacing: 0.01em; }
+.cxm-line { max-width: 11.8em; margin: 0 auto; color: #ffffff; font-size: clamp(2rem, 4.4vw, 4.4rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.045em; text-wrap: balance; }
+.cxm-w { opacity: clamp(0.2, (var(--p, 1) * 1.15 - var(--i) * 0.085) * 7, 1); }

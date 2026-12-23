@@ -2156,11 +2156,25 @@
       var p = (start - r.top) / (start - end);
       p = Math.max(0, Math.min(1, p));
       ph.style.setProperty('--pp', p.toFixed(3));
+      box.style.setProperty('--pp', p.toFixed(3)); // the benefits either side of the phone use it too
     }
     window.addEventListener('scroll', upd, { passive: true });
     window.addEventListener('resize', upd);
     upd();
     window.__cxpUpdate = upd;
+  })();
+  // ---------- Xpress Connect statement band: --p runs 0 -> 1 as it comes up the screen, lighting the words in turn ----------
+  (function () {
+    var band = document.querySelector("[data-cxm]");
+    if (!band || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var line = band.querySelector(".cxm-line");
+    function upd() {
+      var r = line.getBoundingClientRect(), vh = window.innerHeight || 800;
+      line.style.setProperty("--p", Math.max(0, Math.min(1, (vh * 0.88 - r.top) / (vh * 0.5))).toFixed(3));
+    }
+    window.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd);
+    upd();
   })();
 
   // ---------- Pause / play for looping videos (homepage hero, About partnership) ----------
