@@ -10364,3 +10364,15 @@ main.page-bulk .in-the-name { padding-top: clamp(48px, 4.5vw, 72px); }
   .hv-makers-track { flex-wrap: wrap; justify-content: center; row-gap: 12px; width: auto; padding: 0 16px; }
   .hv-makers-track li[aria-hidden="true"] { display: none; }
 }
+
+/* About hero logo: the sharp redrawn logo, larger, on a bigger white disc with a soft outer band,
+   and a clearer ring for the services to travel along. The disc sizes leave room for the widest
+   label to pass at the sides at each ring size (--r). */
+.abo { --r: 204px; --disc: 192px; --band: 13px; }
+.abo-disc { box-shadow: 0 0 0 var(--band) rgba(255, 255, 255, 0.1), 0 30px 60px -18px rgba(10, 0, 30, 0.7); }
+.abo-logo { width: 76%; }
+.abo::before { border-color: rgba(255, 255, 255, 0.34); }
+@media (min-width: 1421px) and (max-width: 1560px) { .abo { --r: 188px; --disc: 178px; --band: 12px; } }
+@media (min-width: 1101px) and (max-width: 1420px) { .abo { --r: 164px; --disc: 152px; --band: 10px; } }
+@media (max-width: 640px) { .abo { --r: 124px; --disc: 172px; --band: 9px; } }
+@media (min-width: 1101px) and (max-width: 1729px) { .abo { margin-right: -28px; } } /* uses the spare room on the right, further from the headline */
