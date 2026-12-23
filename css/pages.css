@@ -3865,41 +3865,22 @@
   .axl-stage { padding: 48px 16px 40px; border-radius: 22px; }
 }
 
-/* About hero, version 3: the Xpress logo with our services orbiting it (no photos).
-   Each orbit turns slowly; every label counter-turns at the same speed, so it stays
-   upright as it travels. Hovering pauses the motion. */
+/* About hero: the Xpress logo on a white disc with our six services travelling round it on one
+   thin ring. They are evenly spaced and all move together, so the labels never meet each other
+   or the logo. Every label counter-turns, so it stays upright. Hovering pauses the motion. */
 .abo {
-  --r1: clamp(150px, 12.5vw, 205px);
-  --r2: clamp(215px, 18vw, 295px);
+  --r: 196px;      /* ring */
+  --disc: 162px;   /* white disc behind the logo */
   position: relative;
-  width: calc(var(--r2) * 2 + 120px);
-  max-width: 100%;
-  aspect-ratio: 1;
+  width: calc(var(--r) * 2 + 216px);
+  height: calc(var(--r) * 2 + 56px);
   margin: 24px auto;
 }
-.abo-glow {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 62%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95) 0 36%, rgba(246, 222, 255, 0.7) 46%, rgba(189, 8, 203, 0.35) 64%, rgba(158, 63, 253, 0.12) 82%, transparent 100%);
-  filter: blur(6px);
-}
-.abo-logo {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 30%;
-  height: auto;
-  translate: -50% -50%;
-  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 30px rgba(240, 184, 255, 0.35));
-}
+.abo::before, .abo-disc { content: ""; position: absolute; left: 50%; top: 50%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; }
+.abo::before { width: calc(var(--r) * 2); border: 1px solid rgba(255, 255, 255, 0.2); }
+.abo-disc { display: grid; place-items: center; width: var(--disc); background: #ffffff; box-shadow: 0 22px 44px -14px rgba(10, 0, 30, 0.6); }
+.abo-logo { display: block; width: 84%; height: auto; }
 .abo-orbit { position: absolute; inset: 0; }
-.abo-orbit--inner { --r: var(--r1); }
-.abo-orbit--outer { --r: var(--r2); }
 .abo-item {
   position: absolute;
   left: 50%;
@@ -3913,13 +3894,11 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 16px 8px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 6px 16px 6px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.1);
-  -webkit-backdrop-filter: blur(10px);
-          backdrop-filter: blur(10px);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+  background: #4b1f86;
+  box-shadow: 0 12px 24px -10px rgba(10, 0, 30, 0.55);
   color: var(--white);
   font-family: var(--font);
   font-size: 14.5px;
@@ -3928,55 +3907,37 @@
   white-space: nowrap;
   translate: -50% -50%;
 }
-.abo-ic {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: linear-gradient(150deg, var(--violet), var(--magenta));
-  box-shadow: 0 6px 14px rgba(189, 8, 203, 0.45);
-}
-.abo-ic svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.abo-ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #ffffff; }
+html .abo-ic svg.ic.ic { width: 17px; height: 17px; color: #791fc8; }
 @media (prefers-reduced-motion: no-preference) {
-  .abo-orbit--inner { animation: abo-spin 48s linear infinite; }
-  .abo-orbit--inner .abo-chip { animation: abo-spin 48s linear infinite reverse; }
-  .abo-orbit--outer { animation: abo-spin 70s linear infinite reverse; }
-  .abo-orbit--outer .abo-chip { animation: abo-spin 70s linear infinite; }
-  .abo-glow { animation: abo-pulse 4.5s ease-in-out infinite; }
-  .abo-logo { animation: abo-float 6s ease-in-out infinite; }
+  .abo-orbit { animation: abo-spin 80s linear infinite; }
+  .abo-chip { animation: abo-spin 80s linear infinite reverse; }
   .abo:hover .abo-orbit,
   .abo:hover .abo-chip { animation-play-state: paused; }
 }
 @keyframes abo-spin { to { rotate: 360deg; } }
-@keyframes abo-pulse { 0%, 100% { scale: 0.92; opacity: 0.85; } 50% { scale: 1.08; opacity: 1; } }
-@keyframes abo-float { 0%, 100% { translate: -50% -50%; } 50% { translate: -50% calc(-50% - 10px); } }
 
-/* laptop widths: the column beside the text is narrower, so the orbits tighten */
-@media (min-width: 1101px) and (max-width: 1320px) {
-  .abo { --r1: 118px; --r2: 168px; }
-}
-@media (min-width: 1321px) and (max-width: 1560px) {
-  .abo { --r1: 140px; --r2: 200px; }
+/* beside the text the ring keeps to the right-hand edge, clear of the headline */
+@media (min-width: 1101px) { .abo { justify-self: end; margin-left: 0; margin-right: 0; } }
+@media (min-width: 1730px) { .abo { margin-right: -44px; } }
+@media (min-width: 1421px) and (max-width: 1560px) {
+  .abo { --r: 180px; --disc: 148px; width: calc(var(--r) * 2 + 194px); }
   .abo-chip { font-size: 13px; padding: 6px 13px 6px 6px; }
   .abo-ic { width: 30px; height: 30px; }
 }
-@media (max-width: 1100px) {
-  .abo { --r1: 135px; --r2: 200px; margin: 0 auto 44px; }
+@media (min-width: 1101px) and (max-width: 1420px) {
+  .abo { --r: 156px; --disc: 124px; width: calc(var(--r) * 2 + 176px); }
+  .abo-chip { gap: 8px; padding: 5px 12px 5px 5px; font-size: 12px; }
+  .abo-ic { width: 26px; height: 26px; }
 }
 @media (max-width: 640px) {
-  .abo { --r1: 92px; --r2: 138px; margin-bottom: 32px; }
+  .abo { --r: 124px; --disc: 146px; width: calc(var(--r) * 2 + 48px); height: calc(var(--r) * 2 + 48px); }
   .abo-chip { gap: 0; padding: 5px; font-size: 0; } /* icons only on phones */
   .abo-ic { width: 32px; height: 32px; }
 }
 
-/* About hero on phones: keep the orbit inside the column so the text column can't be
-   pushed wider than the screen */
+/* keep the text column from being pushed wider than the screen */
 .abh2-inner > * { min-width: 0; }
-.abo { width: min(calc(var(--r2) * 2 + 120px), 100%); }
-@media (max-width: 640px) {
-  .abo { width: min(calc(var(--r2) * 2 + 60px), 100%); }
-}
 
 /* ==========================================================================
    Locations page (locations.html): lilac hero with a dotted map of Great Britain and
@@ -4793,8 +4754,7 @@
 @media (min-width: 1101px) {
   /* White Diesel: the product card is drawn smaller, and the padding is tighter */
   .dzh-inner { padding-top: 14px; padding-bottom: 14px; align-items: center; }
-  /* About: smaller orbits around the logo */
-  .abo { --r1: clamp(110px, 8.6vw, 140px); --r2: clamp(160px, 12.2vw, 196px); margin-top: 0; margin-bottom: 0; }
+  .abo { margin-top: 0; margin-bottom: 0; }
   .abh2-copy { padding: 32px 0; }
   /* Apply: the form card a little smaller and the padding tighter */
   .aph .ec-hero-inner { padding-top: 20px; padding-bottom: 20px; }
