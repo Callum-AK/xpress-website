@@ -10350,19 +10350,4 @@ main.page-bulk .in-the-name { padding-top: clamp(48px, 4.5vw, 72px); }
 }
 
 
-/* About, senior management team: the wider team underneath the four people */
-.ab-crew { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(28px, 4.5vw, 72px); margin-top: 24px; padding: clamp(26px, 3vw, 44px); border: 1px solid rgba(121, 31, 200, 0.1); border-radius: 22px; background: var(--white); box-shadow: 0 1px 2px rgba(22, 22, 63, 0.04), 0 14px 34px rgba(53, 21, 84, 0.08); }
-.ab-crew h3 { margin: 0 0 10px; color: var(--ink); font-family: var(--font); font-size: clamp(1.5rem, 2vw, 2rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.04em; text-wrap: balance; }
-.ab-crew p { margin: 0; color: rgba(34, 8, 67, 0.76); font-size: 16px; line-height: 1.55; }
-.ab-crew-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; color: var(--purple); font-weight: 700; text-decoration: none; }
-.ab-crew-link:hover { text-decoration: underline; }
-.ab-crew-list { display: grid; margin: 0; padding: 0; list-style: none; }
-.ab-crew-list li { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: start; gap: 18px; padding: 18px 0; }
-.ab-crew-list li + li { border-top: 1px solid rgba(121, 31, 200, 0.12); }
-.ab-crew-list li:first-child { padding-top: 0; }
-.ab-crew-list li:last-child { padding-bottom: 0; }
-html .ab-crew-list svg.ic.ic { width: 30px; height: 30px; color: var(--purple); }
-.ab-crew-list h4 { margin: 0 0 3px; color: var(--ink); font-family: var(--font); font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; }
-@media (max-width: 900px) { .ab-crew { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 640px) { .ab-crew { margin-top: 14px; padding: 24px 20px; } .ab-crew-list li { grid-template-columns: 26px minmax(0, 1fr); gap: 14px; } html .ab-crew-list svg.ic.ic { width: 26px; height: 26px; } }
 main.page-about .ab-team .section-head .eyebrow { color: var(--magenta); }
