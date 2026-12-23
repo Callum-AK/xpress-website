@@ -10254,32 +10254,20 @@ main.page-diesel .kp.is-live .dz-size.is-on .dz-gauge span { background: #ffffff
   main.page-diesel .dz-sizes--compact .dz-size { padding-left: 18px; padding-right: 18px; }
 }
 
-/* ---------- Kerosene: logo break ----------
-   A flat brand-purple band with the slogan either side of the white Xpress logo. The logo is two
-   copies of the same file, each clipped to one half; as the band scrolls into view the halves and
-   the words slide together, following the scroll. Browsers without scroll timelines, and visitors
-   who prefer less motion, simply see it finished. */
-.klb { overflow: clip; padding: clamp(64px, 7.5vw, 120px) 0; background: var(--purple); color: #ffffff; text-align: center; }
-main .klb-line { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(20px, 3.2vw, 56px); margin: 0; font-size: clamp(2.6rem, 6.4vw, 6.6rem); font-weight: 700; line-height: 1; letter-spacing: -0.045em; }
-.klb-word--l { text-align: right; }
-.klb-word--r { text-align: left; }
-.klb-logo { position: relative; display: block; width: clamp(140px, 17vw, 270px); aspect-ratio: 406 / 345; }
-.klb-logo img { position: absolute; inset: 0; width: 100%; height: 100%; filter: brightness(0) invert(1); }
-.klb-logo img:first-child { clip-path: inset(0 50% 0 0); }
-.klb-logo img:last-child { clip-path: inset(0 0 0 50%); }
-main .klb-sub { margin: clamp(26px, 2.8vw, 42px) auto 0; font-size: clamp(1.05rem, 1.3vw, 1.3rem); line-height: 1.5; letter-spacing: -0.01em; text-wrap: balance; }
-@keyframes klb-from-left { from { transform: translateX(calc(var(--klb-go) * -1)); } to { transform: none; } }
-@keyframes klb-from-right { from { transform: translateX(var(--klb-go)); } to { transform: none; } }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .klb { view-timeline: --klb block; }
-    .klb-logo { --klb-go: 9vw; }
-    .klb-word { --klb-go: 20vw; }
-    .klb-word--l, .klb-logo img:first-child { animation: klb-from-left linear both; animation-timeline: --klb; animation-range: entry 10% cover 46%; }
-    .klb-word--r, .klb-logo img:last-child { animation: klb-from-right linear both; animation-timeline: --klb; animation-range: entry 10% cover 46%; }
-  }
-}
+/* ---------- Kerosene "Our fleet": the logo opens the section ----------
+   A flat purple cover with the white logo. Once the section is well in view main.js adds .is-open:
+   the logo fades first, then the purple clears and the fleet shows, so the two never overlap. */
+.kr-fleet[data-logo-open] { position: relative; overflow: clip; }
+.klo { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; background: var(--purple); pointer-events: none; }
+.klo[hidden] { display: none; }
+.klo-logo { display: block; width: clamp(190px, 24vw, 340px); height: auto; filter: brightness(0) invert(1); }
+.klo.is-open { animation: klo-clear 0.8s ease-in-out 1.15s forwards; }
+.klo.is-open .klo-logo { animation: klo-logo 0.65s ease-in 0.6s forwards; }
+@keyframes klo-clear { to { opacity: 0; } }
+@keyframes klo-logo { to { opacity: 0; transform: scale(1.12); } }
+/* Phones: the section is taller than the screen, so the logo stays in the middle of the screen */
 @media (max-width: 760px) {
-  main .klb-line { grid-template-columns: 1fr; justify-items: center; gap: 22px; font-size: clamp(2.8rem, 14vw, 4.6rem); }
-  .klb-logo { width: 46vw; max-width: 240px; }
+  .klo { align-items: flex-start; }
+  .klo-logo { position: sticky; top: calc(50vh - 60px); width: 54vw; margin: 72px 0; }
 }
+@media print { .klo { display: none; } }

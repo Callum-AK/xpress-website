@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Nunito+Sans:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=202612231102">
-  <link rel="stylesheet" href="css/pages.css?v=202612231102">
+  <link rel="stylesheet" href="css/styles.css?v=202612231106">
+  <link rel="stylesheet" href="css/pages.css?v=202612231106">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -306,25 +306,17 @@
       </div>
     </section>
 
-    <!-- ========== LOGO BREAK: the slogan either side of the Xpress logo on flat brand purple. The two
-         halves of the X slide together as the band scrolls into view (CSS only; still without it) ========== -->
-    <section class="klb" aria-label="Anytime, Anywhere">
-      <div class="container">
-        <p class="klb-line">
-          <span class="klb-word klb-word--l">Anytime,</span>
-          <span class="klb-logo" aria-hidden="true"><img src="assets/images/xpress-fuel-logo.svg" width="406" height="345" alt="" loading="lazy"><img src="assets/images/xpress-fuel-logo.svg" width="406" height="345" alt="" loading="lazy"></span>
-          <span class="klb-word klb-word--r">Anywhere.</span>
-        </p>
-        <p class="klb-sub">Kerosene when and where you need it, 24&nbsp;hours a day, 365&nbsp;days a year.</p>
-      </div>
-    </section>
-
     <!-- ========== OUR FLEET: deep purple panel (the same style as the AdBlue page's "How
          AdBlue works" panel); six vehicles from a 4x4 to an articulated tanker, growing in
          size, joined by a line that draws across as the panel scrolls into view ========== -->
-    <section class="ad-how kr-fleet">
+    <section class="ad-how kr-fleet" data-logo-open>
+      <!-- Opening: brand purple with the logo; when the section is in view the logo fades, then the
+           purple clears (main.js, data-logo-open). Hidden without the script or with reduced motion. -->
+      <div class="klo" aria-hidden="true" hidden>
+        <img class="klo-logo" src="assets/images/xpress-fuel-logo.svg" width="406" height="345" alt="">
+      </div>
       <div class="container">
-        <div class="ad-how-panel" data-reveal>
+        <div class="ad-how-panel">
           <div class="ad-how-copy">
             <p class="eyebrow">Our fleet</p>
             <h2>A vehicle for even the <span>hardest to reach locations.</span></h2>
@@ -457,6 +449,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=202612231102"></script>
+  <script src="js/main.js?v=202612231106"></script>
 </body>
 </html>
