@@ -10307,3 +10307,24 @@ main.page-careers .krh-bar-wrap + .cr-vacancies { padding-top: clamp(40px, 3.6vw
 
 /* Bulk Fuels, "it's in the name": on phones the small logo sits above the words */
 @media (max-width: 640px) { .itn-card { grid-template-columns: 1fr; gap: 22px; padding: 28px 24px 32px; } .itn-logo { width: 96px; } }
+
+/* Bulk Fuels "Why choose Xpress": on laptops and wider the heading runs across the top, and the
+   quote card is exactly the same width and height as the block of four reason cards beside it. */
+@media (min-width: 1101px) {
+  .why-quote-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; column-gap: 20px; row-gap: 0; }
+  .why-quote .wq-why { display: contents; }
+  .wq-why > .eyebrow, .wq-why > h2 { grid-column: 1 / -1; }
+  .wq-list { position: relative; z-index: 1; grid-column: 1; grid-auto-rows: 1fr; }
+  .why-quote .quote-card { display: flex; flex-direction: column; justify-content: center; grid-column: 2; padding: 26px 30px 22px; border-radius: 20px; }
+  .why-quote .quote-card h2 { margin-bottom: 4px; font-size: clamp(1.7rem, 2.1vw, 2.1rem); }
+  .wq-sub { margin-bottom: 16px; }
+  .why-quote .qf-grid { gap: 12px 14px; }
+  .why-quote .qf-field label { margin-bottom: 5px; }
+  .why-quote .qf-field input, .why-quote .qf-field select { height: 46px; }
+  .why-quote .qf-submit { height: 50px; margin-top: 18px; }
+  .why-quote .qf-status { margin-top: 8px; }
+  .why-quote .qf-status:empty { min-height: 0; margin-top: 0; }
+  .wq-call { margin-top: 12px; }
+  .why-quote .form-privacy { margin-top: 4px; text-align: center; }
+}
+@media (min-width: 1360px) { .why-quote .qf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
