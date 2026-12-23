@@ -375,16 +375,14 @@
 .qf-status.error { color: #ffb3c4; }
 
 /* ---------- It's in the name ---------- */
-/* "Xpress deliveries, it's in the name": one white card, tanker photo on the left and the words on the right */
+/* "Xpress deliveries, it's in the name": one white card, a small logo with the words next to it */
 .in-the-name { padding: 8px 0 clamp(56px, 5vw, 80px); }
 .itn-card {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(32px, 4.5vw, 72px); max-width: 1080px; margin: 0 auto; padding: clamp(32px, 4vw, 60px);
   background: var(--white); border: 1px solid rgba(121, 31, 200, 0.1); border-radius: 28px;
   box-shadow: 0 1px 2px rgba(22, 22, 63, 0.04), 0 30px 60px -36px rgba(70, 20, 130, 0.45);
 }
-.itn-photo { position: relative; min-height: 420px; }
-.itn-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 54% 50%; }
-.itn-copy { align-self: center; padding: clamp(32px, 3.6vw, 56px); }
+.itn-logo { display: block; width: clamp(130px, 14vw, 200px); height: auto; }
 .itn-copy .eyebrow { margin-bottom: 8px; }
 .itn-copy h2 { margin-bottom: 18px; text-wrap: balance; }
 .itn-copy p:not(.eyebrow) { margin: 0 0 12px; color: rgba(34, 8, 67, 0.76); font-size: clamp(1rem, 1.15vw, 1.15rem); line-height: 1.6; }
@@ -698,8 +696,6 @@
 }
 
 @media (max-width: 1000px) {
-  .itn-card { grid-template-columns: 1fr; }
-  .itn-photo { min-height: 0; aspect-ratio: 16 / 9; }
   .hl-grid { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; }
   /* cards are stacked: show the logo over the first card, where the reader is looking */
   .highlights.hl-anim .hl-intro { place-items: start center; padding-top: 90px; }
@@ -10348,3 +10344,6 @@ main.page-careers .krh-bar-wrap + .cr-vacancies { padding-top: clamp(40px, 3.6vw
   100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
 }
 @keyframes pg-shadow { from { opacity: 0; transform: translateX(-60%) scale(0.5); } to { opacity: 1; transform: none; } }
+
+/* Bulk Fuels, "it's in the name": on phones the small logo sits above the words */
+@media (max-width: 640px) { .itn-card { grid-template-columns: 1fr; gap: 22px; padding: 28px 24px 32px; } .itn-logo { width: 96px; } }
