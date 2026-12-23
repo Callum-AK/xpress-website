@@ -10159,3 +10159,31 @@ main.page-careers .crh .crh-photo img { scale: none; object-position: 92% 50%; }
   main.page-careers .crh .adh-inner > h1 { max-width: none; width: max-content; }
   main.page-careers .crh h1 .fch-line { white-space: nowrap; }
 }
+
+/* ==========================================================================================
+   Tank Telemetry and Careers heroes: the same dark purple as the AdBlue and Bulk Fuels heroes,
+   with white text. The photo fades into it, with a purple shade over its left edge so the bright
+   photo does not leave a pale haze.
+   ========================================================================================== */
+main .xch, main.page-careers .crh {
+  background:
+    radial-gradient(42% 60% at 11% 20%, rgba(158, 63, 253, 0.35) 0%, rgba(158, 63, 253, 0) 70%),
+    radial-gradient(36% 60% at 40% 100%, rgba(189, 8, 203, 0.35) 0%, rgba(189, 8, 203, 0) 70%),
+    linear-gradient(135deg, #220843 0%, #33105a 31%, #4a1080 57%, #4a1080 100%);
+  color: var(--white);
+}
+.xch .fch-bg, main.page-careers .crh .fch-bg, main.page-careers .crh::before, main.page-careers .crh::after { display: none; }
+.xch .eyebrow, main.page-careers .crh .eyebrow { color: #e9a6ff; }
+.xch .eyebrow::before, main.page-careers .crh .eyebrow::before { background: #e9a6ff; }
+main .xch h1, main .xch h1 .fch-line, main.page-careers .crh h1, main.page-careers .crh h1 .fch-line { color: var(--white); }
+main .xch h1 .fch-line.fch-grad, main.page-careers .crh h1 .fch-line.fch-grad { background-image: linear-gradient(100deg, #f3b8ff 0%, #e9a6ff 40%, #ff7ae6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; animation: none; }
+main .xch .xch-lead, main.page-careers .crh .adh-lead { color: rgba(255, 255, 255, 0.88); }
+main .xch .btn-ghost, main.page-careers .crh .btn-ghost { border-color: rgba(255, 255, 255, 0.55); background: rgba(34, 8, 67, 0.35); color: var(--white); }
+main .xch .btn-ghost:hover, main.page-careers .crh .btn-ghost:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.14); }
+main .xch .dzh-aka li { border-color: rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.1); color: var(--white); }
+.xch-photo::after, main.page-careers .crh-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+@media (min-width: 1101px) { .xch-photo::after { background: linear-gradient(90deg, #4a1080 0%, rgba(74, 16, 128, 0.72) 18%, rgba(74, 16, 128, 0) 44%); } }
+@media (min-width: 901px) { main.page-careers .crh-photo::after { background: linear-gradient(90deg, #4a1080 8%, rgba(74, 16, 128, 0.72) 24%, rgba(74, 16, 128, 0) 46%); } }
+@media (max-width: 1100px) { .xch-photo::after { background: linear-gradient(0deg, #3a1068 0%, rgba(58, 16, 104, 0) 40%); } }
+@media (max-width: 900px) { main.page-careers .crh-photo::after { background: linear-gradient(0deg, #3a1068 0%, rgba(58, 16, 104, 0) 40%); } }
+@media (min-width: 1201px) { main .xch .hero-actions { flex-wrap: nowrap; } main .xch .hero-actions .btn { flex: none; white-space: nowrap; } }
