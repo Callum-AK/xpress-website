@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Nunito+Sans:wght@800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=202612231123">
-  <link rel="stylesheet" href="css/pages.css?v=202612231123">
+  <link rel="stylesheet" href="css/styles.css?v=202612231126">
+  <link rel="stylesheet" href="css/pages.css?v=202612231126">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -306,26 +306,24 @@
       </div>
     </section>
 
-    <!-- ========== OUR FLEET: a night-purple stage in the style of the Xpress Connect hero. The logo opens
-         it, lit from the floor; once in view it fades and the headline and the six vehicles, on glass
-         cards, appear (main.js, data-logo-open). Without the script or with reduced motion the logo
-         stays hidden and everything simply shows. ========== -->
-    <section class="kfs" data-logo-open aria-labelledby="kfs-title">
-      <span class="kfs-floor" aria-hidden="true"><i></i><i></i><i></i></span>
-      <div class="kfs-logo" aria-hidden="true" hidden><img src="assets/images/xpress-logo-crisp-dark.svg" width="406" height="345" alt=""></div>
+    <!-- ========== OUR FLEET: the logo follows the scroll like the phone on the Xpress Connect page: it slides
+         in from the left, straightens and comes up close, then fades as the fleet appears below it
+         (main.js, data-logo-scroll). Without the script or with reduced motion it simply shows. ========== -->
+    <section class="kfs" aria-labelledby="kfs-title">
+      <div class="kfs-logo" data-logo-scroll aria-hidden="true"><img src="assets/images/xpress-logo-crisp.svg" width="406" height="345" alt=""></div>
       <div class="container">
-        <div class="kfs-copy">
-          <p class="eyebrow">Our fleet</p>
-          <h2 id="kfs-title">A vehicle for even the <span>hardest to reach locations.</span></h2>
-          <p class="kfs-lead">We operate a versatile fleet, from 4x4s and baby tankers through to commercial 6 and 8 wheelers and articulated tankers, so we can reach you wherever your tank is.</p>
+        <div class="kfs-copy" data-reveal>
+          <p class="eyebrow" style="--i:0">Our fleet</p>
+          <h2 id="kfs-title" style="--i:1">A vehicle for even the <span>hardest to reach locations.</span></h2>
+          <p class="kfs-lead" style="--i:2">We operate a versatile fleet, from 4x4s and baby tankers through to commercial 6 and 8 wheelers and articulated tankers, so we can reach you wherever your tank is.</p>
         </div>
-        <ol class="kfs-list">
-          <li style="--k:0"><svg class="ic i-fourx4" viewBox="0 0 48 48" aria-hidden="true"></svg><strong>4x4s</strong></li>
-          <li style="--k:1"><svg class="ic i-tankbaby" viewBox="0 0 48 48" aria-hidden="true"></svg><strong>Baby tankers</strong></li>
-          <li style="--k:2"><svg class="ic i-tanker" viewBox="0 0 48 48" aria-hidden="true"></svg><strong>4 wheelers</strong></li>
-          <li style="--k:3"><svg class="ic i-tank6" viewBox="0 0 48 48" aria-hidden="true"></svg><strong>6 wheelers</strong></li>
-          <li style="--k:4"><svg class="ic i-tank8" viewBox="0 0 48 48" aria-hidden="true"></svg><strong>8 wheelers</strong></li>
-          <li style="--k:5"><svg class="ic i-tankartic" viewBox="0 0 48 48" aria-hidden="true"></svg><strong>Articulated tankers</strong></li>
+        <ol class="kfs-list" data-reveal>
+          <li style="--i:0"><svg class="ic i-fourx4" viewBox="0 0 48 48" aria-hidden="true"></svg><strong>4x4s</strong></li>
+          <li style="--i:1"><svg class="ic i-tankbaby" viewBox="0 0 48 48" aria-hidden="true"></svg><strong>Baby tankers</strong></li>
+          <li style="--i:2"><svg class="ic i-tanker" viewBox="0 0 48 48" aria-hidden="true"></svg><strong>4 wheelers</strong></li>
+          <li style="--i:3"><svg class="ic i-tank6" viewBox="0 0 48 48" aria-hidden="true"></svg><strong>6 wheelers</strong></li>
+          <li style="--i:4"><svg class="ic i-tank8" viewBox="0 0 48 48" aria-hidden="true"></svg><strong>8 wheelers</strong></li>
+          <li style="--i:5"><svg class="ic i-tankartic" viewBox="0 0 48 48" aria-hidden="true"></svg><strong>Articulated tankers</strong></li>
         </ol>
       </div>
     </section>
@@ -443,6 +441,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=202612231123"></script>
+  <script src="js/main.js?v=202612231126"></script>
 </body>
 </html>

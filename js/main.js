@@ -1812,27 +1812,25 @@
       if (firstInput) firstInput.focus({ preventScroll: true });
     });
   });
-  // ---------- Kerosene "Our fleet": the logo opens the section, then fades to reveal it ----------
-  // Plays once, when most of the section (or most of the screen, on phones) is in view.
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    Array.prototype.forEach.call(document.querySelectorAll("[data-logo-open]"), function (section) {
-      var cover = section.querySelector(".kfs-logo");
-      cover.hidden = false;
-      section.classList.add("is-waiting");
-      var steps = [];
-      for (var i = 0; i <= 20; i++) steps.push(i / 20);
-      var opener = new IntersectionObserver(function (entries) {
-        var e = entries[entries.length - 1];
-        var need = Math.min(e.boundingClientRect.height, window.innerHeight) * 0.6;
-        if (!e.isIntersecting || e.intersectionRect.height < need) return;
-        opener.disconnect();
-        cover.classList.add("is-open");
-        window.setTimeout(function () { section.classList.remove("is-waiting"); }, 1300);
-        window.setTimeout(function () { cover.hidden = true; }, 1600);
-      }, { threshold: steps });
-      opener.observe(section);
-    });
-  }
+  // ---------- Kerosene "Our fleet": the logo follows the scroll, like the phone on Xpress Connect ----------
+  // --pp runs 0 -> 1 as the logo comes up the screen: first half slides it in from the left, second
+  // half brings it up close. --po then fades it out as it nears the header and the fleet appears.
+  (function () {
+    var logo = document.querySelector("[data-logo-scroll]");
+    if (!logo || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var box = logo.parentNode;
+    var clamp = function (n) { return Math.max(0, Math.min(1, n)); };
+    var update = function () {
+      var vh = window.innerHeight || 800;
+      // measured from the section, which does not move, rather than from the moving logo
+      var middle = box.getBoundingClientRect().top + logo.offsetTop - box.offsetTop + logo.offsetHeight / 2;
+      logo.style.setProperty("--pp", clamp((vh * 1.05 - middle) / (vh * 0.5)).toFixed(3));
+      logo.style.setProperty("--po", clamp((middle - vh * 0.12) / (vh * 0.24)).toFixed(3));
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  })();
   // ---------- Kerosene "Any quantity": pick a size or drag the slider ----------
   // The slider steps through set amounts, so small and large orders are equally easy to choose. The
   // matching size lights up, its description shows, and the quote link takes the amount with it.
