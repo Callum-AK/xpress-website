@@ -10352,3 +10352,4 @@ main.page-careers::before {
 }
 main.page-careers :is(.crw, .cr-vacancies, .cr-apply, .dz-next) { background: none; }
 main.page-careers .crw .section-head > p { text-wrap: balance; }
+main.page-careers .krh-bar-wrap + .cr-vacancies { padding-top: clamp(40px, 3.6vw, 56px); } /* sits straight under the white strip */
