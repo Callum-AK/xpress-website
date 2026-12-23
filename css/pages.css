@@ -10393,3 +10393,20 @@ main.page-about .ab-team .section-head .eyebrow { color: var(--magenta); }
   .ctp-emergency { column-gap: 20px; }
   .ctp-emergency-label { gap: 6px; font-size: 13px; }
 }
+
+/* ---------- Application forms ---------- */
+.apf .apf-form > .form-privacy { order: 2; margin: 8px 0 0; } /* at the end of the step, not above its heading */
+@media (max-width: 700px) {
+  .apf-hero :is(.raf-art, .rdc-art, .apf-cards) { display: none; } /* no room beside the text: they ran over it and were cut off */
+  .apf-ready { width: 100%; max-width: 400px; margin-left: auto; margin-right: auto; }
+  .apf-ready ul { display: block; padding: 4px 16px; border-radius: 18px; background: #ffffff; box-shadow: 0 1px 2px rgba(22, 22, 63, 0.05), 0 18px 34px -26px rgba(70, 20, 130, 0.5); text-align: left; }
+  .apf-ready li { display: flex; gap: 12px; padding: 11px 0; border-radius: 0; background: none; box-shadow: none; font-size: 14.5px; line-height: 1.4; }
+  .apf-ready li + li { border-top: 1px solid rgba(121, 31, 200, 0.1); }
+}
+
+/* ---------- Fuel card pages on phones and tablets: the station photo reaches both edges ---------- */
+@media (max-width: 1000px) {
+  .esh-inner { grid-template-columns: minmax(0, 1fr); }
+  .esh-media { display: block; }
+}
+@media (max-width: 400px) { .ctp-emergency-num { font-size: 1.45rem; white-space: nowrap; } }
