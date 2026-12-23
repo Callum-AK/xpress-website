@@ -2312,3 +2312,27 @@
     show(steps[i]);
   });
 })();
+
+// ---------- GitHub Pages link only: always show the newest version ----------
+(function () {
+  if (!/\.github\.io$/.test(location.hostname) || !window.fetch) return;
+  var url = location.href.split("#")[0];
+  var busy = false;
+  ["input", "change", "submit"].forEach(function (type) {
+    document.addEventListener(type, function () { busy = true; }, true);
+  });
+  var read = function (cache) {
+    return fetch(url, { cache: cache }).then(function (res) {
+      if (!res.ok) throw new Error("page not available");
+      return res.text().then(function (text) { return { text: text, at: Date.parse(res.headers.get("last-modified")) || 0 }; });
+    });
+  };
+  read("force-cache").then(function (saved) {
+    return read("no-cache").then(function (server) {
+      if (busy || server.text === saved.text || server.at <= saved.at) return;
+      if (sessionStorage.getItem("xf-fresh") === url + server.at) return;
+      sessionStorage.setItem("xf-fresh", url + server.at);
+      location.reload();
+    });
+  }).catch(function () {});
+})();
