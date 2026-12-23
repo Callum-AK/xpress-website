@@ -10463,3 +10463,31 @@ main.page-about .ab-team .section-head .eyebrow { color: var(--magenta); }
   .aph-toast { left: 0; bottom: -46px; }
   .aph-scene.is-on[data-scene="0"] { translate: -46px -56px; }
 }
+
+/* ---------- Phones: white strip under the heroes ----------
+   Stacked in one column, so no upright divider down the side of the third item */
+@media (max-width: 760px) {
+  main .xbar.xbar--3 .krh-bar li:nth-child(n) { border-left: 0; }
+}
+/* Slanted headline: room for the tails of g and p, which were being cut off */
+.cxg-wide h2 span { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+
+/* ---------- Xpress Connect: numbers, call back and the bar on phones ---------- */
+.ecp-line { display: inline-block; white-space: nowrap; }
+.ecp-line + .ecp-line::before { content: "\00b7"; margin: 0 0.35em 0 0.1em; }
+@media (max-width: 760px) {
+  .cxn { background: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .cxh.cxh--space { padding-bottom: 34px; }
+  .cxf-eyebrow { font-size: 11px; letter-spacing: 0.1em; white-space: nowrap; }
+}
+@media (max-width: 640px) {
+  .ec-callback-phone .ecp-line { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
+  .ec-callback-phone .ecp-line:first-of-type { margin-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+  .ec-callback-phone .ecp-line + .ecp-line::before { content: none; }
+  .ec-callback-phone .ecp-line a { text-decoration: none; }
+  .ec-callback-copy .btn { width: 100%; }
+}
+/* Coloured headlines sitewide: the tails of g, p and y were trimmed by a couple of pixels */
+.fch-title .fch-mask .fch-line, .u35-title .fch-mask .fch-line, h1 .fch-mask .fch-line { padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.bh-pink > span { padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.rd-date strong { padding-bottom: 0.08em; margin-bottom: -0.08em; }

@@ -2411,3 +2411,19 @@ main p a[href^="tel:"] { white-space: nowrap; } /* never split a phone number ov
   .footer-legal a { display: inline-block; padding: 4px 0; }
 }
 html { background: #2c113f; } /* the footer's colour carries on below the page (behind the iPhone's address bar) instead of white */
+
+/* ---------- Homepage hero: the words stand clear of the video ----------
+   The map's lights ran straight behind the text. The picture stays bright at the top and
+   settles into deep ink behind the headline, text and buttons. */
+@media (max-width: 1000px) {
+  .hx--apple .hx-bg::after { background: linear-gradient(180deg, rgba(10, 4, 26, 0.4) 0%, rgba(10, 4, 26, 0.12) 14%, rgba(10, 4, 26, 0.3) 22%, rgba(10, 4, 26, 0.74) 34%, rgba(10, 4, 26, 0.86) 52%, rgba(10, 4, 26, 0.95) 100%); }
+  .hxa-copy h1 { letter-spacing: -0.04em; line-height: 1.04; }
+  .hxa-copy p { color: #ffffff; }
+}
+@media (min-width: 1001px) {
+  .hx--apple .hx-bg::after { background:
+    radial-gradient(75% 85% at 0% 100%, rgba(10, 4, 26, 0.82) 0%, rgba(10, 4, 26, 0.6) 45%, rgba(10, 4, 26, 0) 100%),
+    linear-gradient(180deg, rgba(10, 4, 26, 0.35) 0%, rgba(10, 4, 26, 0) 18%, rgba(10, 4, 26, 0) 55%, rgba(10, 4, 26, 0.72) 100%); }
+  .hxa-copy p { color: rgba(255, 255, 255, 0.95); }
+}
+.hxa-copy h1 span, .wxb-txt strong { padding-bottom: 0.08em; margin-bottom: -0.08em; } /* room for the tails of p and y */
