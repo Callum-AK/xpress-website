@@ -10397,7 +10397,6 @@ main.page-about .ab-team .section-head .eyebrow { color: var(--magenta); }
 /* ---------- Application forms ---------- */
 .apf .apf-form > .form-privacy { order: 2; margin: 8px 0 0; } /* at the end of the step, not above its heading */
 @media (max-width: 700px) {
-  .apf-hero :is(.raf-art, .rdc-art, .apf-cards) { display: none; } /* no room beside the text: they ran over it and were cut off */
   .apf-ready { width: 100%; max-width: 400px; margin-left: auto; margin-right: auto; }
   .apf-ready ul { display: block; padding: 4px 16px; border-radius: 18px; background: #ffffff; box-shadow: 0 1px 2px rgba(22, 22, 63, 0.05), 0 18px 34px -26px rgba(70, 20, 130, 0.5); text-align: left; }
   .apf-ready li { display: flex; gap: 12px; padding: 11px 0; border-radius: 0; background: none; box-shadow: none; font-size: 14.5px; line-height: 1.4; }
@@ -10410,3 +10409,50 @@ main.page-about .ab-team .section-head .eyebrow { color: var(--magenta); }
   .esh-media { display: block; }
 }
 @media (max-width: 400px) { .ctp-emergency-num { font-size: 1.45rem; white-space: nowrap; } }
+
+/* ---------- Application forms on phones and tablets: the picture has its own space above the heading,
+   shown whole, so it never runs over the text or gets cut off. ---------- */
+@media (max-width: 900px) {
+  .apf-hero :is(.raf-art, .rdc-art, .apf-cards) { position: relative; inset: auto; z-index: 1; width: 320px; max-width: 100%; margin: 26px auto 0; }
+  .apf-hero-inner { padding-top: 26px; }
+  /* Refer a friend: the messages, and the voucher they earn */
+  .apf-hero .raf-art { height: 226px; }
+  .apf-hero .raf-phone { left: 40px; top: 4px; bottom: auto; width: 106px; padding: 4px; }
+  .apf-hero .raf-ticket { right: 22px; top: 76px; bottom: auto; width: 176px; }
+  .apf-hero .raf-t-main b { font-size: 21px; }
+  /* Red diesel and kerosene declaration */
+  .apf-hero .rdc-art { height: 196px; }
+  .apf-hero .rdc-doc { left: 14px; top: 8px; bottom: auto; width: 148px; padding: 13px; }
+  .apf-hero .rdc-fuels { left: auto; right: 12px; top: 26px; bottom: auto; width: 148px; padding: 13px; }
+  /* Fuel cards: all six, in two rows */
+  .apf-hero .apf-cards { height: 156px; }
+  .apf-hero .apf-cards .fcc { display: block; right: auto; bottom: auto; width: 96px; opacity: 1; z-index: auto; }
+  .apf-hero .apf-cards :is(.fcc-0, .fcc-3) { left: 8px; }
+  .apf-hero .apf-cards :is(.fcc-1, .fcc-4) { left: 112px; }
+  .apf-hero .apf-cards :is(.fcc-2, .fcc-5) { left: 216px; }
+  .apf-hero .apf-cards :is(.fcc-0, .fcc-1, .fcc-2) { top: 8px; }
+  .apf-hero .apf-cards :is(.fcc-3, .fcc-4, .fcc-5) { top: 84px; }
+  .apf-hero .apf-cards :is(.fcc-0, .fcc-4) { --r: -4deg; }
+  .apf-hero .apf-cards :is(.fcc-1, .fcc-5) { --r: 3deg; }
+  .apf-hero .apf-cards :is(.fcc-2, .fcc-3) { --r: 4deg; }
+  /* Credit account: statements, the account and a paid invoice */
+  .apf-hero .apf-cards--credit { height: 190px; }
+  .apf-hero .apf-cards--credit :is(.fcc-0, .fcc-4, .fcc-5) { display: none; }
+  .apf-hero .apf-cards--credit .fcc-2 { left: 18px; top: 34px; width: 124px; --r: -5deg; }
+  .apf-hero .apf-cards--credit .fcc-3 { left: 136px; top: 8px; width: 162px; --r: 4deg; }
+  .apf-hero .apf-cards--credit .fcc-1 { left: 156px; top: 98px; width: 128px; --r: -2deg; z-index: 1; }
+}
+@media (min-width: 701px) and (max-width: 900px) { .apf-hero :is(.raf-art, .rdc-art, .apf-cards) { zoom: 1.2; } }
+@media (max-width: 900px) {
+  .apf-hero .rdc-art { height: 204px; }
+  .apf-hero .rdc-doc { left: 18px; width: 144px; padding: 12px; }
+  .apf-hero .rdc-doc-head { gap: 6px; margin-bottom: 10px; padding-bottom: 9px; }
+  .apf-hero .rdc-doc-head img { width: 16px; }
+  .apf-hero .rdc-doc-head b { font-size: 10.5px; letter-spacing: -0.02em; white-space: nowrap; }
+  .apf-hero .rdc-doc ul { gap: 7px; margin-bottom: 8px; }
+  .apf-hero .rdc-doc .rdc-box { width: 17px; height: 17px; }
+  .apf-hero .rdc-sign { padding-top: 2px; }
+  .apf-hero .rdc-sign small { font-size: 9px; }
+  .apf-hero .apf-cards--credit { height: 200px; }
+  .apf-hero .apf-cards--credit .fcc-1 { top: 112px; }
+}
