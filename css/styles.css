@@ -2448,3 +2448,6 @@ html { background: #2c113f; } /* the footer's colour carries on below the page (
 @media (min-width: 641px) and (max-width: 1000px) { /* tablets: the text sits lower, so the dark starts lower */
   .hx--apple .hx-bg::after { background: linear-gradient(180deg, rgba(10, 4, 26, 0.35) 0%, rgba(10, 4, 26, 0) 18%, rgba(10, 4, 26, 0.12) 36%, rgba(10, 4, 26, 0.72) 60%, rgba(10, 4, 26, 0.94) 100%); }
 }
+
+/* Homepage + logo intro: the headline, text and buttons wait until the logo parts, then rise in */
+.intro-on:not(.intro-open) .hx--apple * { animation-play-state: paused; }

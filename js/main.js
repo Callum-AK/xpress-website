@@ -2090,7 +2090,7 @@
         io.disconnect();
         lap.classList.remove('cxl-wait'); stage.classList.add('is-open');
       });
-    }, { threshold: 0.55 });
+    }, { threshold: window.innerWidth <= 760 ? 0.2 : 0.55 });
     io.observe(lap);
   })();
   // ---------- Xpress Connect: the phone in "Your fuel, at your fingertips." follows the scroll.

@@ -10567,3 +10567,12 @@ main > section:first-of-type .eyebrow a { margin-right: -14px; }
   .hvw-list li:nth-child(odd)::before { content: none; }
   .hvw-list h3 { font-size: 1rem; }
 }
+
+/* Xpress Connect on phones: just the laptop on its glow. The floating glass panels had no room and
+   showed as a jumble in the gap before the lid opened. */
+@media (max-width: 760px) { .cxh-stage :is(.cxo-ring, .cxo-dots, .cxo-p) { display: none; } }
+/* the shut lid rests just above the keyboard, so it always hides the keys until it opens */
+.cxl.cxl-wait .cxl-lid { transform: rotateX(-87.5deg); }
+@media (max-width: 760px) { .cxl .cxl-stage, .cxl .cxl-lid { -webkit-transform-style: preserve-3d; transform-style: preserve-3d; } }
+.cxl .cxl-keys, .cxl .cxl-pad { transition: opacity 0.25s ease; }
+.cxl.cxl-wait .cxl-keys, .cxl.cxl-wait .cxl-pad, .cxl.cxl-wait .cxl-deck::before, .cxl.cxl-wait .cxl-deck::after { opacity: 0; }
