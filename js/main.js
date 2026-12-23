@@ -2314,6 +2314,9 @@
 })();
 
 // ---------- GitHub Pages link only: always show the newest version ----------
+// GitHub lets browsers keep a page for 10 minutes, so a change could look as if it had not happened.
+// This compares the saved page with the one on the server and reloads once if the server has a newer
+// one, but never after someone has started filling in a form. It does nothing on any other address.
 (function () {
   if (!/\.github\.io$/.test(location.hostname) || !window.fetch) return;
   var url = location.href.split("#")[0];
