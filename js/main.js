@@ -1979,37 +1979,6 @@
       });
     });
   });
-  // ---------- Locations hero: soft glowing, pulsing lights over the four office pins (and a
-  // gentle twinkle on the network's end points). Positions are in the photo's own pixels and are
-  // mapped onto the photo as it is shown (object-fit: cover), so they stay on the pins at any size.
-  (function () {
-    var photo = document.querySelector('.lch .crh-photo');
-    var img = photo && photo.querySelector('img');
-    if (!img) return;
-    var IW = 1287, IH = 724;
-    var pins = [[912, 262, 0], [1003, 376, 0.7], [1122, 525, 1.4], [1020, 628, 2.1]];
-    var dots = [[1161, 245], [1218, 411], [718, 397], [868, 468], [999, 523], [447, 309], [275, 540], [426, 657]];
-    var layer = document.createElement('div');
-    layer.className = 'lcp-layer';
-    layer.setAttribute('aria-hidden', 'true');
-    var els = [];
-    pins.forEach(function (p) { var s = document.createElement('span'); s.className = 'lcp-pin'; s.style.setProperty('--dl', p[2] + 's'); s.innerHTML = '<i></i><i></i><b></b>'; layer.appendChild(s); els.push([s, p[0], p[1]]); });
-    dots.forEach(function (p, i) { var s = document.createElement('span'); s.className = 'lcp-dot'; s.style.setProperty('--dl', (i * 0.45) + 's'); layer.appendChild(s); els.push([s, p[0], p[1]]); });
-    photo.appendChild(layer);
-    function place() {
-      var cw = photo.clientWidth, ch = photo.clientHeight; if (!cw || !ch) return;
-      var s = Math.max(cw / IW, ch / IH);
-      var pos = getComputedStyle(img).objectPosition.split(' ');
-      var px = parseFloat(pos[0]) / 100, py = parseFloat(pos[1] || '50%') / 100;
-      var ox = (cw - IW * s) * px, oy = (ch - IH * s) * py;
-      layer.style.transformOrigin = getComputedStyle(img).transformOrigin;
-      layer.style.setProperty('--k', Math.min(1.25, Math.max(0.55, s)));
-      els.forEach(function (e) { e[0].style.left = (ox + e[1] * s) + 'px'; e[0].style.top = (oy + e[2] * s) + 'px'; });
-    }
-    place();
-    if (!img.complete) img.addEventListener('load', place);
-    window.addEventListener('resize', place);
-  })();
   // ---------- Bulk Fuels quote card: sweeps across from the left into place when it scrolls into view.
   (function () {
     var card = document.querySelector(".why-quote .quote-card");
