@@ -375,96 +375,20 @@
 .qf-status.error { color: #ffb3c4; }
 
 /* ---------- It's in the name ---------- */
-.in-the-name { padding: 8px 0 64px; }
-.itn-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  align-items: center;
-  gap: 56px;
+/* "Xpress deliveries, it's in the name": one white card, tanker photo on the left and the words on the right */
+.in-the-name { padding: 8px 0 clamp(56px, 5vw, 80px); }
+.itn-card {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden;
+  background: var(--white); border: 1px solid rgba(121, 31, 200, 0.1); border-radius: 28px;
+  box-shadow: 0 1px 2px rgba(22, 22, 63, 0.04), 0 30px 60px -36px rgba(70, 20, 130, 0.45);
 }
-.itn-media img {
-  width: 100%;
-  height: 440px;
-  object-fit: cover;
-  object-position: 50% 52%; /* keeps the tanker in frame */
-  border-radius: 24px;
-  box-shadow: 0 24px 60px rgba(53, 21, 84, 0.16);
-}
-/* Logo stage (replaces the diesel photo): lilac panel; the Xpress logo leaps in from
-   the left in an arc, lands with a little squash and settles (then floats), and
-   "Anytime, Anywhere." rises in underneath. Final state shows without JS or motion. */
-.itn-stage {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  height: 440px;
-  overflow: hidden;
-  border-radius: 24px;
-  background: linear-gradient(145deg, #f4ebff 0%, #ead9ff 55%, #f7e3fb 100%);
-  box-shadow: 0 24px 60px rgba(53, 21, 84, 0.16), inset 0 0 0 1px rgba(121, 31, 200, 0.08);
-}
-.itn-glow { position: absolute; border-radius: 50%; filter: blur(50px); pointer-events: none; }
-.itn-glow--1 { width: 60%; height: 60%; left: -12%; top: -14%; background: rgba(214, 180, 255, 0.75); }
-.itn-glow--2 { width: 55%; height: 55%; right: -10%; bottom: -16%; background: rgba(244, 190, 246, 0.7); }
-.itn-logo { position: relative; z-index: 1; width: clamp(140px, 15vw, 210px); }
-.itn-media .itn-logo img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: 0; box-shadow: none; filter: drop-shadow(0 18px 24px rgba(121, 31, 200, 0.3)); }
-.itn-slogan {
-  position: relative;
-  z-index: 1;
-  margin: 0;
-  font-family: var(--font);
-  font-size: clamp(2rem, 3vw, 3.2rem);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.05em;
-  text-align: center;
-}
-.itn-mask { display: block; overflow: hidden; padding-bottom: 0.06em; }
-.itn-word { display: inline-block; color: var(--ink); }
-.itn-word--grad {
-  color: transparent;
-  background: linear-gradient(100deg, var(--purple) 0%, var(--violet) 40%, var(--magenta) 100%);
-  -webkit-background-clip: text;
-          background-clip: text;
-}
-/* hidden until the stage scrolls into view */
-.itn-stage.itn-anim .itn-logo { opacity: 0; }
-.itn-stage.itn-anim .itn-word { transform: translateY(110%); }
-.itn-stage.itn-in .itn-logo {
-  opacity: 1;
-  animation:
-    itn-leap 1.15s cubic-bezier(0.3, 0.6, 0.35, 1) 0.15s backwards,
-    itn-float 4.5s ease-in-out 1.6s infinite alternate;
-}
-.itn-stage.itn-in .itn-word { animation: itn-rise 0.8s cubic-bezier(0.2, 0.75, 0.2, 1) forwards; }
-.itn-stage.itn-in .itn-mask:nth-child(1) .itn-word { animation-delay: 1.15s; }
-.itn-stage.itn-in .itn-mask:nth-child(2) .itn-word { animation-delay: 1.4s; }
-@keyframes itn-leap {
-  0%   { opacity: 0; transform: translate(-260%, 30%) rotate(-30deg) scale(0.8); }
-  15%  { opacity: 1; }
-  48%  { transform: translate(12%, -32%) rotate(10deg) scale(1.04); }   /* top of the arc */
-  70%  { transform: translate(0, 4%) rotate(0deg) scale(1.08, 0.9); }     /* lands: squash */
-  84%  { transform: translate(0, -7%) scale(0.97, 1.04); }                /* little bounce */
-  100% { transform: none; }
-}
-@keyframes itn-float { from { translate: 0 0; } to { translate: 0 -10px; } }
-@keyframes itn-rise { from { transform: translateY(110%); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) {
-  .itn-stage .itn-logo, .itn-stage .itn-word { opacity: 1; transform: none; animation: none; }
-}
-.itn-copy h2 { margin-bottom: 20px; }
-.itn-copy p {
-  max-width: 680px;
-  margin-bottom: 14px;
-  color: var(--ink-deep);
-  font-size: clamp(1.05rem, 1.3vw, 1.35rem);
-  line-height: 1.45;
-}
+.itn-photo { position: relative; min-height: 420px; }
+.itn-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; }
+.itn-copy { align-self: center; padding: clamp(32px, 3.6vw, 56px); }
+.itn-copy .eyebrow { margin-bottom: 8px; }
+.itn-copy h2 { margin-bottom: 18px; text-wrap: balance; }
+.itn-copy p:not(.eyebrow) { margin: 0 0 12px; color: rgba(34, 8, 67, 0.76); font-size: clamp(1rem, 1.15vw, 1.15rem); line-height: 1.6; }
 .itn-copy .hero-actions { margin-top: 26px; }
-
 /* ---------- Highlights ---------- */
 .highlights { padding: 60px 0 64px; background: #f7f3fc; }
 .hl-grid {
@@ -774,10 +698,8 @@
 }
 
 @media (max-width: 1000px) {
-  .itn-inner { grid-template-columns: 1fr; gap: 32px; }
-  .itn-media img { height: 340px; }
-  .itn-stage { height: 340px; }
-  .itn-logo { width: 150px; }
+  .itn-card { grid-template-columns: 1fr; }
+  .itn-photo { min-height: 0; aspect-ratio: 16 / 9; }
   .hl-grid { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; }
   /* cards are stacked: show the logo over the first card, where the reader is looking */
   .highlights.hl-anim .hl-intro { place-items: start center; padding-top: 90px; }

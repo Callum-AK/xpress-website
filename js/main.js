@@ -642,22 +642,6 @@
     }, 2400);
   }
 
-  // ---------- "It's in the name" logo stage (Bulk Fuels page) ----------
-  // Hides the logo and slogan (itn-anim) only when the animation can play, then plays
-  // the leap and the words (itn-in) once the stage is well into view.
-  var itnStage = document.querySelector(".itn-stage");
-  if (itnStage && "IntersectionObserver" in window &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    itnStage.classList.add("itn-anim");
-    var itnObserver = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) {
-        itnStage.classList.add("itn-in");
-        itnObserver.disconnect();
-      }
-    }, { threshold: 0.45 });
-    itnObserver.observe(itnStage);
-  }
-
   // ---------- Homepage logo intro: click or press a key to skip ----------
   // .intro-open marks the moment the halves start to part (1.6s), so a page can hold its
   // own entrance animations until then (the Contact page does).
