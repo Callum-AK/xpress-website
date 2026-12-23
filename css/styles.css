@@ -2427,3 +2427,24 @@ html { background: #2c113f; } /* the footer's colour carries on below the page (
   .hxa-copy p { color: rgba(255, 255, 255, 0.95); }
 }
 .hxa-copy h1 span, .wxb-txt strong { padding-bottom: 0.08em; margin-bottom: -0.08em; } /* room for the tails of p and y */
+
+/* Phones: no words over the video at all. The picture has the top of the hero to itself and
+   melts into solid ink; the headline, text and buttons sit below it. */
+@media (max-width: 640px) {
+  .hx.hx--apple { min-height: clamp(540px, 80svh, 660px); background: #0a041a; }
+  .hx--apple .hx-bg { inset: 0 0 auto; height: calc(100% - 292px); background: #0a041a; -webkit-mask-image: none; mask-image: none; }
+  .hx--apple .hx-video { object-position: 56% 50%; }
+  .hx--apple .hx-bg::after { inset: 0 0 -1px; background: linear-gradient(180deg, rgba(10, 4, 26, 0.3) 0%, rgba(10, 4, 26, 0) 30%, rgba(10, 4, 26, 0) 58%, rgba(10, 4, 26, 0.8) 86%, #0a041a 100%); }
+  .hx--apple :is(.hxa-foot, .hxa-top) { opacity: 1; }
+  .hx--apple .hxa-foot { gap: 20px; padding-top: 0; padding-bottom: 28px; }
+  .hxa-copy p { margin-top: 12px; }
+  .hx--apple .hxa-actions { flex-direction: row; gap: 10px; }
+  .hx--apple .hxa-actions .btn { flex: 1 1 0; width: auto; min-width: 0; padding: 0 8px; font-size: 14.5px; letter-spacing: 0; white-space: nowrap; }
+}
+@media (max-width: 640px) {
+  .hx--apple .hxa-actions .btn { font-size: 14px; }
+  .hx--apple .hxa-actions .btn-ghost { flex-grow: 1.35; }
+}
+@media (min-width: 641px) and (max-width: 1000px) { /* tablets: the text sits lower, so the dark starts lower */
+  .hx--apple .hx-bg::after { background: linear-gradient(180deg, rgba(10, 4, 26, 0.35) 0%, rgba(10, 4, 26, 0) 18%, rgba(10, 4, 26, 0.12) 36%, rgba(10, 4, 26, 0.72) 60%, rgba(10, 4, 26, 0.94) 100%); }
+}
