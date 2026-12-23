@@ -144,3 +144,6 @@ desktop.ini
 /assets/video/hero-uk-network.mp4
 /assets/video/hero-uk-network-2.mp4
 /assets/video/hero-uk-network-lorry.mp4
+
+# Phone picture showing platform details (kept locally only)
+/assets/images/portal/phone.png
