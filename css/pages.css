@@ -10254,20 +10254,42 @@ main.page-diesel .kp.is-live .dz-size.is-on .dz-gauge span { background: #ffffff
   main.page-diesel .dz-sizes--compact .dz-size { padding-left: 18px; padding-right: 18px; }
 }
 
-/* ---------- Kerosene "Our fleet": the logo opens the section ----------
-   The full-colour logo, large, on the section's own pale lilac. Once the section is well in view main.js adds .is-open:
-   the logo fades first, then the cover clears and the fleet shows, so the two never overlap. */
-.kr-fleet[data-logo-open] { position: relative; overflow: clip; }
-.klo { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; background: #f6f0fd; pointer-events: none; }
-.klo[hidden] { display: none; }
-.klo-logo { display: block; width: clamp(280px, 32vw, 460px); height: auto; }
-.klo.is-open { animation: klo-clear 0.8s ease-in-out 1.15s forwards; }
-.klo.is-open .klo-logo { animation: klo-logo 0.65s ease-in 0.6s forwards; }
-@keyframes klo-clear { to { opacity: 0; } }
-@keyframes klo-logo { to { opacity: 0; transform: scale(1.12); } }
-/* Phones: the section is taller than the screen, so the logo stays in the middle of the screen */
+/* ---------- Kerosene "Our fleet": the logo opens a stage in the Xpress Connect style ----------
+   The same night purple, floor rings, headline and glass cards as the Connect hero (.cxh--space, .cxo).
+   main.js adds .is-waiting (content hidden, logo showing), then .is-open on the logo and removes
+   .is-waiting, so the logo fades before anything else appears. */
+.kfs { position: relative; isolation: isolate; overflow: clip; padding: clamp(72px, 7vw, 120px) 0 clamp(80px, 8vw, 136px); text-align: center; color: #ffffff;
+  background: radial-gradient(55% 45% at 50% 82%, rgba(121, 31, 200, 0.55), transparent 70%), radial-gradient(40% 30% at 50% 12%, rgba(158, 63, 253, 0.18), transparent 70%), linear-gradient(180deg, #0d0220 0%, #170433 50%, #220843 100%); }
+.kfs-floor { position: absolute; z-index: -1; left: 50%; bottom: 0; width: 0; height: 0; --r: clamp(300px, 46vw, 700px); }
+.kfs-floor i { position: absolute; left: 0; bottom: calc(var(--r) * 0.06); width: calc(var(--r) * 2.2); height: calc(var(--r) * 0.5); translate: -50% 0; border: 1px solid rgba(214, 180, 255, 0.2); border-radius: 50%; }
+.kfs-floor i:nth-child(2) { bottom: calc(var(--r) * 0.13); width: calc(var(--r) * 1.6); height: calc(var(--r) * 0.36); border-color: rgba(214, 180, 255, 0.28); }
+.kfs-floor i:nth-child(3) { bottom: calc(var(--r) * 0.19); width: calc(var(--r) * 1.05); height: calc(var(--r) * 0.24); border: 0; background: radial-gradient(closest-side, rgba(200, 150, 255, 0.4), transparent); }
+.kfs-copy { max-width: 900px; margin: 0 auto; }
+main .kfs .eyebrow { justify-content: center; margin-bottom: 14px; color: #e9a6ff; }
+main .kfs h2 { margin: 0; color: #ffffff; font-size: clamp(2.1rem, 4.4vw, 4.2rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.05em; text-wrap: balance; }
+main .kfs h2 span { display: block; padding-bottom: 0.08em; font-style: italic; font-weight: 400; letter-spacing: -0.04em; color: transparent; background: linear-gradient(100deg, #f3d6ff 0%, #e9a6ff 45%, #ff8ae8 100%); -webkit-background-clip: text; background-clip: text; }
+main .kfs .kfs-lead { max-width: 640px; margin: 18px auto 0; color: rgba(255, 255, 255, 0.78); font-size: clamp(1.05rem, 1.25vw, 1.2rem); line-height: 1.55; text-wrap: pretty; }
+.kfs-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); margin: clamp(40px, 4.4vw, 68px) 0 0; padding: 0; list-style: none; }
+.kfs-list li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 164px; padding: 22px 12px; border-radius: 16px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03) 60%), rgba(60, 20, 110, 0.55); box-shadow: inset 0 0 0 1px rgba(226, 196, 255, 0.35); }
+.kfs-list .ic { width: 58px; height: 58px; color: #e9a6ff; }
+.kfs-list strong { color: #ffffff; font-size: 16px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+
+.kfs-logo { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.kfs-logo[hidden] { display: none; }
+.kfs-logo img { display: block; width: clamp(280px, 32vw, 460px); height: auto; filter: drop-shadow(0 0 46px rgba(178, 96, 255, 0.55)); }
+.kfs-logo.is-open img { animation: kfs-logo 0.7s ease-in 0.7s forwards; }
+@keyframes kfs-logo { to { opacity: 0; transform: scale(1.12); } }
+.kfs-copy > *, .kfs-list li { transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.kfs-copy > :nth-child(2) { transition-delay: 0.08s; }
+.kfs-copy > :nth-child(3) { transition-delay: 0.16s; }
+.kfs-list li { transition-delay: calc(0.25s + var(--k) * 0.09s); }
+.kfs.is-waiting :is(.kfs-copy > *, .kfs-list li) { opacity: 0; transform: translateY(24px); transition: none; }
+@media (max-width: 1000px) { .kfs-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Phones: two cards a row; the section is taller than the screen, so the logo stays mid-screen */
 @media (max-width: 760px) {
-  .klo { align-items: flex-start; }
-  .klo-logo { position: sticky; top: calc(50vh - 28vw + 40px); width: min(68vw, 340px); margin: 64px 0; }
+  .kfs-logo { align-items: flex-start; }
+  .kfs-logo img { position: sticky; top: calc(50vh - 28vw + 40px); width: min(68vw, 340px); margin: 64px 0; }
 }
-@media print { .klo { display: none; } }
+@media (max-width: 560px) { .kfs-list { grid-template-columns: 1fr 1fr; } .kfs-list li { min-height: 138px; } }
+@media print { .kfs-logo { display: none; } .kfs.is-waiting :is(.kfs-copy > *, .kfs-list li) { opacity: 1; transform: none; } }

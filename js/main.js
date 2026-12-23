@@ -1816,10 +1816,9 @@
   // Plays once, when most of the section (or most of the screen, on phones) is in view.
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     Array.prototype.forEach.call(document.querySelectorAll("[data-logo-open]"), function (section) {
-      var cover = section.querySelector(".klo");
-      var panel = section.querySelector(".ad-how-panel");
+      var cover = section.querySelector(".kfs-logo");
       cover.hidden = false;
-      panel.classList.add("rv-anim");
+      section.classList.add("is-waiting");
       var steps = [];
       for (var i = 0; i <= 20; i++) steps.push(i / 20);
       var opener = new IntersectionObserver(function (entries) {
@@ -1828,8 +1827,8 @@
         if (!e.isIntersecting || e.intersectionRect.height < need) return;
         opener.disconnect();
         cover.classList.add("is-open");
-        window.setTimeout(function () { panel.classList.add("rv-in"); }, 1450);
-        window.setTimeout(function () { cover.hidden = true; }, 2050);
+        window.setTimeout(function () { section.classList.remove("is-waiting"); }, 1300);
+        window.setTimeout(function () { cover.hidden = true; }, 1600);
       }, { threshold: steps });
       opener.observe(section);
     });
