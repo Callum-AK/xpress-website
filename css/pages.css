@@ -8815,8 +8815,6 @@ main.page-locations .lc-network > * { position: relative; z-index: 1; }
 .crv-n { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #ffffff; border: 2px solid rgba(158, 63, 253, 0.35); color: var(--purple); font-size: 15px; font-weight: 800; }
 .crv-steps strong { display: block; color: var(--ink-deep, #220843); font-size: 15.5px; }
 .crv-steps span:not(.crv-n) { display: block; margin-top: 2px; color: rgba(34, 8, 67, 0.64); font-size: 14px; line-height: 1.4; }
-.crv-steps[data-reveal].rv-anim > li { opacity: 0; transform: translateY(14px); }
-.crv-steps[data-reveal].rv-in > li { opacity: 1; transform: none; transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(0.15s + var(--i, 0) * 0.1s); }
 @media (max-width: 1000px) { .crw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) { .crv-steps { grid-template-columns: 1fr; }
@@ -10335,3 +10333,10 @@ main.page-careers .dz-next { padding-bottom: clamp(36px, 3.4vw, 52px); }
   .cr-apply .ctp-form .qf-field textarea { min-height: 96px; height: 96px; }
 }
 @media (max-width: 760px) { .cr-none { gap: 14px; } .cr-none .ap-badge { margin: 0; } }
+
+/* ---------- Careers "Open roles at Xpress.": fades in from the left ----------
+   The heading, then the vacancies box, then the three steps one by one (main.js, data-reveal). */
+.cr-vacancies > .rv-anim :is(.section-head, .cr-jobs, .crv-steps > li) { opacity: 0; transform: translateX(-90px); }
+.cr-vacancies > .rv-in :is(.section-head, .cr-jobs, .crv-steps > li) { opacity: 1; transform: none; transition: opacity 0.8s ease var(--wait, 0s), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--wait, 0s); }
+.cr-vacancies .cr-jobs { --wait: 0.18s; }
+.cr-vacancies .crv-steps > li { --wait: calc(0.36s + var(--i, 0) * 0.14s); }
