@@ -10456,3 +10456,10 @@ main.page-about .ab-team .section-head .eyebrow { color: var(--magenta); }
   .apf-hero .apf-cards--credit { height: 200px; }
   .apf-hero .apf-cards--credit .fcc-1 { top: 112px; }
 }
+/* Apply page on phones: the fuel card shows above the form, on screen, and the "Application sent" note
+   sits just under the form with room before the text */
+@media (max-width: 640px) {
+  .aph .ec-hero-media { padding-bottom: 66px; }
+  .aph-toast { left: 0; bottom: -46px; }
+  .aph-scene.is-on[data-scene="0"] { translate: -46px -56px; }
+}
