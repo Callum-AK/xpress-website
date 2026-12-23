@@ -142,7 +142,7 @@
 }
 .sh-slide.is-active .sh-kicker::before { animation: sh-line 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s forwards; }
 @keyframes sh-line { to { width: 40px; } }
-.sh-w { display: inline-block; overflow: hidden; padding-bottom: 0.06em; vertical-align: bottom; }
+.sh-w { display: inline-block; overflow: hidden; padding-bottom: 0.18em; margin-bottom: -0.12em; vertical-align: bottom; } /* room for the tails of g, p and y */
 .sh-w > span { display: inline-block; transform: translateY(108%); }
 .sh-slide.is-active .sh-w > span { animation: sh-word 0.85s cubic-bezier(0.2, 0.75, 0.2, 1) forwards; animation-delay: calc(0.25s + var(--w) * 0.1s); }
 @keyframes sh-word { to { transform: none; } }
@@ -6111,7 +6111,7 @@ main.page-kero.page-rd .dz-sizes { padding-top: 80px; }
 }
 @media (max-width: 560px) { .ab-cta-ic { display: none; } .ab-cta-actions .btn { flex: 1 1 100%; justify-content: center; } .ab-cta { padding-bottom: 56px; }
 }
-.krh--diag .krh-copy { max-width: min(600px, 48vw); }
+@media (min-width: 1001px) { .krh--diag .krh-copy { max-width: min(600px, 48vw); } } /* full width on tablets and phones */
 .krh-bar li > span:last-child > span { display: block; }
 .ab-cta { padding-top: 72px; }
 @media (max-width: 640px) { .ab-cta { padding-top: 48px; }
@@ -10351,3 +10351,45 @@ main.page-bulk .in-the-name { padding-top: clamp(48px, 4.5vw, 72px); }
 
 
 main.page-about .ab-team .section-head .eyebrow { color: var(--magenta); }
+
+/* ---------- Narrow phones (and phones set to larger text) ---------- */
+@media (max-width: 400px) {
+  .ap-help-panel { padding-left: 16px; padding-right: 16px; }
+  .ap-contact { gap: 11px; padding: 13px 12px; }
+  .ap-contact-icon { flex: none; width: 40px; height: 40px; }
+  .ap-contact-num { font-size: 1.1rem; }
+}
+/* one line down the left of the card pages' three steps, not two */
+.fcx-how .fcx-steps li::after { content: none !important; }
+@media (max-width: 640px) {
+  /* hero labels stay on one line beside their purple dash */
+  main > section:first-of-type :is(.eyebrow, .krh-eyebrow, .hero-eyebrow), .bh .bh-kicker, .u35b .bh-kicker { gap: 10px; font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; }
+  main > section:first-of-type :is(.eyebrow, .krh-eyebrow, .hero-eyebrow)::before, .bh .bh-kicker::before, .u35b .bh-kicker::before { max-width: 30px; }
+  /* HVO: ten engines fit inside the panel */
+  .hv-eng-panel > *, .hv-eng-side { min-width: 0; }
+  /* the Xpress Connect screen is already lit as the laptop opens, instead of black for a few seconds */
+  .cxl .cxl-screen img, .cxl.cxl-wait .cxl-screen img, .cxl.rv-anim:not(.rv-in) .cxl-screen img { animation: none !important; filter: none !important; }
+}
+@media (max-width: 400px) {
+  .hv-eng-visual { gap: 8px; }
+  .hv-eng--diesel { width: 54px; height: 54px; padding: 10px; border-radius: 15px; }
+  .hv-eng-grid { gap: 5px; }
+  .hv-eng-grid li { width: 28px; height: 28px; padding: 5px; border-radius: 8px; }
+  .hv-eng-label { letter-spacing: 0.04em; white-space: nowrap; }
+  /* Kerosene: litres above, button underneath */
+  .kp-panel { grid-template-columns: minmax(0, 1fr); }
+  .kp-panel .btn { width: 100%; justify-content: center; }
+  /* Apply and Xpress Connect: the choices fit two to a row */
+  .apk-tabs, .cxt-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .apk-tab, .cxt-tab { gap: 8px; padding: 10px; }
+  .apk-tab-ic, .cxt-ic { width: 34px; height: 34px; border-radius: 10px; }
+  .apk-tab-ic svg, .cxt-ic svg { width: 19px; height: 19px; }
+  .apk-tab-txt strong, .cxt-tx b { font-size: 13.5px; }
+  .ctp-line { gap: 9px; font-size: 14.5px; }
+}
+@media (max-width: 900px) { .apk-wrap { grid-template-columns: minmax(0, 1fr); } .apk-side, .apk-stage { min-width: 0; } }
+@media (max-width: 400px) {
+  .ctp-line { font-size: 13px; }
+  .ctp-emergency { column-gap: 20px; }
+  .ctp-emergency-label { gap: 6px; font-size: 13px; }
+}

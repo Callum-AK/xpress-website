@@ -17,7 +17,7 @@
   --body-tracking: -0.062em; /* body text letter spacing: -62 in design-tool units (thousandths of an em) */
   --display-size: clamp(2.1rem, 3.7vw, 4.4rem); /* main headings: hero + "Fuel Procurement, Simplified" */
   --card-title-gap: 2px; /* heading → description gap in the product and benefit cards */
-  --font-nav: "Avenir Next", "Avenir", "Nunito Sans", var(--font);
+  --font-nav: var(--font); /* same font as the rest of the site on every device */
 }
 
 *,
@@ -87,7 +87,7 @@ body { padding-top: var(--header-h, 172px); }
   background: var(--magenta);
   font-family: var(--font-nav);
   font-size: 13.5px;
-  font-weight: 800;
+  font-weight: 700;
 }
 .phone-bar-inner {
   display: flex;
@@ -288,7 +288,7 @@ body { padding-top: var(--header-h, 172px); }
   padding: 14px 0;
   color: var(--ink);
   font-family: var(--font-nav);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 17px;
   text-decoration: none;
   white-space: nowrap;
@@ -2366,3 +2366,14 @@ html .lcb-pin svg.ic[class*=" i-"] { color: var(--purple); }
 .i-basket{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cmask id='m'%3E%3Cpath fill='%23fff' d='M0 0h48v48H0z'/%3E%3Cpath d='M16.500 25v12M24 25v12M31.500 25v12' fill='none' stroke='%23000' stroke-width='3.200' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Cg mask='url(%23m)'%3E%3Cpath d='M2.500 18.500h43L40.500 40a4 4 0 0 1-4 3.500h-25a4 4 0 0 1-4-3.500z'/%3E%3Cpath d='M13 19l7.500-14M35 19L27.500 5' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E")}
 .i-search{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cmask id='m'%3E%3Cpath fill='%23fff' d='M0 0h48v48H0z'/%3E%3Ccircle cx='20' cy='20' r='10.5'/%3E%3C/mask%3E%3Cg mask='url(%23m)'%3E%3Ccircle cx='20' cy='20' r='17'/%3E%3C/g%3E%3Cpath d='M34 34l9 9' fill='none' stroke='%23000' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 /* ==== END SOLID ICONS ==== */
+
+/* ---------- Phones: letters a little further apart ----------
+   The tight letter spacing used on big screens made letters touch at phone sizes. */
+@media (max-width: 640px) {
+  :root { --body-tracking: -0.025em; }
+  main :is(h1, h2, h3) { letter-spacing: -0.03em !important; }
+  .hc-phone { white-space: nowrap; }
+}
+@media (max-width: 360px) { .hc-phone { gap: 6px; font-size: 13px; letter-spacing: -0.02em; } .hc-phone strong { font-size: 14.5px; } }
+@media (max-width: 400px) { .hxa-copy h1 { font-size: 2.45rem; } }
+main p a[href^="tel:"] { white-space: nowrap; } /* never split a phone number over two lines */
