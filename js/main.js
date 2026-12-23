@@ -2130,7 +2130,7 @@
     var line = band.querySelector(".cxm-line");
     function upd() {
       var r = line.getBoundingClientRect(), vh = window.innerHeight || 800;
-      line.style.setProperty("--p", Math.max(0, Math.min(1, (vh * 0.88 - r.top) / (vh * 0.5))).toFixed(3));
+      line.style.setProperty("--p", Math.max(0, Math.min(1, (vh * 0.92 - r.top) / (vh * 0.26))).toFixed(3));
     }
     window.addEventListener("scroll", upd, { passive: true });
     window.addEventListener("resize", upd);

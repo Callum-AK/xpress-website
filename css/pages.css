@@ -10247,13 +10247,13 @@ main.page-careers .krh-bar-wrap + .cr-vacancies { padding-top: clamp(40px, 3.6vw
 @media (max-width: 760px) { .cxf-list { grid-template-columns: 1fr; gap: 22px; margin-top: 44px; } .cxf-list li { gap: 16px; } .cxf-ic { width: 48px; height: 48px; border-radius: 14px; } .cxf-ic svg { width: 24px; height: 24px; } }
 .cxg + .cxt { background: radial-gradient(50% 60% at 85% 40%, rgba(189, 8, 203, 0.08), transparent 70%), linear-gradient(180deg, #f8f3ff 0%, #ffffff 100%); }
 
-/* Statement band: the site's deep purple, a faded X, and one line whose words light up as you scroll (--p) */
-.cxm { position: relative; overflow: hidden; padding: clamp(72px, 9vw, 140px) 0; color: #ffffff; text-align: center;
+/* Statement band: a slim strip in the site's deep purple with one line whose words light up as you scroll (--p) */
+.cxm { position: relative; overflow: hidden; padding: clamp(24px, 2.4vw, 34px) 0; color: #ffffff; text-align: center;
   background: radial-gradient(70% 60% at 20% 20%, rgba(158, 63, 253, 0.35) 0%, rgba(158, 63, 253, 0) 70%), radial-gradient(60% 60% at 70% 100%, rgba(189, 8, 203, 0.35) 0%, rgba(189, 8, 203, 0) 70%), linear-gradient(135deg, #220843 0%, #33105a 55%, #4a1080 100%); }
-.cxm::before { content: ""; position: absolute; inset: -12% 0; background: url("../assets/images/xpress-x-faded.svg") center / contain no-repeat; opacity: 0.16; pointer-events: none; }
 .cxm .container { position: relative; }
-.cxm-top { margin: 0 0 20px; color: #e9c9ff; font-family: var(--font); font-size: clamp(1rem, 1.2vw, 1.2rem); font-weight: 600; letter-spacing: 0.01em; }
-.cxm-line { max-width: 11.8em; margin: 0 auto; color: #ffffff; font-size: clamp(2rem, 4.4vw, 4.4rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.045em; text-wrap: balance; }
+.cxm-top { margin: 0 0 6px; color: #e9c9ff; font-family: var(--font); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.01em; }
+.cxm-line { margin: 0 auto; color: #ffffff; font-size: clamp(1.2rem, 1.9vw, 1.75rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.03em; text-wrap: balance; }
+@media (min-width: 761px) { .cxm-line br { display: none; } } /* one line, apart from on phones */
 .cxm-w { opacity: clamp(0.2, (var(--p, 1) * 1.15 - var(--i) * 0.085) * 7, 1); }
 
 
