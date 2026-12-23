@@ -10312,3 +10312,26 @@ main.page-adblue .dz-why.ab-why { padding-top: clamp(36px, 3vw, 48px); padding-b
 .crw-belt .crw-grid { display: flex; gap: 18px; }
 .crw-belt .crw-card { display: block; flex: none; width: clamp(270px, 23vw, 330px); padding: 24px 22px 26px; }
 .crw-belt .crw-ic { width: 52px; height: 52px; margin: 0 0 18px; }
+
+/* ---------- Careers: less empty space ----------
+   Smaller gaps between the sections, the vacancies box and the CV form as wide as the rest of the
+   page, and the form's short fields three to a row so the purple side panel is no longer half empty. */
+main.page-careers .krh-bar-wrap { margin-bottom: 0; }
+main.page-careers .crw { padding-top: clamp(40px, 3.6vw, 56px); padding-bottom: 0; }
+main.page-careers .crw-belt { padding-bottom: 26px; }
+main.page-careers .cr-vacancies { padding: clamp(28px, 2.6vw, 40px) 0 clamp(36px, 3.4vw, 52px); }
+main.page-careers .cr-vacancies .section-head { margin-bottom: clamp(18px, 1.8vw, 26px); }
+main.page-careers :is(.cr-jobs, .crv-steps, .cr-apply .ctp) { max-width: none; }
+main.page-careers .crv-steps { margin-top: 16px; }
+main.page-careers .cr-apply { padding: clamp(36px, 3.4vw, 52px) 0; }
+main.page-careers .dz-next { padding-bottom: clamp(36px, 3.4vw, 52px); }
+.cr-apply .qf-field select { height: 50px; border: 1.5px solid rgba(121, 31, 200, 0.14); background-color: #faf6ff; }
+@media (min-width: 1101px) {
+  .cr-apply .ctp { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); }
+  .cr-apply .ctp-side { padding: 36px 36px 30px; }
+  .cr-apply .ctp-form { padding: 36px 40px 28px; }
+  .cr-apply .ctp-form-sub { margin-bottom: 20px; }
+  .cr-apply .qf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cr-apply .ctp-form .qf-field textarea { min-height: 96px; height: 96px; }
+}
+@media (max-width: 760px) { .cr-none { gap: 14px; } .cr-none .ap-badge { margin: 0; } }
