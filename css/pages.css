@@ -10351,3 +10351,4 @@ main.page-careers::before {
   background: url("../assets/images/xpress-x-faded.svg") center / contain no-repeat; opacity: 0.075;
 }
 main.page-careers :is(.crw, .cr-vacancies, .cr-apply, .dz-next) { background: none; }
+main.page-careers .crw .section-head > p { text-wrap: balance; }
