@@ -646,7 +646,6 @@ body { padding-top: var(--header-h, 172px); }
   height: 66px;
   width: auto;
   aspect-ratio: 405.5 / 344.5;
-  filter: brightness(0) invert(1); /* white version of the logo */
 }
 .footer-blurb { max-width: 260px; margin: 12px 0 14px; line-height: 1.5; }
 
