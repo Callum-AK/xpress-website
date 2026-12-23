@@ -7738,15 +7738,10 @@ main.page-hvo .hv-belt .dzb-ic { color: #13803d; }
 main.page-hvo .hv-belt .dzb-track li { border-color: rgba(19, 128, 61, 0.14); }
 main.page-hvo .hv-belt .dzb-ic { color: #fff; }
 
-/* ---------- HVO hero: sunlight creeping through the leaves, grass swaying ----------
-   .hvs-grass is a second copy of the photo, visible only along the bottom (where the grass is),
-   run through a slow wind filter (#hvs-wind) so the blades ripple a few pixels.
+/* ---------- HVO hero: sunlight creeping through the leaves (the photo itself is still) ----------
    .hvs-sun sits over the sun in the photo (main.js): a soft glow that slowly breathes and
    drifts, and faint rays that turn very slowly, screened onto the picture. */
 .hvs { overflow: hidden; }
-.dzh--photo .hvs img.hvs-grass { position: absolute; inset: 0; pointer-events: none;
-  -webkit-mask-image: linear-gradient(0deg, #000 0%, #000 30%, transparent 52%);
-          mask-image: linear-gradient(0deg, #000 0%, #000 30%, transparent 52%); }
 .hvs-sun { position: absolute; z-index: 2; left: 36%; top: 16%; width: var(--hvs-size, 420px); height: var(--hvs-size, 420px); translate: -50% -50%; pointer-events: none; mix-blend-mode: screen; }
 .hvs-glow, .hvs-rays { position: absolute; inset: 0; border-radius: 50%; }
 .hvs-glow { background: radial-gradient(circle, rgba(255, 246, 214, 0.85) 0%, rgba(255, 232, 160, 0.45) 14%, rgba(255, 214, 120, 0.16) 34%, rgba(255, 214, 120, 0) 62%); opacity: 0.55; }
@@ -7754,7 +7749,6 @@ main.page-hvo .hv-belt .dzb-ic { color: #fff; }
   -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.5) 22%, transparent 58%);
           mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.5) 22%, transparent 58%); opacity: 0.45; }
 @media (prefers-reduced-motion: no-preference) {
-  .dzh--photo .hvs img.hvs-grass { filter: url(#hvs-wind); }
   .hvs-glow { animation: hvs-breathe 7s ease-in-out infinite; }
   .hvs-sun { animation: hvs-creep 16s ease-in-out infinite alternate; }
   .hvs-rays { animation: hvs-turn 70s linear infinite, hvs-flicker 5.5s ease-in-out infinite; }
@@ -7763,7 +7757,6 @@ main.page-hvo .hv-belt .dzb-ic { color: #fff; }
 @keyframes hvs-creep { from { transform: translate(-10px, 6px); } to { transform: translate(12px, -6px); } }
 @keyframes hvs-turn { to { rotate: 360deg; } }
 @keyframes hvs-flicker { 0%, 100% { opacity: 0.3; } 35% { opacity: 0.55; } 60% { opacity: 0.38; } 80% { opacity: 0.6; } }
-/* the bottom fade on phones also covers the grass layer */
 @media (max-width: 1000px) { .hvs-sun { width: calc(var(--hvs-size, 300px) * 0.9); height: calc(var(--hvs-size, 300px) * 0.9); }
 }
 
@@ -7809,14 +7802,6 @@ main.page-hvo .hv-belt .dzb-ic { color: #fff; }
   .apf-req { text-align: left; }
 }
 .apf-layout.is-sent .apf-help, .apf-layout.is-sent .apf-req { display: none; }
-/* HVO hero grass sway (canvas): sits exactly over the photo, faded in at the top of the grass,
-   and settles with the photo's opening zoom so the two stay lined up */
-.dzh--photo .hvs canvas.hvs-grass { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; pointer-events: none; filter: none;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 50%, #000 62%, #000 100%);
-          mask-image: linear-gradient(180deg, transparent 0%, transparent 50%, #000 62%, #000 100%); }
-@media (prefers-reduced-motion: no-preference) {
-  .dzh--photo .hvs canvas.hvs-grass { animation: adh-settle 14s cubic-bezier(0.2, 0.6, 0.2, 1) both; transform-origin: 62% 50%; }
-}
 
 /* ---------- Ultra 35 hero text: the same type as the other product pages (Red Diesel, Kerosene,
    AdBlue, Careers): small spaced-capitals label with the purple line, the standard title size, and
@@ -9763,7 +9748,7 @@ main.crisp h1, main.crisp h2, main.crisp .krh h1, main.crisp .dzh h1, main.crisp
 main.crisp h3, main.crisp strong, main.crisp .dz-size .dz-size-amount, main.crisp .dzv-stats dt { letter-spacing: -0.02em; }
 main.crisp .rd-date strong, main.crisp .hv-ring-num, main.crisp .hvc-big { letter-spacing: -0.03em; }
 /* hero */
-main.crisp .krh-bg img, main.crisp .dzh--photo .dzh-bgphoto img, main.crisp .dzh--photo .hvs canvas.hvs-grass { animation: none; }
+main.crisp .krh-bg img, main.crisp .dzh--photo .dzh-bgphoto img { animation: none; }
 main.crisp .krh-lead, main.crisp .dzh-lead, main.crisp .bh-sub { text-wrap: pretty; }
 @media (min-width: 1001px) { main.crisp .krh-lead, main.crisp .dzh--photo .dzh-lead, main.crisp .u35b .bh-sub { color: #ffffff; } }
 @media (max-width: 1000px) { main.crisp .krh-lead { color: var(--ink); } }
@@ -10351,3 +10336,6 @@ main.page-bulk .in-the-name { padding-top: clamp(48px, 4.5vw, 72px); }
   .fcb-logos li { scroll-snap-align: center; }
 }
 @media (max-width: 520px) { .fcb-logos { grid-auto-columns: 96px; } }
+
+/* HVO on phones: the small label above the heading stays on one line */
+@media (max-width: 480px) { .dzh--meadow .dzh-copy > .eyebrow { gap: 8px; font-size: 12px; letter-spacing: 0.08em !important; white-space: nowrap; } }

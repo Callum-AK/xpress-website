@@ -1924,56 +1924,6 @@
     if (!img.complete) img.addEventListener("load", place);
     window.addEventListener("resize", place);
   });
-  // ---------- HVO hero: grass swaying in a light breeze ----------
-  // Redraws the lower part of the photo on a canvas, one thin row at a time, nudging each row
-  // sideways by a slow wave. The tips (higher up) move most, the roots (bottom) hardly at all.
-  // Matches the photo's object-fit: cover framing; pauses off screen; off for reduced motion.
-  Array.prototype.forEach.call(document.querySelectorAll("[data-hvsun]"), function (box) {
-    var img = box.querySelector("img"), cv = box.querySelector("canvas.hvs-grass");
-    if (!img || !cv || !cv.getContext) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { cv.style.display = "none"; return; }
-    var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var geo = null, running = false, visible = true, raf = 0, t0 = performance.now();
-    var TOP = 0.5;            // grass layer starts half way down the photo box
-    var AMP = 8;              // biggest sideways sway, in CSS pixels
-    var size = function () {
-      var bw = box.clientWidth, bh = box.clientHeight, iw = img.naturalWidth, ih = img.naturalHeight;
-      if (!bw || !bh || !iw) { geo = null; return; }
-      var s = Math.max(bw / iw, bh / ih);
-      var pos = getComputedStyle(img).objectPosition.split(" ");
-      var px = parseFloat(pos[0]) / 100, py = parseFloat(pos[1] || pos[0]) / 100;
-      if (isNaN(px)) px = 0.5; if (isNaN(py)) py = 0.5;
-      cv.width = Math.round(bw * dpr); cv.height = Math.round(bh * dpr);
-      geo = { bw: bw, bh: bh, s: s, ox: (bw - iw * s) * px, oy: (bh - ih * s) * py, iw: iw, ih: ih };
-    };
-    var draw = function (now) {
-      raf = 0;
-      if (!geo || !running) return;
-      var t = (now - t0) / 1000, g = geo, step = 2;     // rows of 2 CSS px
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, g.bw, g.bh);
-      var y0 = Math.floor(g.bh * TOP);
-      for (var y = y0; y < g.bh; y += step) {
-        var k = (y - y0) / (g.bh - y0);                  // 0 at the top of the grass, 1 at the bottom
-        var a = AMP * Math.pow(1 - k, 1.2);              // tips sway, roots stay put
-        var off = a * (0.7 * Math.sin(t * 1.15 + y * 0.045) + 0.3 * Math.sin(t * 2.3 + y * 0.11 + 1.7));
-        var sy = (y - g.oy) / g.s, sh = step / g.s;
-        var sx = (0 - g.ox - off) / g.s, sw = g.bw / g.s;
-        if (sx < 0) sx = 0; if (sx + sw > g.iw) sx = g.iw - sw;
-        if (sy < 0 || sy + sh > g.ih) continue;
-        ctx.drawImage(img, sx, sy, sw, sh, 0, y, g.bw, step + 0.5);
-      }
-      raf = requestAnimationFrame(draw);
-    };
-    var start = function () { if (!running && geo && visible) { running = true; raf = requestAnimationFrame(draw); } };
-    var stop = function () { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; };
-    var init = function () { size(); start(); };
-    if (img.complete && img.naturalWidth) init(); else img.addEventListener("load", init);
-    window.addEventListener("resize", function () { stop(); size(); start(); });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); else stop(); }).observe(box);
-    }
-  });
   // ---------- Homepage "Why choose Xpress": the Xpress logo reveals the reasons ----------
   // Tied to the scroll. --wa (0-1): the logo forms over the reasons (fades in, grows).
   // --wo (0-1): it splits down the middle and the halves slide apart like doors, while each
