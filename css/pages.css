@@ -10040,59 +10040,75 @@ main.crisp .hv-ring-num span { letter-spacing: -0.03em; }
 }
 
 /* ==========================================================================================
-   Locations hero, refined: a clean map photo (hero-map-offices.jpg) that fades into the purple on
-   every side, three connecting lines, and sharp vector pins standing on the real office positions.
+   Locations hero: a dusk photo of the UK behind the whole hero (hero-map-dusk.jpg), a purple shade
+   for the text, routes with a small light travelling along them, and sharp vector pins with labels.
+   .lcm is the map's own box (1287 x 824), so the pins' percentages are positions on the map.
    ========================================================================================== */
-main.page-locations .lch {
-  --lh: calc(var(--hero-h) + 56px);
-  background:
-    radial-gradient(50% 60% at 12% 22%, rgba(158, 63, 253, 0.24) 0%, rgba(158, 63, 253, 0) 70%),
-    radial-gradient(45% 60% at 40% 100%, rgba(189, 8, 203, 0.2) 0%, rgba(189, 8, 203, 0) 70%),
-    linear-gradient(135deg, #140428 0%, #220843 45%, #2c0b52 100%);
-}
+main.page-locations .lch { --lh: calc(var(--hero-h) + 56px); background: #1b0638; }
 main.page-locations .lch .lch-stage { overflow: hidden; background: none; border-radius: 0; box-shadow: none; -webkit-mask-image: none; mask-image: none; }
-.lcm { position: absolute; top: 50%; right: 0; translate: 0 -50%; aspect-ratio: 1347 / 844; }
+.lcm { position: absolute; top: 0; right: 0; height: 100%; aspect-ratio: 1287 / 824; }
 main.page-locations .lcm .lcm-photo {
-  display: block; width: 100%; height: 100%; object-fit: fill; scale: none; animation: none; clip-path: inset(2px 2px 2px 7%); /* no hairline at the faded edge */
-  -webkit-mask-image: linear-gradient(90deg, transparent 8%, rgba(0, 0, 0, 0.55) 26%, #000 44%, #000 93%, transparent 99.5%), linear-gradient(180deg, transparent 3%, #000 24%, #000 88%, transparent 97%);
-  mask-image: linear-gradient(90deg, transparent 8%, rgba(0, 0, 0, 0.55) 26%, #000 44%, #000 93%, transparent 99.5%), linear-gradient(180deg, transparent 3%, #000 24%, #000 88%, transparent 97%);
-  -webkit-mask-composite: source-in; mask-composite: intersect; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  position: absolute; top: 0; right: 0; width: 200%; max-width: none; height: 100%; object-fit: fill; scale: none; animation: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0.5%, #000 14%); mask-image: linear-gradient(90deg, transparent 0.5%, #000 14%);
 }
-.lcm-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
-.lcm-lines path { fill: none; stroke: #c79bff; stroke-width: 1.6; stroke-linecap: round; opacity: 0.75; vector-effect: non-scaling-stroke; }
-.lcm-lines circle { fill: #e9d5ff; }
-.lcm-pin { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; --pw: 36px; }
-.lcm-pin i { position: absolute; left: 0; top: 0; width: 34px; height: 13px; border: 1.5px solid rgba(214, 178, 255, 0.8); border-radius: 50%; translate: -50% -50%; animation: lcm-ring 3.2s ease-out var(--d, 0s) infinite; }
+main.page-locations .lch .adh-inner { position: relative; z-index: 2; } /* the text always sits above the photo */
+.lch-shade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(0deg, rgba(27, 6, 56, 0.85) 0%, rgba(27, 6, 56, 0) 16%),
+    linear-gradient(90deg, rgba(27, 6, 56, 0.95) 0%, rgba(34, 8, 67, 0.88) 26%, rgba(50, 12, 92, 0.62) 42%, rgba(60, 14, 104, 0.2) 56%, rgba(60, 14, 104, 0) 68%);
+}
+.lcm-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lcm-lines path { fill: none; stroke: rgba(226, 200, 255, 0.55); stroke-width: 1.8; stroke-linecap: round; vector-effect: none; }
+.lcm-lines .lcm-go { stroke: #ffffff; stroke-width: 3.4; stroke-dasharray: 7 200; stroke-dashoffset: 8; animation: lcm-go 4.2s cubic-bezier(0.45, 0, 0.55, 1) var(--d, 0s) infinite; }
+.lcm-lines circle { fill: #ffffff; stroke: rgba(189, 8, 203, 0.55); stroke-width: 6; }
+@keyframes lcm-go { 0% { stroke-dashoffset: 8; } 70%, 100% { stroke-dashoffset: -101; } }
+.lcm-pin { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; --pw: 32px; }
+.lcm-pin i { position: absolute; left: 0; top: 0; width: calc(var(--pw) * 1.7); height: calc(var(--pw) * 0.66); border: 2px solid rgba(233, 196, 255, 0.9); border-radius: 50%; background: radial-gradient(closest-side, rgba(189, 8, 203, 0.55), rgba(158, 63, 253, 0.12)); translate: -50% -50%; opacity: 0; animation: lcm-ring 3.6s ease-out calc(var(--d, 0s) + 0.6s) infinite; }
+.lcm-pin i + i { animation-delay: calc(var(--d, 0s) + 2.4s); }
 .lcm-mark { position: absolute; left: calc(var(--pw) / -2); bottom: 0; width: var(--pw); aspect-ratio: 40 / 54; transform-origin: 50% 100%; rotate: var(--a); }
-.lcm-mark svg { display: block; width: 100%; height: 100%; overflow: visible; fill: #ffffff; filter: drop-shadow(0 3px 6px rgba(10, 2, 24, 0.55)); }
+.lcm-mark svg { display: block; width: 100%; height: 100%; overflow: visible; fill: #ffffff; filter: drop-shadow(0 5px 9px rgba(16, 3, 36, 0.6)); }
 main.page-locations .lcm .lcm-mark img { position: absolute; left: 50%; top: 37%; width: 74%; height: auto; aspect-ratio: 1; object-fit: contain; translate: -50% -50%; rotate: calc(var(--a) * -1); scale: none; animation: none; }
-.lcm-pin b { position: absolute; bottom: calc(var(--pw) * 0.72); color: #ffffff; font-size: 13.5px; font-weight: 700; letter-spacing: 0; line-height: 1.2; white-space: nowrap; text-shadow: 0 1px 3px rgba(10, 2, 24, 0.9), 0 0 10px rgba(10, 2, 24, 0.7); }
+.lcm-pin b { position: absolute; bottom: calc(var(--pw) * 0.55); display: grid; padding: 7px 12px 8px; border-radius: 12px; background: rgba(27, 6, 56, 0.78); box-shadow: 0 0 0 1px rgba(214, 178, 255, 0.28), 0 8px 18px -8px rgba(10, 2, 24, 0.7); color: #ffffff; font-size: 14px; font-weight: 700; letter-spacing: -0.005em; line-height: 1.2; white-space: nowrap; }
+.lcm-pin small { color: #dcc2ff; font-size: 12px; font-weight: 500; letter-spacing: 0; }
 .lcm-pin--l b { right: calc(var(--pw) * 1.12); }
-.lcm-pin--r b { left: calc(var(--pw) * 1.12); }
-.lcm-pin:last-child b { left: auto; right: calc(var(--pw) * -1.1); bottom: calc(var(--pw) * 1.42); } /* Ipswich is nearly at the edge: its name sits above the pin */
-@keyframes lcm-ring { 0% { opacity: 0; scale: 0.3; } 20% { opacity: 0.8; } 100% { opacity: 0; scale: 1.25; } }
-@media (prefers-reduced-motion: reduce) { .lcm-pin i { animation: none; opacity: 0.6; } }
-
+.lcm-pin--r b { left: calc(var(--pw) * 1.12); bottom: calc(var(--pw) * 0.98); }
+.lcm-pin--t b { right: calc(var(--pw) * -0.9); bottom: calc(var(--pw) * 1.48); } /* nearly at the edge: its label sits above the pin */
+@keyframes lcm-ring { 0% { opacity: 0; scale: 0.25; } 18% { opacity: 0.85; } 100% { opacity: 0; scale: 1.3; } }
+@keyframes lcm-drop { from { opacity: 0; transform: translateY(-34px); } to { opacity: 1; transform: none; } }
+@keyframes lcm-label { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .lcm-mark { animation: lcm-drop 0.7s cubic-bezier(0.3, 1.25, 0.5, 1) var(--d, 0s) both; }
+  .lcm-pin b { animation: lcm-label 0.6s ease-out calc(var(--d, 0s) + 0.5s) both; }
+}
+@media (prefers-reduced-motion: reduce) { .lcm-lines .lcm-go { display: none; } .lcm-pin i { animation: none; opacity: 0.6; } .lcm-pin i + i { display: none; } }
 main.page-locations .lch h1 { letter-spacing: -0.03em; }
 main.page-locations .lch h1 .fch-line { font-weight: 700; letter-spacing: inherit; }
 main.page-locations .lch .adh-lead { max-width: 540px; font-size: 18px; line-height: 1.6; letter-spacing: -0.01em; }
 @media (min-width: 1001px) {
   main.page-locations .lch { min-height: var(--lh); }
   main.page-locations .lch .lch-stage { inset: 0; width: auto; height: auto; margin: 0; }
-  .lcm { width: min(62vw, calc(var(--lh) * 1.53)); }
   main.page-locations .lch .adh-inner { padding-left: 76px; }
   main.page-locations .lch .adh-inner > * { max-width: min(640px, 45vw); }
   main.page-locations .lch .adh-inner > h1 { max-width: none; width: max-content; }
   main.page-locations .lch h1 .fch-line { white-space: nowrap; }
-  .lcm-pin { --pw: clamp(34px, 2.8vw, 50px); }
-  .lcm-pin b { font-size: clamp(13px, 1vw, 16px); }
+  .lcm-pin { --pw: clamp(38px, 3vw, 54px); }
   main.page-locations .lch .adh-inner > .adh-lead { max-width: min(540px, 40vw); }
 }
 @media (max-width: 1000px) {
   main.page-locations .lch .lch-stage { width: auto; height: clamp(290px, 76vw, 470px); margin: 0; }
-  .lcm { height: 104%; right: -2%; }
+  .lch-shade { background: linear-gradient(0deg, #1b0638 0%, rgba(27, 6, 56, 0) 26%); }
   .lcm-pin { --pw: 30px; }
-  .lcm-pin b { font-size: 12.5px; }
+  .lcm-pin b { padding: 4px 8px; border-radius: 9px; font-size: 12px; }
+  .lcm-pin small { display: none; }
+  .lcm-pin--t b { right: calc(var(--pw) * -0.65); }
+}
+@media (min-width: 1001px) and (max-width: 1200px) { .lch-shade { background: linear-gradient(0deg, rgba(27, 6, 56, 0.85) 0%, rgba(27, 6, 56, 0) 16%), linear-gradient(90deg, rgba(27, 6, 56, 0.95) 0%, rgba(34, 8, 67, 0.9) 36%, rgba(44, 10, 82, 0.7) 50%, rgba(60, 14, 104, 0) 70%); } }
+@media (min-width: 1001px) and (max-width: 1560px) { .lcm-pin b { padding: 5px 9px 6px; border-radius: 10px; font-size: 13px; } .lcm-pin small { font-size: 11px; } }
+@media (max-width: 520px) { /* the pins are close together: Sheffield's name goes above, Ipswich's below */
+  .lcm-pin { --pw: 27px; }
+  .lcm-pin--r b { left: calc(var(--pw) * -0.1); bottom: calc(var(--pw) * 1.36); }
+  .lcm-pin--t b { bottom: auto; top: calc(var(--pw) * 0.5); }
 }
 
 /* The white "at a glance" strips sit just below the hero on every page, so they never cover a
