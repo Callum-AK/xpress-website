@@ -10211,9 +10211,6 @@ main.page-kerosene .kr-fleet, main.crisp .kr-fleet { padding: clamp(40px, 4.5vw,
    37,000 litres. The chosen size turns solid purple. Sizes, slider and quote button share one box;
    without the script the slider is left out and the box is just the sizes and the button. */
 main.page-diesel .kp.dz-sizes--compact > .container { grid-template-areas: "head" "panel" "pick"; row-gap: 0; }
-main.page-diesel .kp.dz-sizes--compact .section-head { justify-content: center; text-align: center; }
-main.page-diesel .kp.dz-sizes--compact .section-head .eyebrow { justify-content: center; }
-main.page-diesel .kp.dz-sizes--compact .section-head h2 { text-wrap: balance; }
 main.page-diesel .kp.dz-sizes--compact .dz-size-grid { margin-top: 22px; border-radius: 22px 22px 0 0; }
 main.page-diesel .kp.dz-sizes--compact .dz-size { padding-top: 18px; padding-bottom: 18px; }
 main.page-diesel .kp.dz-sizes--compact .dz-size h3 { margin-bottom: 0; }
