@@ -10341,15 +10341,16 @@ main.page-careers .dz-next { padding-bottom: clamp(36px, 3.4vw, 52px); }
 .cr-vacancies .cr-jobs { --wait: 0.18s; }
 .cr-vacancies .crv-steps > li { --wait: calc(0.36s + var(--i, 0) * 0.14s); }
 
-/* ---------- Careers: one large, faded Xpress logo behind the page ----------
+/* ---------- Careers and About: one large, faded Xpress logo behind the page ----------
    It stays still while the page scrolls over it. The light sections are see-through and share one
    soft lilac background; clip-path keeps the logo inside <main>, so it never shows over the footer. */
-main.page-careers { position: relative; z-index: 0; clip-path: inset(0); background: linear-gradient(180deg, #ffffff 0%, #faf6ff 30%, #f6effe 60%, #faf6ff 100%); }
-main.page-careers::before {
+main:is(.page-careers, .page-about) { position: relative; z-index: 0; clip-path: inset(0); background: linear-gradient(180deg, #ffffff 0%, #faf6ff 30%, #f6effe 60%, #faf6ff 100%); }
+main:is(.page-careers, .page-about)::before {
   content: ""; position: fixed; z-index: -1; left: 50%; top: calc(50% + 50px);
   width: min(88vw, 860px); aspect-ratio: 1.18; translate: -50% -50%; pointer-events: none;
   background: url("../assets/images/xpress-x-faded.svg") center / contain no-repeat; opacity: 0.075;
 }
 main.page-careers :is(.crw, .cr-vacancies, .cr-apply, .dz-next) { background: none; }
+main.page-about :is(.ab-mission, .ab-partner, .ab-team, .ab-next) { background: none; }
 main.page-careers .crw .section-head > p { text-wrap: balance; }
 main.page-careers .krh-bar-wrap + .cr-vacancies { padding-top: clamp(40px, 3.6vw, 56px); } /* sits straight under the white strip */
