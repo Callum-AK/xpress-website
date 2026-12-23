@@ -2163,6 +2163,16 @@
     upd();
     window.__cxpUpdate = upd;
   })();
+  // ---------- Fuel Cards, Pay Go: the card waits out of sight, then spins in once when scrolled to ----------
+  (function () {
+    var card = document.querySelector("[data-pg]");
+    if (!card || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    card.classList.add("pg-wait");
+    new IntersectionObserver(function (e, obs) {
+      if (!e[0].isIntersecting) return;
+      card.classList.remove("pg-wait"); card.classList.add("pg-in"); obs.disconnect();
+    }, { threshold: 0.35 }).observe(card.parentNode);
+  })();
   // ---------- Xpress Connect statement band: --p runs 0 -> 1 as it comes up the screen, lighting the words in turn ----------
   (function () {
     var band = document.querySelector("[data-cxm]");

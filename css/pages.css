@@ -944,10 +944,6 @@
 
 /* Hero: a fan of three cards floating over the photo. Each card bobs gently out of
    step with the others; hovering the fan spreads the cards apart. */
-@keyframes fc-bob {
-  from { translate: 0 0; }
-  to   { translate: 0 -14px; }
-}
 
 /* Strip with four points instead of three */
 
@@ -1204,23 +1200,7 @@
   align-items: center;
   gap: 64px;
 }
-.fc-paygo-media {
-  display: grid;
-  place-items: center;
-  padding: 48px 32px;
-  border-radius: 28px;
-  background:
-    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), transparent 60%),
-    linear-gradient(150deg, #f3eaff 0%, #f6dcfb 100%);
-}
-.fc-paygo-media img {
-  display: block;
-  width: min(440px, 100%);
-  height: auto;
-  filter: drop-shadow(0 24px 34px rgba(34, 8, 67, 0.3));
-  transform: rotate(-6deg);
-  animation: fc-bob 5s ease-in-out infinite alternate;
-}
+.fc-paygo-media { display: grid; place-items: center; padding: 36px 0 60px; }
 .fc-paygo h2 {
   margin-bottom: 14px;
   color: var(--ink);
@@ -1258,7 +1238,6 @@
 .fc-stat span { color: var(--ink-deep); font-weight: 500; line-height: 1.4; }
 
 @media (prefers-reduced-motion: reduce) {
-  .fc-paygo-media img { animation: none; }
   [data-reveal].rv-in > * { animation: none; }
 }
 @media (max-width: 1300px) {
@@ -1273,7 +1252,7 @@
   .fc-card-grid, .fc-why-grid { grid-template-columns: 1fr; }
   .fc-card-media { height: 210px; }
   .fc-card-art { width: min(78%, 250px); }
-  .fc-paygo-media { padding: 32px 20px; }
+  .fc-paygo-media { padding: 16px 0 40px; }
 }
 .fc-why { padding: 64px 0 68px; background: #f7f3fc; }
 .fc-why .section-head .eyebrow,
@@ -10352,3 +10331,20 @@ main.page-careers .krh-bar-wrap + .cr-vacancies { padding-top: clamp(40px, 3.6vw
 .cxd-tag { margin-top: 0.6em; color: rgba(255, 255, 255, 0.82); font-size: 1.35em; line-height: 1.3; }
 .cxd-btn { margin-top: 1.9em; padding: 0.85em 2.6em; border-radius: 99px; background: #ffffff; color: #5b169a; font-size: 1.4em; font-weight: 700; line-height: 1; box-shadow: 0 1em 2em -0.9em rgba(0, 0, 0, 0.6); }
 .cxd-on { position: relative; z-index: 1; --on: clamp(0, (var(--pp, 1) - 0.5 - var(--k) * 0.08) * 5, 1); opacity: var(--on); transform: translateY(calc((1 - var(--on)) * 1.4em)); }
+
+/* ---------- Fuel Cards, Pay Go: no box behind the card. It is the same solid 3D card (.c3) as the fuel card pages:
+   when scrolled to (js/main.js swaps .pg-wait for .pg-in) it spins in from the left, then sways, turns and catches the light. ---------- */
+.pg-card { position: relative; display: block; width: min(540px, 92%); rotate: -6deg; perspective: 1300px; }
+.pg-card .c3-shadow { bottom: -16%; background: radial-gradient(closest-side, rgba(70, 20, 130, 0.42), rgba(70, 20, 130, 0)); }
+.pg-card.pg-wait { opacity: 0; }
+.pg-card.pg-wait :is(.c3, .c3-shadow, .esh-sheen) { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .pg-card.pg-in { animation: c3-fade 0.5s ease-out both; }
+  .pg-card .c3 { animation: pg-spin 1.7s cubic-bezier(0.16, 0.8, 0.24, 1) both, c3-loop 11s 1.7s infinite; }
+  .pg-card .c3-shadow { animation: pg-shadow 1.7s ease-out both, c3-shadow 11s 1.7s infinite; }
+}
+@keyframes pg-spin {
+  0%   { transform: translate3d(-85%, 12%, -260px) rotateX(14deg) rotateY(400deg); }
+  100% { transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
+}
+@keyframes pg-shadow { from { opacity: 0; transform: translateX(-60%) scale(0.5); } to { opacity: 1; transform: none; } }
