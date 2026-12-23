@@ -10491,3 +10491,79 @@ main.page-about .ab-team .section-head .eyebrow { color: var(--magenta); }
 .fch-title .fch-mask .fch-line, .u35-title .fch-mask .fch-line, h1 .fch-mask .fch-line { padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .bh-pink > span { padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .rd-date strong { padding-bottom: 0.08em; margin-bottom: -0.08em; }
+
+/* ---------- Purple contact panels ("Need a hand", "We'll help you make the switch") ----------
+   One column that never grows wider than the panel, so nothing runs off the side. The faded X is
+   drawn from the white logo itself (a colour filter showed as a pale block on iPhones). */
+.ap-help-panel > *, .ap-contacts > li { min-width: 0; }
+.ap-contacts { grid-template-columns: minmax(0, 1fr); }
+.ap-help-mark img { visibility: hidden; filter: none; }
+.ap-help-mark { background: url("../assets/images/xpress-logo-white.svg") center / contain no-repeat; }
+@media (max-width: 1000px) { .ap-help-panel { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .ap-help-panel { gap: 24px; padding: 30px 16px 18px; }
+  .ap-help-mark { display: none; }
+  .ap-help-copy .eyebrow { font-size: 12px; letter-spacing: 0.08em; }
+  .ap-contact { gap: 12px; padding: 12px; border-radius: 14px; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .ap-contact-num { font-size: 1.06rem; line-height: 1.25; white-space: normal; }
+  .ap-contact-label { gap: 8px; font-size: 13.5px; letter-spacing: 0; white-space: nowrap; }
+  .ap-live { padding: 1px 8px; font-size: 10.5px; }
+  .ap-contact-go { width: 18px; height: 18px; }
+}
+
+/* ---------- Page labels ("Bulk Fuels · Ultra 35 IHO"): even space either side of the dot ---------- */
+main > section:first-of-type .krh-eyebrow a, .bh .bh-kicker a { margin-right: -14px; }
+@media (max-width: 640px) { main > section:first-of-type .krh-eyebrow a, .bh .bh-kicker a { margin-right: -10px; } }
+
+/* ---------- Ultra 35 on phones and tablets: the first photo runs to the left edge ---------- */
+@media (max-width: 1260px) {
+  .u35b-pane--1 { clip-path: polygon(0 0, 37.6% 0, 21.85% 100%, 0 100%); }
+  .u35b .u35b-pane--1 img { scale: 1.95; transform-origin: 29.7% 50%; }
+  .u35b .bh-lines { clip-path: polygon(27% 0, 100% 0, 100% 100%, 11% 100%); }
+}
+@media (max-width: 640px) {
+  .u35b .bh-title { line-height: 0.96; }
+  /* White Diesel: the name on one line, and DERV spelled out on one line */
+  .dzh--photo h1 .fch-mask { display: inline-block; }
+  .page-diesel .dzh--photo h1 { font-size: clamp(2.5rem, 13vw, 3.6rem); white-space: nowrap; }
+  .dzh-derv { flex-wrap: nowrap; font-size: clamp(1.02rem, 5.5vw, 1.45rem); white-space: nowrap; }
+  /* Kerosene introduction: tighter, and both paragraphs the same width */
+  main.crisp .kr-intro-copy p { font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+  main.crisp .kr-intro { padding-top: 44px; padding-bottom: 40px; }
+}
+main > section:first-of-type .eyebrow a { margin-right: -14px; }
+@media (max-width: 640px) { main > section:first-of-type .eyebrow a { margin-right: -10px; } .ap-help-copy p:last-child { margin-bottom: 0; } }
+
+/* ---------- White Diesel opening gauge: it fills behind the needle, from E round to F ----------
+   Same timing as the needle, so the fill always stops exactly where the needle is. */
+.dzg3 .g3-fill, .dzg3 .g3-level { fill: none; stroke-dasharray: 100 200; stroke-dashoffset: 0; }
+.dzg3 .g3-fill { stroke: url(#g3-fill); stroke-width: 84; }
+.dzg3 .g3-level { stroke: #d96bff; stroke-width: 3.4; filter: drop-shadow(0 0 4px rgba(201, 70, 255, 0.9)); }
+.dzg3 .g3-ticks line, .dzg3 .g3-lbl text { paint-order: stroke; }
+.fuelfill .dzg3 :is(.g3-fill, .g3-level) { animation: g3-fillup 1.5s cubic-bezier(0.3, 1.2, 0.45, 1) 0.55s backwards; }
+@keyframes g3-fillup { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+/* ---------- HVO: why use HVO fuel ---------- */
+.hvw { padding: clamp(52px, 5.5vw, 84px) 0; background: #ffffff; scroll-margin-top: 110px; }
+.hvw .section-head { max-width: 760px; margin: 0 auto clamp(30px, 3.4vw, 48px); text-align: center; }
+.hvw-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.hvw-list li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 0 10px; text-align: center; }
+.hvw-list li + li::before { content: ""; position: absolute; top: calc(var(--hvw-r) / 2 - 1px); right: calc(50% + var(--hvw-r) / 2); width: calc(100% - var(--hvw-r)); height: 2px; background: #a9d8b4; }
+.hvw-list { --hvw-r: clamp(88px, 8.4vw, 116px); }
+.hvw-ring { display: flex; flex-direction: column; align-items: center; justify-content: center; width: var(--hvw-r); height: var(--hvw-r); border: 5px solid #13803d; border-radius: 50%; background: #ffffff; color: #13803d; font-family: var(--font); line-height: 1; }
+.hvw-ring svg.ic { width: 46%; height: 46%; }
+.hvw-ring b { font-size: calc(var(--hvw-r) * 0.33); font-weight: 700; letter-spacing: -0.04em; }
+.hvw-list li:nth-child(5) .hvw-ring b { font-size: calc(var(--hvw-r) * 0.25); }
+.hvw-ring small { margin-top: 2px; font-size: calc(var(--hvw-r) * 0.14); font-weight: 700; }
+.hvw-list h3 { margin: 0; max-width: 9.5em; color: var(--ink); font-family: var(--font); font-size: 1.0625rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }
+@media (max-width: 900px) {
+  .hvw-list { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; --hvw-r: 96px; }
+  .hvw-list li:nth-child(3n + 1)::before { content: none; }
+}
+@media (max-width: 560px) {
+  .hvw-list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; --hvw-r: 88px; }
+  .hvw-list li { gap: 12px; }
+  .hvw-list li:nth-child(n)::before { content: ""; }
+  .hvw-list li:nth-child(odd)::before { content: none; }
+  .hvw-list h3 { font-size: 1rem; }
+}

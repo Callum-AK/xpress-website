@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261223155709">
-  <link rel="stylesheet" href="css/pages.css?v=20261223155709">
+  <link rel="stylesheet" href="css/styles.css?v=20261223160125">
+  <link rel="stylesheet" href="css/pages.css?v=20261223160125">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -180,7 +180,7 @@
           </ul>
           <p class="dzh-lead fch-fade" style="--d:0.85s">A low-carbon, drop-in alternative to diesel that cuts CO₂ emissions by up to 90%, with no changes to your vehicles or tanks.</p>
           <div class="hero-actions fch-fade" style="--d:1s">
-            <a href="contact.html" class="btn btn-primary krh-btn">Get an HVO quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a> <a href="#industries" class="btn btn-ghost">Who uses HVO</a>
+            <a href="contact.html" class="btn btn-primary krh-btn">Get an HVO quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a> <a href="#why-hvo" class="btn btn-ghost">Why use HVO</a>
           </div>
         </div>
       </div>
@@ -227,35 +227,21 @@
         </ul>
       </div>
     </section>
-    <!-- ========== CO2 CALCULATOR: drag the slider (or pick a preset) for the diesel used a year;
-         the tonnes of CO2 saved and the two bars update live (main.js, [data-hvcalc]) ========== -->
-    <section class="hvc" aria-labelledby="hvc-title" data-hvcalc>
+    <!-- ========== WHY USE HVO FUEL: the six benefits from the live site, in a joined row of rings ========== -->
+    <section class="hvw" id="why-hvo" aria-labelledby="hvw-title">
       <div class="container">
-        <div class="hvc-panel">
-          <div class="hvc-input">
-            <p class="eyebrow">Calculate your saving</p>
-            <h2 id="hvc-title">See what switching <span>could save.</span></h2>
-            <label class="hvc-label" for="hvc-range">How much diesel do you use a year?</label>
-            <p class="hvc-litres"><output id="hvc-litres-out" for="hvc-range">50,000</output> <span>litres a year</span></p>
-            <input class="hvc-range" id="hvc-range" type="range" min="1000" max="500000" step="1000" value="50000" aria-describedby="hvc-note">
-            <div class="hvc-scale" aria-hidden="true"><span>1,000L</span><span>500,000L</span></div>
-            <div class="hvc-presets" role="group" aria-label="Quick picks">
-              <button type="button" data-l="10000">Single site <b>10,000L</b></button>
-              <button type="button" data-l="50000" aria-pressed="true">Small fleet <b>50,000L</b></button>
-              <button type="button" data-l="250000">Large fleet <b>250,000L</b></button>
-            </div>
-          </div>
-          <div class="hvc-result" aria-live="polite">
-            <p class="hvc-result-label">CO&#8322; you could save each year</p>
-            <p class="hvc-big"><span data-hvc="saved">113</span> <small>tonnes</small></p>
-            <div class="hvc-bars">
-              <div class="hvc-bar hvc-bar--diesel"><span class="hvc-bar-name">Diesel</span><span class="hvc-bar-track"><span style="width:100%"></span></span><span class="hvc-bar-val"><span data-hvc="diesel">126</span>t</span></div>
-              <div class="hvc-bar hvc-bar--hvo"><span class="hvc-bar-name">HVO</span><span class="hvc-bar-track"><span style="width:10%"></span></span><span class="hvc-bar-val"><span data-hvc="hvo">13</span>t</span></div>
-            </div>
-            <a class="btn hvc-cta" href="contact.html">Get an HVO quote</a>
-            <p class="hvc-note" id="hvc-note">An estimate, using 2.51kg of CO&#8322; per litre of diesel and the up to 90% reduction from HVO. Your actual saving depends on your supply and usage.</p>
-          </div>
+        <div class="section-head">
+          <h2 id="hvw-title">Why use <span class="c-purple">HVO fuel?</span></h2>
+          <p>HVO renewable fuel has a wide range of benefits compared to diesel, and can help you and your business transform to a cleaner and greener future.</p>
         </div>
+        <ul class="hvw-list" data-reveal>
+          <li style="--i:0"><span class="hvw-ring" aria-hidden="true"><svg class="ic i-flask" viewBox="0 0 48 48"></svg></span><h3>FAME free</h3></li>
+          <li style="--i:1"><span class="hvw-ring" aria-hidden="true"><b>10</b><small>years</small></span><h3>Shelf life of up to 10 years</h3></li>
+          <li style="--i:2"><span class="hvw-ring" aria-hidden="true"><b>S</b><small>free</small></span><h3>Sulphur free</h3></li>
+          <li style="--i:3"><span class="hvw-ring" aria-hidden="true"><svg class="ic i-leaf" viewBox="0 0 48 48"></svg></span><h3>Fossil free</h3></li>
+          <li style="--i:4"><span class="hvw-ring" aria-hidden="true"><b>100%</b></span><h3>100% biodegradable</h3></li>
+          <li style="--i:5"><span class="hvw-ring" aria-hidden="true"><svg class="ic i-drop" viewBox="0 0 48 48"></svg></span><h3>Drop-in replacement</h3></li>
+        </ul>
       </div>
     </section>
 
@@ -314,42 +300,6 @@
           <div style="--i:1"><dt>ISCC</dt><dd>certified suppliers</dd></div>
           <div style="--i:2"><dt>Scope 1–3</dt><dd>helping you meet emission targets</dd></div>
         </dl>
-      </div>
-    </section>
-
-    <!-- ========== WHY USE HVO: the six properties on a thin conveyor belt (the White Diesel / Kerosene belt). Listed four times so the loop is seamless; reduced motion shows the first six, still. ========== -->
-    <section class="dz-industries dzb kr-belt hv-belt" id="industries">
-      <div class="container dzb-head">
-        <p class="eyebrow">Why use HVO fuel?</p>
-        <h2>A cleaner fuel, <span class="c-purple">with no changes to your fleet.</span></h2>
-      </div>
-      <div class="dzb-belt">
-        <ul class="dzb-track" aria-label="Why use HVO fuel">
-          <li><span class="dzb-ic" aria-hidden="true"><svg class="ic i-flask" viewBox="0 0 48 48" aria-hidden="true"></svg></span>FAME free</li>
-          <li><span class="dzb-ic" aria-hidden="true"><svg class="ic i-calendar" viewBox="0 0 48 48" aria-hidden="true"></svg></span>Shelf life of up to 10 years</li>
-          <li><span class="dzb-ic" aria-hidden="true"><svg class="ic i-shielddrop" viewBox="0 0 48 48" aria-hidden="true"></svg></span>Sulphur free</li>
-          <li><span class="dzb-ic" aria-hidden="true"><svg class="ic i-leaf" viewBox="0 0 48 48" aria-hidden="true"></svg></span>Fossil free</li>
-          <li><span class="dzb-ic" aria-hidden="true"><svg class="ic i-sprout" viewBox="0 0 48 48" aria-hidden="true"></svg></span>100% biodegradable</li>
-          <li><span class="dzb-ic" aria-hidden="true"><svg class="ic i-swap" viewBox="0 0 48 48" aria-hidden="true"></svg></span>Drop-in replacement</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-flask" viewBox="0 0 48 48" aria-hidden="true"></svg></span>FAME free</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-calendar" viewBox="0 0 48 48" aria-hidden="true"></svg></span>Shelf life of up to 10 years</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-shielddrop" viewBox="0 0 48 48" aria-hidden="true"></svg></span>Sulphur free</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-leaf" viewBox="0 0 48 48" aria-hidden="true"></svg></span>Fossil free</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-sprout" viewBox="0 0 48 48" aria-hidden="true"></svg></span>100% biodegradable</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-swap" viewBox="0 0 48 48" aria-hidden="true"></svg></span>Drop-in replacement</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-flask" viewBox="0 0 48 48" aria-hidden="true"></svg></span>FAME free</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-calendar" viewBox="0 0 48 48" aria-hidden="true"></svg></span>Shelf life of up to 10 years</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-shielddrop" viewBox="0 0 48 48" aria-hidden="true"></svg></span>Sulphur free</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-leaf" viewBox="0 0 48 48" aria-hidden="true"></svg></span>Fossil free</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-sprout" viewBox="0 0 48 48" aria-hidden="true"></svg></span>100% biodegradable</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-swap" viewBox="0 0 48 48" aria-hidden="true"></svg></span>Drop-in replacement</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-flask" viewBox="0 0 48 48" aria-hidden="true"></svg></span>FAME free</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-calendar" viewBox="0 0 48 48" aria-hidden="true"></svg></span>Shelf life of up to 10 years</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-shielddrop" viewBox="0 0 48 48" aria-hidden="true"></svg></span>Sulphur free</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-leaf" viewBox="0 0 48 48" aria-hidden="true"></svg></span>Fossil free</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-sprout" viewBox="0 0 48 48" aria-hidden="true"></svg></span>100% biodegradable</li>
-          <li aria-hidden="true"><span class="dzb-ic" aria-hidden="true"><svg class="ic i-swap" viewBox="0 0 48 48" aria-hidden="true"></svg></span>Drop-in replacement</li>
-        </ul>
       </div>
     </section>
 
@@ -575,6 +525,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261223155709"></script>
+  <script src="js/main.js?v=20261223160125"></script>
 </body>
 </html>
