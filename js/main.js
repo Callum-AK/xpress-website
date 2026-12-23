@@ -1833,14 +1833,12 @@
   })();
   // ---------- Kerosene "Any quantity": pick a size or drag the slider ----------
   // The slider steps through set amounts, so small and large orders are equally easy to choose. The
-  // matching size lights up, its description shows, and the quote link takes the amount with it.
+  // matching size lights up and the quote link takes the amount with it.
   Array.prototype.forEach.call(document.querySelectorAll("[data-kpick]"), function (box) {
     var STOPS = [20, 40, 60, 80, 100, 200, 400, 500, 1000, 2000, 3000, 5000, 7500, 10000, 15000, 20000, 25000, 30000, 37000];
     var range = box.querySelector(".kp-range");
-    var panel = box.querySelector("[data-kp-panel]");
     var cells = Array.prototype.slice.call(box.querySelectorAll(".dz-size"));
     var get = function (k) { return box.querySelector('[data-kp="' + k + '"]'); };
-    var why = cells.map(function (c) { return c.querySelector("p:not(.dz-size-amount)").textContent; });
     var fmt = function (n) { return n.toLocaleString("en-GB"); };
     var many = function (n, one, more) { return n + " \u00d7 " + (n === 1 ? one : more); };
     var update = function () {
@@ -1850,8 +1848,6 @@
       else if (l === 1000) { on = 2; how = "1 \u00d7 1,000L IBC, or bulk delivery"; }
       else { on = 3; how = "Bulk delivery" + (l === 2000 || l === 3000 ? ", or " + l / 1000 + " \u00d7 1,000L IBCs" : ""); }
       get("litres").textContent = fmt(l);
-      get("how").textContent = how;
-      get("why").textContent = why[on];
       cells.forEach(function (c, i) {
         c.classList.toggle("is-on", i === on);
         c.querySelector(".kp-pick").setAttribute("aria-pressed", String(i === on));
@@ -1859,7 +1855,7 @@
       range.style.setProperty("--fill", (range.value / range.max * 100) + "%");
       range.setAttribute("aria-valuetext", fmt(l) + " litres: " + how);
       var quote = get("quote");
-      quote.textContent = "Get a quote for " + fmt(l) + " litres";
+      quote.setAttribute("aria-label", "Get a quote for " + fmt(l) + " litres");
       quote.href = "bulkfuels.html?product=Kerosene&quantity=" + l + "#quote";
     };
     range.addEventListener("input", update);
@@ -1868,7 +1864,6 @@
       pick.addEventListener("click", function () { range.value = STOPS.indexOf(+pick.getAttribute("data-l")); update(); });
     });
     box.classList.add("is-live");
-    panel.hidden = false;
     update();
   });
 
