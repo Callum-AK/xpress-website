@@ -2377,3 +2377,16 @@ html .lcb-pin svg.ic[class*=" i-"] { color: var(--purple); }
 @media (max-width: 360px) { .hc-phone { gap: 6px; font-size: 13px; letter-spacing: -0.02em; } .hc-phone strong { font-size: 14.5px; } }
 @media (max-width: 400px) { .hxa-copy h1 { font-size: 2.45rem; } }
 main p a[href^="tel:"] { white-space: nowrap; } /* never split a phone number over two lines */
+
+/* ---------- Phones: the three numbers as equal tap-to-call buttons on one row ---------- */
+@media (max-width: 640px) {
+  .phone-bar-inner { min-height: 0; padding: 6px 10px; }
+  .pb-numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 460px; }
+  .pb-numbers a, .pb-numbers li:last-child a { flex-direction: column; justify-content: center; gap: 1px; min-height: 44px; padding: 4px 2px; border-radius: 9px; background: rgba(34, 8, 67, 0.24); line-height: 1.25; text-align: center; }
+  .pb-numbers a:active { background: rgba(34, 8, 67, 0.45); }
+  .pb-numbers a:focus-visible { outline: 2px solid var(--white); outline-offset: 1px; }
+  .pb-numbers svg { display: none; }
+  .pb-label { font-size: 11.5px; font-weight: 500; letter-spacing: 0; }
+  .pb-num { font-size: clamp(12.5px, 4vw, 15px); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+}
+@media (max-width: 345px) { .phone-bar-inner { padding: 6px 7px; } .pb-numbers { gap: 5px; } .pb-num { font-size: 12px; letter-spacing: -0.02em; } }
